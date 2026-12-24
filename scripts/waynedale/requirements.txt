@@ -1,0 +1,4 @@
+-r ../requirements.txt
+beautifulsoup4==4.15.0
+defusedxml==0.7.1
+caldav==2.2.6

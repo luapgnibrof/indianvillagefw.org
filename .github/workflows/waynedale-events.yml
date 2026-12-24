@@ -1,0 +1,77 @@
+name: Waynedale event review
+
+on:
+  schedule:
+    - cron: '37 7 * * *'
+      timezone: America/Indiana/Indianapolis
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Preview only, without opening issues
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/waynedale-events.yml'
+      - 'scripts/waynedale/**'
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  scan:
+    if: github.event_name != 'issue_comment' && github.ref == 'refs/heads/main'
+    concurrency: waynedale-scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r scripts/waynedale/requirements.txt
+          python -m unittest discover -s scripts/waynedale
+      - name: Preview
+        if: inputs.preview
+        run: python -m scripts.waynedale.discover
+      - name: Open new proposals
+        if: ${{ !inputs.preview }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m scripts.waynedale.discover --publish
+
+  approve:
+    if: >-
+      github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
+      github.event.issue.user.login == 'github-actions[bot]' &&
+      startsWith(github.event.issue.title, '[Event review] ') &&
+      github.event.comment.body == '/approve' &&
+      (github.actor == 'luapgnibrof' || contains(format(',{0},', vars.BOARD_APPROVERS), format(',{0},', github.actor)))
+    concurrency: waynedale-approval-${{ github.event.issue.number }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r scripts/waynedale/requirements.txt
+          python -m unittest discover -s scripts/waynedale
+      - name: Check board approval and create one event
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOARD_APPROVERS: ${{ vars.BOARD_APPROVERS }}
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_CALDAV_PASSWORD: ${{ secrets.FASTMAIL_CALDAV_PASSWORD }}
+        run: python -m scripts.waynedale.approve

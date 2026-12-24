@@ -228,3 +228,56 @@ Only the first attempt of a scheduled run can send. If delivery fails,
 check the run log and use the preview to recover missed drafts manually.
 This schedule is independent of Pages. Check Actions after long periods of
 repository inactivity, since GitHub can pause scheduled workflows.
+
+### Waynedale event review
+
+[Review public proposals](https://github.com/luapgnibrof/indianvillagefw.org/issues?q=is%3Aissue+is%3Aopen+%22Event+review%22+in%3Atitle)
+or [check workflow runs](https://github.com/luapgnibrof/indianvillagefw.org/actions/workflows/waynedale-events.yml).
+The scan runs at 7:37 a.m. Fort Wayne time and on pushes to the scanner or workflow.
+Manual runs default to a read-only preview. This is separate from the news posts workflow.
+Reviewers can watch repository issues for GitHub notifications.
+
+1. Check the linked source for the date, audience, location, cost and cancellations.
+   A headline may describe a story instead of the event. Edit the JSON in the issue
+   body to make the title suitable for residents. Fill in missing values. Use
+   YYYY-MM-DD and HH:MM (24-hour Fort Wayne time) for one-day events only.
+   GitHub issues and comments are public. Keep the hidden marker intact.
+2. Compare the proposal with the [community calendar](https://indianvillagefw.org/events/).
+   Close an unwanted issue to dismiss it. Closing or labeling never creates an event.
+3. An authorized reviewer comments exactly `/approve` on an open proposal from
+   github-actions[bot]. Only the JSON and source link will be used. Check for a
+   confirmation comment and automatic closure. Check the calendar before retrying
+   an interrupted write. To retry, submit a new approval comment.
+4. After approval, manage changes or cancellations in Fastmail. The scanner never
+   edits or deletes calendar entries. The next website build and existing Facebook
+   draft reminders will include approved events like any other public event.
+
+The initial approver is @luapgnibrof. Give other trusted board reviewers appropriate
+issue access and add their GitHub logins to the repository Actions variable
+`BOARD_APPROVERS` (comma-separated, no spaces or @ signs). Only list people who
+can authorize publication. Users without issue editing rights can ask a maintainer
+to fill in details before approving.
+
+For writes, set repository Actions secrets `FASTMAIL_USERNAME` (full Fastmail login)
+and `FASTMAIL_CALDAV_PASSWORD` (a dedicated app password with calendar access).
+Use a login with edit access to exactly one calendar named **IVCA Community Events**.
+Prefer a dedicated account shared only into that calendar. App passwords can access
+other calendars available to that account. Never paste passwords into issues.
+The scanner does not use these credentials. No mail password is needed for review.
+
+Discovery is heuristic. It checks full-text RSS for neighborhood references and
+selected Fort Wayne services. It skips past dates, same-day events, and undated
+listings. Dates without a year are relative to publication, with a winter rollover.
+Review years and times, especially multi-date announcements. The scanner proposes
+at most ten new items per run. Open and closed issues suppress repeat suggestions
+by source, date, headline and time. A changed article can produce a fresh proposal.
+Calendar checks look for same-day title matches or matching times with the same
+venue or source. These checks cannot identify every duplicate.
+
+For local testing from the repository root in a Python virtual environment:
+
+```sh
+python -m pip install -r scripts/waynedale/requirements.txt
+python -m unittest discover -s scripts/waynedale
+python -m scripts.waynedale.discover
+```
