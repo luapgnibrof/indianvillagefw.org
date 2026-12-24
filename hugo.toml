@@ -5,6 +5,7 @@ theme = 'indianvillage'
 paginate = 10
 enableRobotsTXT = true
 buildFuture = true
+timeZone = 'America/Indiana/Indianapolis'
 
 [params]
   subtitle = 'Waynedale, Fort Wayne, Indiana'

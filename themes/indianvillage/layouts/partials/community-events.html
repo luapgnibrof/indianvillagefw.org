@@ -1,0 +1,25 @@
+{{/* Normalize timed Fastmail entries and date-only legacy posts once per build. */}}
+{{ $events := slice }}
+{{ with hugo.Data.calendar }}
+  {{ range .events }}
+    {{ $events = $events | append (dict "start" (time .start) "end" (time .end) "allday" .allday "title" .title "id" .id "url" (printf "/events/#event-%s" .id) "location" .location "description" .description) }}
+  {{ end }}
+{{ end }}
+{{ range where (where site.RegularPages "Section" "posts") "Params.categories" "intersect" (slice "Event") }}
+  {{ $day := time (.Date.Format "2006-01-02") }}
+  {{ $events = $events | append (dict "start" .Date "end" ($day.AddDate 0 0 1) "allday" true "title" .Title "url" .RelPermalink "post" true "summary" .Summary) }}
+{{ end }}
+{{ $upcoming := slice }}
+{{ $past := slice }}
+{{ $posts := slice }}
+{{ $now := now }}
+{{ range sort $events "start" }}
+  {{ if .end.After $now }}
+    {{ $upcoming = $upcoming | append . }}
+  {{ else if .post }}
+    {{ $posts = $posts | append . }}
+  {{ else }}
+    {{ $past = $past | append . }}
+  {{ end }}
+{{ end }}
+{{ return (dict "upcoming" $upcoming "past" (sort $past "start" "desc") "posts" (sort $posts "start" "desc")) }}

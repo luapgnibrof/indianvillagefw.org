@@ -2,44 +2,37 @@
 <div class="page-content">
   <h1>{{ .Title }}</h1>
   {{ .Content }}
-
-  {{ $now := now }}
-  {{ $events := where (where .Site.RegularPages "Params.categories" "intersect" (slice "Event")) "Section" "posts" }}
-
-  {{/* Split into upcoming and past */}}
-  {{ $upcoming := slice }}
-  {{ $past := slice }}
-  {{ range $events }}
-    {{ if .Date.After $now }}
-      {{ $upcoming = $upcoming | append . }}
-    {{ else }}
-      {{ $past = $past | append . }}
-    {{ end }}
+  {{ if hugo.Data.calendar }}
+  <p><a href="webcal://indianvillagefw.org/calendar.ics">Subscribe to IVCA Community Events</a>
+    · <a href="/calendar.ics">Download iCal file</a></p>
   {{ end }}
-
+  {{ $calendar := partialCached "community-events.html" . }}
   <h2 class="events-section-heading">Upcoming Events</h2>
-  {{ if $upcoming }}
-  <ul>
-    {{ range sort $upcoming "Date" }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> &mdash; {{ .Date.Format "January 2, 2006" }}</li>
-    {{ end }}
-  </ul>
+  {{ range $calendar.upcoming }}
+  <article class="event-callout" {{ with .id }}id="event-{{ . }}"{{ end }}>
+    <h3>{{ if .post }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+    <p class="event-callout-date">{{ partial "event-date.html" . }}</p>
+    {{ with .location }}<p>{{ . }}</p>{{ end }}
+    {{ with .description }}<p style="white-space: pre-line">{{ . }}</p>{{ end }}
+  </article>
   {{ else }}
   <p>No upcoming events at this time. Check back soon!</p>
   {{ end }}
-
-  {{ if $past }}
+  {{ with $calendar.past }}
   <h2 class="events-section-heading">Past Events</h2>
-  {{ $grouped := $past.GroupByDate "2006" }}
-  {{ range $grouped }}
-  <h3>{{ .Key }}</h3>
   <ul>
-    {{ range .Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> &mdash; {{ .Date.Format "January 2, 2006" }}</li>
+    {{ range . }}
+    <li id="event-{{ .id }}">{{ .title }} &mdash; {{ partial "event-date.html" . }}</li>
     {{ end }}
   </ul>
   {{ end }}
+  {{ with $calendar.posts }}
+  <h2 class="events-section-heading">Past Event Announcements</h2>
+  <ul>
+    {{ range . }}
+    <li><a href="{{ .url }}">{{ .title }}</a> &mdash; {{ .start.Format "January 2, 2006" }}</li>
+    {{ end }}
+  </ul>
   {{ end }}
-
 </div>
 {{ end }}

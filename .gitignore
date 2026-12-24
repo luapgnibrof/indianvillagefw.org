@@ -6,3 +6,6 @@ data/waynedale_feed.json
 !themes/indianvillage/static/docs/*.pdf
 .github/pr-body.md
 .github/pr-body-projects.md
+/data/calendar.json
+/static/calendar.ics
+__pycache__/

@@ -143,37 +143,14 @@ categories: ["Financial"]
 
 ---
 
-## Adding an Event Post
+## Adding a community event
 
-Event posts work just like regular posts but use `categories: ["Event"]`. The site automatically finds the next upcoming event and displays it in a highlighted box at the top of the homepage — no extra work needed.
-
-**How it works:**
-- Use the actual event date as the post's `date` field
-- The site always shows the single nearest upcoming event in the callout box
-- Once that event's date passes, the callout automatically advances to the next upcoming event
-- If there are no upcoming events, the callout disappears on its own
-
-**Example — garage sale:**
-
-```
----
-title: "Neighborhood Garage Sale — June 13, 2026"
-date: 2026-06-13T00:00:00-04:00
-author: "IVCA Volunteers"
-categories: ["Event"]
-tags: ["garage sale"]
----
-
-The Indian Village neighborhood garage sale is this Saturday, June 13, 2026.
-
-Residents are encouraged to set up sales at their homes throughout the neighborhood.
-```
-
-**Example — recurring event (concert series):**
-
-For multi-date events like a summer concert series, use today's date (not a future date) so it appears in the regular feed without taking over the event callout.
-
----
+Use **IVCA Community Events** in Fastmail for public events. Add the date,
+start and end time, location and description. Use Repeat for a series. Review
+the [calendar instructions](README.md#ivca-community-events) before publishing.
+The website checks for changes hourly. For a separate announcement, write a
+news post without the Event category to avoid a duplicate calendar listing.
+Existing Event posts remain visible through their local event day.
 
 ## Updating Local Projects
 
@@ -316,7 +293,7 @@ Meeting adjourned at 8:15 PM.
 - Note: future-dated posts *do* appear on the site (the build includes them), so a future date is fine for upcoming events
 
 **The homepage callout is showing the wrong event.**
-- The callout always shows the single nearest event with a future date. Check that older event posts don't have future dates by mistake.
+- Check the end time in Fastmail, the last successful deployment, and dates of legacy Event posts.
 
 **I made a mistake in a post.**
 - Just edit the file again and save/commit. The site will rebuild automatically.

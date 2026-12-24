@@ -24,40 +24,22 @@
 
   {{ if eq $paginator.PageNumber 1 }}
     {{/* Page 1: interleave project updates with posts, sorted by date */}}
-    {{ $now := now }}
-
-    {{/* Find the nearest upcoming Event post */}}
-    {{ $futureEvents := slice }}
-    {{ range where .Site.RegularPages "Section" "posts" }}
-      {{ if and (in .Params.categories "Event") (.Date.After $now) }}
-        {{ $futureEvents = $futureEvents | append . }}
-      {{ end }}
-    {{ end }}
-    {{ $nearestEvent := false }}
-    {{ if $futureEvents }}
-      {{ $nearestEvent = index (sort $futureEvents "Date") 0 }}
-    {{ end }}
-
-    {{/* Upcoming event callout */}}
-    {{ with $nearestEvent }}
+    {{ $calendar := partialCached "community-events.html" . }}
+    {{ range first 1 $calendar.upcoming }}
     <div class="event-callout">
       <span class="event-callout-badge">Upcoming Event</span>
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      <p class="event-callout-date">{{ .Date.Format "Monday, January 2, 2006" }}</p>
-      {{ with .Summary }}<p class="event-callout-summary">{{ . | safeHTML }}</p>{{ end }}
+      <h2><a href="{{ .url }}">{{ .title }}</a></h2>
+      <p class="event-callout-date">{{ partial "event-date.html" . }}</p>
+      {{ with .location }}<p>{{ . }}</p>{{ end }}
+      {{ with .summary }}<div class="event-callout-summary">{{ . }}</div>{{ end }}
+      <a href="/events/">All events &rarr;</a>
     </div>
     {{ end }}
-
-    {{ $nearestEventURL := "" }}
-    {{ if $nearestEvent }}{{ $nearestEventURL = $nearestEvent.RelPermalink }}{{ end }}
 
     {{ $items := slice }}
 
     {{ range $paginator.Pages }}
-      {{ $isFutureEvent := and (in .Params.categories "Event") (.Date.After $now) }}
-      {{ if $isFutureEvent }}
-        {{/* Future events are shown in the callout above; skip from regular feed */}}
-      {{ else }}
+      {{ if not (where $calendar.upcoming "url" .RelPermalink) }}
         {{ $items = $items | append (dict "date" .Date "title" .Title "summary" .Summary "url" .RelPermalink "type" "post" "categories" .Params.categories "author" .Params.author) }}
       {{ end }}
     {{ end }}
