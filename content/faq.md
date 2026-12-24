@@ -83,8 +83,19 @@ Yes. [Pocahontas Swim Club (Poco Pool)](https://pocopool.org/) is located at 302
 
 ---
 
+**How can I contribute to the neighborhood website?**
+
+Email a neighborhood photo you’re willing to share publicly to [photos@indianvillagefw.org](mailto:photos@indianvillagefw.org). Residents who own or operate a business can also [request a free directory listing](/business-directory/).
+
+---
+
+**How do I join the private Facebook group?**
+
+The [Indian Village group](https://www.facebook.com/groups/1337517952931683/) is for current residents and property owners. Answer all three membership questions and agree to the group rules, even if a neighbor invited you. If you spot spam, use Facebook’s “Report to group admins” option.
+
 **How do I stay informed?**
 
+- [Board updates](/categories/board-updates/) include neighborhood announcements and project news.
 - **Newsletter:** [Subscribe to emails](https://eepurl.com/hHlH_P)
 - **Facebook:** [Indian Village Community Association group](https://www.facebook.com/groups/indianvillagefw)
 - **NextDoor:** [nextdoor.com](https://nextdoor.com/)

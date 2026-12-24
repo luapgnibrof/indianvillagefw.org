@@ -108,6 +108,12 @@ Fort Wayne, IN 46809'''
     weight = 6
 
   [[menu.main]]
+    name = 'Board Updates'
+    parent = 'News'
+    url = '/categories/board-updates/'
+    weight = 7
+
+  [[menu.main]]
     name = 'Resources'
     url = '#'
     weight = 5
