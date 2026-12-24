@@ -9,7 +9,11 @@
   <h2>{{ .Key }}</h2>
   <ul>
     {{ range .Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> &mdash; {{ .Date.Format "January 2, 2006" }}</li>
+    <li>
+      <strong><a href="{{ .RelPermalink }}">{{ .Title }}</a></strong>
+      &mdash; <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ with .Summary }}<p>{{ . }}</p>{{ end }}
+    </li>
     {{ end }}
   </ul>
   {{ end }}
