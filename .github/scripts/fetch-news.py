@@ -12,6 +12,8 @@ from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+import news_summary
+
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ZoneInfo("America/Indiana/Indianapolis")
 WAYNEDALE = "Waynedale News"
@@ -45,6 +47,7 @@ def rss(raw, source):
         yield dict(title=clean(item.findtext("title", "")), url=item.findtext("link", "").strip(),
                    description=clean(item.findtext("description", "")),
                    content=clean(item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded", "")),
+                   city_url=news_summary.city_url(item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded", "")),
                    date=parsedate_to_datetime(item.findtext("pubDate")).astimezone(LOCAL),
                    source=source)
 
@@ -53,6 +56,7 @@ def wordpress(raw):
     for post in json.loads(raw):
         yield dict(title=clean(post["title"]["rendered"]), url=post["link"],
                    description=clean(post["excerpt"]["rendered"]), content=clean(post["content"]["rendered"]),
+                   city_url=news_summary.city_url(post["content"]["rendered"]),
                    date=datetime.fromisoformat(post["date"]).replace(tzinfo=LOCAL), source=WAYNEDALE)
 
 
@@ -101,19 +105,6 @@ def known_urls(posts, seen, pull_requests):
     return known
 
 
-def summary(item):
-    # Keep a short attributed excerpt around a body-only match, including itinerary stops.
-    for field in ("description", "content"):
-        text = item[field]
-        match = NEIGHBORHOOD.search(text)
-        if match and item["source"] == WAYNEDALE:
-            left, right = text[:match.start()].split(), text[match.start():].split()
-            snippet = " ".join(left[-8:] + right[:12])
-            snippet = ("… " if len(left) > 8 else "") + snippet + (" …" if len(right) > 12 else "")
-            return f"Waynedale News excerpt — “{snippet}”"
-    return f"Read {item['source']} coverage of Indian Village in Fort Wayne."
-
-
 def create_post(posts, item):
     title, source, url = item["title"], item["source"], item["url"]
     if source == GOOGLE and " - " in title:
@@ -125,14 +116,21 @@ def create_post(posts, item):
     if path.exists():
         path = posts / (stem + "-" + key(url) + ".md")
     # JSON strings are valid quoted YAML. Leave the article itself at its source.
-    fields = dict(title=title, date=item["date"].isoformat(), author=source,
+    fields = dict(title=title, date=item["date"].isoformat(), author="IVCA Volunteers", source=source,
                   categories=["Local News"], externalUrl=url)
+    brief, status = news_summary.summarize(item)
+    paragraphs = []
+    if brief:
+        fields["summary"] = brief[0]
+        paragraphs.extend(brief)
+    else:
+        fields["draft"] = True
+    paragraphs.extend(news_summary.links(item, posts))
+    paragraphs.append(f"[Read the original story](<{url}>)")
     front = "\n".join(f"{name}: {json.dumps(value, ensure_ascii=False)}" for name, value in fields.items())
-    from html import escape
-    brief = escape(summary(item), quote=False).replace("{", "&#123;").replace("[", "&#91;")
     with path.open("x", encoding="utf-8") as out:
-        out.write(f"---\n{front}\n---\n\n{brief}\n\n[Read the original story](<{url}>)\n")
-    return path
+        out.write(f"---\n{front}\n---\n\n" + "\n\n".join(paragraphs) + "\n")
+    return path, status
 
 
 def fetch(cutoff):
@@ -177,15 +175,16 @@ def prepare(root, items, cutoff, prs):
         if known & keys:
             print(f"Already covered ({field} match): {normalize(url)}")
             continue
-        path = create_post(posts, dict(item, url=url))
+        path, status = create_post(posts, dict(item, url=url))
         known.update(keys)
         for link in {original, url}:
             seen[key(link)] = {"title": item["title"], "url": link, "added": item["date"].isoformat()}
         markers = " ".join(f"<!-- ivca-news:{k} -->" for k in sorted(keys))
-        reviews.append(f"- [{path.stem}](<{url}>) — Indian Village in the {field}. {markers}")
+        reviews.append(f"- [{path.stem}](<{url}>) — Indian Village in the {field}. **{status}** {markers}")
     if reviews:
         seen_file.write_text(json.dumps(seen, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        body = ("Review these neighborhood mentions. Check the excerpt or replace it with a short original summary. "
+        body = ("Check each lead and detail against the source, including dates, amounts and eligibility. "
+                "For drafts marked incomplete, write the summary and body and remove draft: true. "
                 "Remove unrelated posts or close the batch to dismiss.\n\n" + "\n".join(reviews))
         (root / ".github/pr-body.md").write_text(body + "\n", encoding="utf-8")
     return len(reviews)

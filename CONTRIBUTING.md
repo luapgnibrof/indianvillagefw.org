@@ -187,7 +187,7 @@ latest_update: "June 2026 — Construction is complete. All lanes are open."
 
 ## Automated Pull Requests
 
-The site runs two weekly automations that may send you a pull request notification on GitHub:
+The site runs two automations that may send you a pull request notification on GitHub:
 
 ### Daily — Local News
 
@@ -195,7 +195,8 @@ Every morning the system searches Waynedale News and Google News for Indian Vill
 
 **What to do:**
 - Go to https://github.com/luapgnibrof/indianvillagefw.org/pulls
-- Check each source link and check the excerpt or write a short original summary. Remove unrelated posts before merging.
+- Read each original story. Check the summary and body for local relevance, dates, amounts, eligibility and working links. AI drafts can make factual errors. Remove unrelated posts.
+- For an incomplete draft, write a short `summary` in the front matter explaining what matters to Indian Village. Repeat it in the body, add a useful detail or next step, keep the source link and remove `draft: true`.
 - If the articles look relevant, click **"Merge pull request"** to publish them
 - If they're not relevant, click **"Close pull request"** to discard
 

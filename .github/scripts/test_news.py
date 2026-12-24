@@ -73,3 +73,63 @@ class NewsTests(unittest.TestCase):
                    dict(ITEM, date=datetime(2016, 12, 7, tzinfo=news.LOCAL))]
         self.assertEqual(news.prepare(self.root, ignored, CUTOFF, []), 0)
         self.assertFalse((self.root / ".github/pr-body.md").exists())
+
+class SummaryTests(unittest.TestCase):
+    def test_grant_distinguishes_past_award_from_new_cap(self):
+        story = dict(ITEM, content=(
+            "Neighborhood Improvement Grant workshops. Indian Village ($2,500) to restore its historic entrance. "
+            "Eligible neighborhood associations can apply for grants of up to $5,000. "
+            "Applications open Monday, January 18, 2027. Residents can contact their association."))
+        (lead, detail), _ = news.news_summary.summarize(story)
+        self.assertIn("$2,500", lead)
+        self.assertIn("January 18, 2027", lead)
+        self.assertIn("associations", detail)
+        self.assertIn("up to $5,000", detail)
+
+    def test_arrival_does_not_imply_duration(self):
+        story = dict(ITEM, content="Santa’s trolley on December 24, 2026. 1:00 p.m. – Indian Village 1:20 p.m. – Another stop")
+        (lead, detail), _ = news.news_summary.summarize(story)
+        self.assertIn("1:00 p.m.", lead)
+        self.assertNotIn("1:20", lead + detail)
+
+    def test_lead_and_detail(self):
+        brief = ("Indian Village neighbors celebrated the restored entrance.", "The wall stands at Manito Boulevard.")
+        with tempfile.TemporaryDirectory() as temp, patch.object(news.news_summary, "summarize", return_value=(brief, "AI draft")):
+            path, _ = news.create_post(Path(temp), ITEM)
+            meta, body = path.read_text().split("---\n")[1:]
+            self.assertIn('summary: "' + brief[0] + '"', meta)
+            self.assertIn(brief[0] + "\n\n" + brief[1], body)
+            self.assertIn(URL, body)
+            self.assertNotIn("excerpt", body)
+
+    def test_validation(self):
+        item = dict(ITEM, content="Indian Village was awarded a city grant for the entrance. Associations can apply.")
+        safe = dict(lead="Indian Village received a grant.", detail="The money helps pay for entrance repairs.")
+        self.assertEqual(news.news_summary.validate(item, safe), tuple(safe.values()))
+        for bad in ["The award totals $50,000.", "Visit https://example.com.", "Residents can apply.",
+                    "{{< some-shortcode >}}.", item["content"]]:
+            with self.assertRaises(ValueError):
+                news.news_summary.validate(item, dict(safe, detail=bad))
+
+    def test_thin_input_stays_unpublished(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path, status = news.create_post(Path(temp), ITEM)
+            self.assertIn("draft: true", path.read_text())
+            self.assertIn("incomplete", status)
+
+    def test_city_links_must_be_first_party(self):
+        self.assertIsNone(news.news_summary.city_url('href="https://engage.cityoffortwayne.org.example.org/path"'))
+        self.assertEqual(news.news_summary.city_url('href="http://engage.cityoffortwayne.org/grants"'),
+                         "https://engage.cityoffortwayne.org/grants")
+
+    def test_generation_failure_keeps_source_for_review(self):
+        item = dict(ITEM, content="Indian Village hosts an event. " * 10)
+        with tempfile.TemporaryDirectory() as temp, \
+                patch.dict(news.os.environ, NEWS_MODEL_DIR=temp), \
+                patch.object(news.news_summary, "model_ready", return_value=True), \
+                patch.object(news.news_summary, "ask", side_effect=OSError()):
+            path, status = news.create_post(Path(temp), item)
+            self.assertIn("draft: true", path.read_text())
+            self.assertIn("incomplete", status)
+            self.assertIn(URL, path.read_text())
+            self.assertNotIn("hosts an event", path.read_text())

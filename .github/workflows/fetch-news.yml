@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - '.github/scripts/*news*.py'
+      - '.github/scripts/setup-news-model.sh'
       - '.github/workflows/fetch-news.yml'
 
 permissions:
@@ -22,7 +23,7 @@ concurrency:
 jobs:
   fetch-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,6 +42,7 @@ jobs:
       - name: Scan independent news sources
         id: fetch
         env:
+          NEWS_MODEL_DIR: ${{ runner.temp }}/ivca-news-model
           NEWS_PRS: ${{ runner.temp }}/news-prs.json
         run: python .github/scripts/fetch-news.py
       - name: Create pull request

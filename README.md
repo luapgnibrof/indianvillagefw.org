@@ -142,8 +142,18 @@ Searches the last 60 days using Waynedale News WordPress search, its RSS feed
 and Google News. Matches "Indian Village" in headlines, excerpts and supplied
 article text, including lists. Google redirect resolution is optional.
 
-Each batch opens a separate review PR. Review the source links and review the brief excerpts or
-replace them with original summaries before merging. The scanner checks existing posts, the URL history in
+Each batch opens a separate review PR. New posts lead with what happened in
+Indian Village and add a practical detail or next step and a source link.
+Recognized grant and route listings use templates to keep amounts and times
+with the correct neighborhood. For other substantial stories the runner downloads
+a checksum-pinned llama.cpp runtime and Qwen3-4B-Instruct-2507 model (about
+2.5 GB) on demand. Inference runs locally without an API key. To enable this
+locally on Ubuntu x64, set `NEWS_MODEL_DIR` to a dedicated empty directory.
+Tests run without downloading the model.
+
+Check every draft against its source before merging. Thin stories, failed
+generation and rejected output are marked `draft: true` for manual writing.
+The scanner checks existing posts, the URL history in
 `.github/seen-articles.json` and markers in recent automated PRs, including closed
 ones. Keep the markers in the PR description to prevent repeat suggestions.
 No matches is a successful run. Source errors fail the workflow after any
