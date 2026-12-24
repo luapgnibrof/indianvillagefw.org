@@ -202,3 +202,29 @@ To point `indianvillagefw.org` at this GitHub Pages site:
    - `A` records pointing to GitHub's IPs: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `CNAME` record: `www` -> `luapgnibrof.github.io`
 3. Enable "Enforce HTTPS" in GitHub Pages settings
+
+### Board Facebook drafts
+
+The Board Facebook drafts workflow reads the public IVCA calendar daily at
+8:23 a.m. Fort Wayne time. Seven days and one day before each event starts,
+it emails board@indianvillagefw.org one plain-text message containing all the
+posts due that day. The board reviews and posts them manually. No email goes
+out on quiet days. Events added after a cutoff miss that reminder. Changes and
+cancellations affect future drafts only. Review previously shared posts manually.
+
+Configure [repository Actions secrets](https://github.com/luapgnibrof/indianvillagefw.org/settings/secrets/actions)
+using a sending account authorized for association mail. A dedicated account is
+preferable since a Fastmail mail app password can grant mailbox access.
+
+- `FASTMAIL_USERNAME` is the full Fastmail login address used as the sender.
+- `FASTMAIL_APP_PASSWORD` is a dedicated [app password](https://www.fastmail.com/help/articles/360058752854/)
+  with mail access. Store it only in GitHub Secrets. Revoke it in Fastmail to stop access.
+
+Manual runs are previews only. Choose Actions → Board Facebook drafts → Run workflow
+and use a date such as 2027-06-05. Preview logs are public. To preview locally
+after installing the calendar requirements, run
+`python -m scripts.board_drafts --date 2027-06-05`.
+Only the first attempt of a scheduled run can send. If delivery fails,
+check the run log and use the preview to recover missed drafts manually.
+This schedule is independent of Pages. Check Actions after long periods of
+repository inactivity, since GitHub can pause scheduled workflows.

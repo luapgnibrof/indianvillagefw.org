@@ -1,0 +1,48 @@
+name: Board Facebook drafts
+
+on:
+  schedule:
+    - cron: '23 8 * * *'
+      timezone: America/Indiana/Indianapolis
+  workflow_dispatch:
+    inputs:
+      preview_date:
+        description: 'Preview only. Optional Fort Wayne date (YYYY-MM-DD)'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: board-drafts-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test and prepare drafts
+        env:
+          PREVIEW_DATE: ${{ inputs.preview_date }}
+        run: |
+          python -m pip install -r scripts/requirements.txt
+          python -m unittest discover -s tests
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            python -m scripts.board_drafts --output "$RUNNER_TEMP/board-drafts.json"
+          else
+            python -m scripts.board_drafts ${PREVIEW_DATE:+--date "$PREVIEW_DATE"}
+          fi
+      - name: Email board when drafts are due
+        if: github.event_name == 'schedule' && github.run_attempt == '1'
+        env:
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
+        run: python -I scripts/mail_board.py
