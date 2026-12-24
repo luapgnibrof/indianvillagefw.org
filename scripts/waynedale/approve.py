@@ -3,7 +3,7 @@ import json
 import os
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from urllib.request import urlopen
 
 import caldav
@@ -34,14 +34,20 @@ def resource(uid, event, start, end, now):
 
 
 def create(client, uid, data):
-    calendars = [c for c in client.principal().calendars() if c.name == TARGET]
+    # Fastmail publishes the principal path for each login. Avoid root redirects.
+    print("CalDAV step: discover calendars")
+    principal = client.principal(url="/dav/principals/user/" + quote(client.username, safe="@") + "/")
+    calendars = [c for c in principal.calendars() if c.name == TARGET]
+    print("CalDAV step: target matches", len(calendars))
     if len(calendars) != 1:
         raise RuntimeError("Expected exactly one IVCA Community Events calendar")
     url = str(calendars[0].url).rstrip("/") + "/" + uid + ".ics"
     parts = urlsplit(url)
-    if parts.scheme != "https" or parts.netloc != HOST or parts.query or parts.fragment:
+    if parts.scheme != "https" or parts.netloc not in (HOST, HOST + ":443") or parts.query or parts.fragment:
         raise RuntimeError("Unexpected Fastmail calendar URL")
-    result = client.put(url, data, {"Content-Type": "text/calendar; charset=utf-8", "If-None-Match": "*"})
+    print("CalDAV step: create event")
+    result = client.put(url, data.encode("utf-8"), {"Content-Type": "text/calendar; charset=utf-8", "If-None-Match": "*"})
+    print("CalDAV step: creation status", int(result.status))
     if result.status != 201:
         raise RuntimeError("Fastmail did not confirm a new resource. Check for an existing event.")
 
@@ -66,8 +72,8 @@ def publish(payload):
                "24-hour times. Edit the issue and post a new approval.")
         return
 
-    user = os.getenv("FASTMAIL_USERNAME")
-    password = os.getenv("FASTMAIL_CALDAV_PASSWORD")
+    user = os.getenv("FASTMAIL_USERNAME", "").strip()
+    password = os.getenv("FASTMAIL_CALDAV_PASSWORD", "").strip()
     if not user or not password:
         notify("Calendar delivery is not configured. Set the Fastmail secrets and approve again.")
         return
@@ -84,9 +90,11 @@ def publish(payload):
     data = resource(uid, event, start, end, now)
     try:
         with caldav.DAVClient(url="https://" + HOST + "/", username=user, password=password,
-                              timeout=25, enable_rfc6764=False) as client:
+                              timeout=25, auth_type="basic", enable_rfc6764=False) as client:
             create(client, uid, data)
-    except Exception:
+    except Exception as error:
+        # Never expose response bodies, calendar paths or login data in public logs.
+        print("CalDAV step failed:", type(error).__name__)
         notify("Fastmail did not confirm creation. Check the calendar and workflow settings before retrying.")
         raise RuntimeError("Calendar creation unconfirmed") from None
     notify("Added to IVCA Community Events. The website will refresh on its next scheduled build.")

@@ -75,7 +75,7 @@ class Review(unittest.TestCase):
                 validate(review_body(dict(EXAMPLE, **changes)), datetime(2026, 12, 24, tzinfo=LOCAL))
 
     def test_no_ambiguous_target(self):
-        client = MagicMock()
+        client = MagicMock(username="test@example.org")
         cal = SimpleNamespace(name=approve.TARGET, url="https://caldav.fastmail.com/dav/cal/")
         for choices in [[], [cal, cal], [SimpleNamespace(name=approve.TARGET, url="https://example.org/")]]:
             client.principal().calendars.return_value = choices
@@ -91,6 +91,7 @@ class Review(unittest.TestCase):
         p = payload()
         fetch.return_value.__enter__.return_value.read.return_value = b"BEGIN:VCALENDAR\nVERSION:2.0\nEND:VCALENDAR\n"
         client = dav.return_value.__enter__.return_value
+        client.username = "test@example.org"
         client.principal().calendars.return_value = [
             SimpleNamespace(name="Private", url="https://caldav.fastmail.com/private/"),
             SimpleNamespace(name=approve.TARGET, url="https://caldav.fastmail.com/dav/cal/")]
