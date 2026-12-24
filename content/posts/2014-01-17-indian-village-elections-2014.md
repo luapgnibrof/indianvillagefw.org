@@ -1,10 +1,15 @@
 ---
 title: "Indian Village Elections 2014"
 date: 2014-01-17T00:00:00-05:00
-author: "The Waynedale News"
+author: "IVCA Volunteers"
 categories: ["Local News"]
+source: "The Waynedale News"
+externalUrl: "https://waynedalenews.com/2014/01/indian-village-elections-2014/"
+summary: "Indian Village neighbors elected Brent Davis as association president and Loretta Watkins as vice president for 2014."
 ---
 
-Recently elected officers of the Indian Village Community Association are Brent Davis, president; Loretta Watkins, vice president; Sarah Didier, secretary/treasurer; Chuck Chapman and Stan Robinson, board members. Indian Village is on the National Registry of Historic Places.
+Indian Village neighbors elected Brent Davis as association president and Loretta Watkins as vice president for 2014.
 
-*Originally published January 17, 2014 by [The Waynedale News](https://waynedalenews.com/2014/01/indian-village-elections-2014/).*
+Sarah Didier took on both secretary and treasurer duties. Chuck Chapman and Stan Robinson also won seats on the Indian Village Community Association board.
+
+[Read The Waynedale News](https://waynedalenews.com/2014/01/indian-village-elections-2014/)

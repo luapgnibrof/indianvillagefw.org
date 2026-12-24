@@ -1,12 +1,15 @@
 ---
 title: "Indian Village Neighborhood -- Letter to the Editor"
 date: 2019-02-15T00:00:00-05:00
-author: "Jay A. Peters, Principal, Indian Village Elementary School"
+author: "IVCA Volunteers"
 categories: ["Local News"]
+source: "The Waynedale News"
+externalUrl: "https://waynedalenews.com/2019/02/indian-village-neighborhood-letter-to-the-editor/"
+summary: "In a 2019 letter, Indian Village Elementary Principal Jay A. Peters asked neighbors to help ease dismissal traffic at Wenonah Lane and Ojibway Trail."
 ---
 
-To our Indian Village Neighborhood and Friends,
+In a 2019 letter, Indian Village Elementary Principal Jay A. Peters asked neighbors to help ease dismissal traffic at Wenonah Lane and Ojibway Trail.
 
-During dismissal time at Indian Village, we are experiencing an increase in the number of cars that are coming by the school right at our dismissal time at the end of our school day. We are asking our patrons and neighborhood friends to avoid the intersection of Wenonah Lane and Ojibway Trail in front of the school between the hours of 2:30 p.m. - 3:30 p.m. each day that school is in session. While this may be a small inconvenience to your route in the afternoon, it will allow us to safely funnel our school traffic into the parking lot for pick-up and not hold up our neighborhood traffic from getting into our car rider line. Your help and support would greatly be appreciated as we try to provide the safety that is needed for our students and parents during this busy time of the day.
+At the time, Peters asked drivers to take another route from 2:30 to 3:30 p.m. on school days. That would give families room to turn into the school parking lot and keep through traffic out of the pickup line.
 
-*Originally published February 15, 2019 by [The Waynedale News](https://waynedalenews.com/2019/02/indian-village-neighborhood-letter-to-the-editor/).*
+[Read the original letter in The Waynedale News](https://waynedalenews.com/2019/02/indian-village-neighborhood-letter-to-the-editor/)
