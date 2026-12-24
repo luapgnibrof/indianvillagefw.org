@@ -189,13 +189,13 @@ latest_update: "June 2026 — Construction is complete. All lanes are open."
 
 The site runs two weekly automations that may send you a pull request notification on GitHub:
 
-### Monday — Local News
+### Daily — Local News
 
-Every Monday morning the system searches for news articles mentioning Indian Village and creates draft posts for any new ones it finds. If it finds something, GitHub will open a pull request called **"New local news articles found"**.
+Every morning the system searches Waynedale News and Google News for Indian Village mentions, including those in article text and route lists when available and creates draft posts for any new ones it finds. If it finds something, GitHub will open a pull request called **"New local news articles found"**.
 
 **What to do:**
 - Go to https://github.com/luapgnibrof/indianvillagefw.org/pulls
-- Review the draft posts in the PR
+- Check each source link and check the excerpt or write a short original summary. Remove unrelated posts before merging.
 - If the articles look relevant, click **"Merge pull request"** to publish them
 - If they're not relevant, click **"Close pull request"** to discard
 

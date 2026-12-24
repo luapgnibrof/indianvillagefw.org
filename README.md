@@ -137,9 +137,18 @@ Three GitHub Actions workflows run automatically:
 Runs hourly at minute 17, on each push to `main`, and manually. Tests and imports the Fastmail calendar. Fetches the latest Waynedale News RSS feed into `data/waynedale_feed.json` (falls back gracefully if the feed is unreachable), builds the Hugo site, and deploys to GitHub Pages. The build uses `--buildFuture` so future-dated posts (e.g. upcoming events) are always included.
 
 ### 2. Local News Fetcher (`fetch-news.yml`)
-Runs every **Monday at 8 AM Eastern**. Searches Google News and the Waynedale News RSS feed for articles mentioning "Indian Village". New articles are saved as draft posts in `content/posts/` and a pull request is opened for review. Merge the PR to publish; close it to discard.
+Runs daily at 8:13 a.m. Fort Wayne time and after changes to the news scanner.
+Searches the last 60 days using Waynedale News WordPress search, its RSS feed
+and Google News. Matches "Indian Village" in headlines, excerpts and supplied
+article text, including lists. Google redirect resolution is optional.
 
-Seen articles are tracked in `.github/seen-articles.json` to avoid duplicates across runs.
+Each batch opens a separate review PR. Review the source links and review the brief excerpts or
+replace them with original summaries before merging. The scanner checks existing posts, the URL history in
+`.github/seen-articles.json` and markers in recent automated PRs, including closed
+ones. Keep the markers in the PR description to prevent repeat suggestions.
+No matches is a successful run. Source errors fail the workflow after any
+available matches are queued. Run the tests with
+`python -m unittest discover -s .github/scripts -p test_news.py`.
 
 ### 3. Project Updates (`check-projects.yml`)
 Runs every **Wednesday at 9 AM Eastern**. Scrapes each project's Engage Fort Wayne page and compares the extracted text against the `latest_update` field in `data/projects.yaml`. If anything changed, it updates the file and opens a pull request. The PR description summarizes what changed on each project page.
@@ -180,7 +189,7 @@ These are already configured. If workflows start failing with "not permitted to 
 │   │   └── check-projects.py  # Engage Fort Wayne project scraper
 │   ├── workflows/
 │   │   ├── hugo.yml           # Deploy on push
-│   │   ├── fetch-news.yml     # Weekly news automation
+│   │   ├── fetch-news.yml     # Daily news automation
 │   │   └── check-projects.yml # Weekly project update automation
 │   ├── seen-articles.json     # Tracks already-processed news articles
 │   └── pr-body*.md            # Auto-generated PR descriptions (gitignored)

@@ -2,37 +2,60 @@ name: Check for new local news articles
 
 on:
   schedule:
-    # Runs every Monday at 8am Eastern (12:00 UTC)
-    - cron: "0 12 * * 1"
+    - cron: "13 8 * * *"
+      timezone: America/Indiana/Indianapolis
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/*news*.py'
+      - '.github/workflows/fetch-news.yml'
 
 permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: local-news
+  cancel-in-progress: false
+
 jobs:
   fetch-news:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v4
-
-      - name: Run news fetcher
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test filters and install optional Google link decoder
+        run: |
+          python -m unittest discover -b -s .github/scripts -p 'test_news.py'
+          python -m pip install googlenewsdecoder==0.2.2 || echo "::warning::Using Google redirect links"
+      - name: Check previous reviews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr list --state all --limit 1000 --json headRefName,body,author > "$RUNNER_TEMP/news-prs.json"
+      - name: Scan independent news sources
         id: fetch
-        continue-on-error: true
-        run: uv run .github/scripts/fetch-news.py
-
+        env:
+          NEWS_PRS: ${{ runner.temp }}/news-prs.json
+        run: python .github/scripts/fetch-news.py
       - name: Create pull request
-        if: steps.fetch.outcome == 'success'
+        if: steps.fetch.outputs.count != '0'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "Add new local news articles (automated)"
-          branch: auto/local-news
-          delete-branch: true
+          commit-message: "Add local news articles for review"
+          branch: auto/local-news-${{ github.run_id }}
           title: "New local news articles found"
           body-path: .github/pr-body.md
           labels: local-news
+          add-paths: |
+            content/posts/*.md
+            .github/seen-articles.json
+      - name: Report incomplete scans after queuing available stories
+        if: steps.fetch.outputs.failed == '1'
+        run: exit 1
