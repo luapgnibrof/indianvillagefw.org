@@ -10,6 +10,15 @@ def parse(body):
 
 
 class CalendarTests(unittest.TestCase):
+    def test_repeated_export_url(self):
+        events, raw = parse(r"""BEGIN:VEVENT
+UID:workshop
+DTSTART:20270112T230000Z
+DESCRIPTION:Details https://example.org/post/\nhttps://example.org/post/
+END:VEVENT""")
+        self.assertEqual(events[0]["description"], "Details https://example.org/post/")
+        self.assertEqual(raw.count(b"https://example.org/post/"), 1)
+
     def test_empty_and_invalid(self):
         self.assertEqual(parse("")[0], [])
         with self.assertRaises(ValueError):

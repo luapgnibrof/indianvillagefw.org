@@ -59,6 +59,10 @@ def build(raw, now):
         title = str(item.get("SUMMARY", "")).strip() or "Community event"
         location = str(item.get("LOCATION", ""))
         description = str(item.get("DESCRIPTION", ""))
+        # Fastmail may append the event URL to a description already ending in it.
+        details, _, link = description.rstrip().rpartition("\n")
+        if link.startswith("https://") and details.endswith(link):
+            description = details
         events[uid] = dict(id=uid, title=title, location=location, description=description,
                            start=start.isoformat(), end=end.isoformat(), allday=all_day)
 
