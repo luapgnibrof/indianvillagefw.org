@@ -59,7 +59,7 @@
       <ul class="upcoming-list">
         {{ range first 5 $sorted }}
         <li>
-          <span class="upcoming-date">{{ .date.Format "Jan 2" }}</span>
+          <time class="upcoming-date" datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "Jan 2, 2006" }}</time><br>
           <a href="{{ .url }}">{{ .event }}</a>
         </li>
         {{ end }}
