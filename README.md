@@ -74,9 +74,38 @@ Posts should use one of these categories:
 | `Event` | Community events, garage sales, parades, concerts |
 | `Local News` | News stories about Indian Village from local media |
 
-### Event Posts & the Homepage Callout
+### IVCA Community Events
 
-Posts with `categories: ["Event"]` and a **future date** are treated specially: the nearest upcoming event is automatically shown in a highlighted callout box at the top of the homepage. Once the event date passes, the callout advances to the next upcoming event automatically. No manual homepage edits are needed.
+Add public events to **IVCA Community Events** in Fastmail. Set the time in Fort Wayne
+local time, include the location and an end time, and use Repeat for recurring dates.
+Edit or cancel individual occurrences in Fastmail. Use Markdown for separate news
+stories and avoid entering the same upcoming event in both places.
+
+The public full-details URL in `scripts/calendar_sync.py` is readable by anyone.
+Keep personal details, invitees and board business on a different calendar.
+If Fastmail rotates the link, update SOURCE. Residents can subscribe to
+[calendar.ics](https://indianvillagefw.org/calendar.ics) by URL for automatic updates.
+It contains Fastmail occurrences from the previous 366 days through the next
+730 days. Historical Markdown announcements remain available separately.
+
+Run from the repository root with Python 3.12 or newer:
+
+```sh
+python3 -m venv /tmp/ivca-calendar
+source /tmp/ivca-calendar/bin/activate
+python -m pip install -r scripts/requirements.txt
+python -m unittest discover -s tests
+python scripts/calendar_sync.py
+hugo server --buildFuture
+```
+
+The generated JSON and ICS files are ignored by Git. Hugo alone still renders
+legacy event posts. The homepage, sidebar and Events page use the same cutoff.
+Timed events expire at their end and all-day events at the next local midnight.
+A failed fetch or invalid feed stops deployment, leaving the previous site live.
+An empty valid calendar clears imported events. Check Actions for errors or run
+the deploy workflow manually for urgent edits. GitHub may disable schedules after
+60 days of repository inactivity. Re-enable the workflow in Actions if needed.
 
 ## Local Projects (`data/projects.yaml`)
 
@@ -105,7 +134,7 @@ Projects without an `engage_url` (e.g. NIPSCO) must be updated manually.
 Three GitHub Actions workflows run automatically:
 
 ### 1. Deploy (`hugo.yml`)
-Triggered on every push to `main`. Fetches the latest Waynedale News RSS feed into `data/waynedale_feed.json` (falls back gracefully if the feed is unreachable), builds the Hugo site, and deploys to GitHub Pages. The build uses `--buildFuture` so future-dated posts (e.g. upcoming events) are always included.
+Runs hourly at minute 17, on each push to `main`, and manually. Tests and imports the Fastmail calendar. Fetches the latest Waynedale News RSS feed into `data/waynedale_feed.json` (falls back gracefully if the feed is unreachable), builds the Hugo site, and deploys to GitHub Pages. The build uses `--buildFuture` so future-dated posts (e.g. upcoming events) are always included.
 
 ### 2. Local News Fetcher (`fetch-news.yml`)
 Runs every **Monday at 8 AM Eastern**. Searches Google News and the Waynedale News RSS feed for articles mentioning "Indian Village". New articles are saved as draft posts in `content/posts/` and a pull request is opened for review. Merge the PR to publish; close it to discard.

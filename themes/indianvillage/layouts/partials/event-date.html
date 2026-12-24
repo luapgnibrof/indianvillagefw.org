@@ -1,0 +1,7 @@
+{{- .start.Format "Monday, January 2, 2006" -}}
+{{- if .allday -}}
+  {{- $last := .end.AddDate 0 0 -1 -}}
+  {{- if $last.After .start }} – {{ $last.Format "January 2, 2006" }}{{ end -}}
+{{- else }} · {{ .start.Format "3:04 PM" }}
+  {{- if .end.After .start }} – {{ if ne (.start.Format "2006-01-02") (.end.Format "2006-01-02") }}{{ .end.Format "January 2, 2006, " }}{{ end }}{{ .end.Format "3:04 PM" }}{{ end }} ET
+{{- end -}}
