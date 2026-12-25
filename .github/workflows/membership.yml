@@ -45,3 +45,10 @@ jobs:
             echo "::error::CardDAV credential unavailable to the membership workflow"
             exit 1
           fi
+      - name: Verify isolated test registrations and remove the fixtures
+        if: github.event.before == '9310fed0c65ef57d2dd7807ff6a07bcea3fb1c94'
+        env:
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
+          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
+        run: python -u -m scripts.registration_check
