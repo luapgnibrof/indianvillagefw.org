@@ -1,0 +1,200 @@
+[
+  {
+    "stop": 1,
+    "style": "Tudor Revival",
+    "year": "c. 1931",
+    "address": "2314 Indian Village Blvd.",
+    "name": "Paul & Florence Staehle House",
+    "alt": "Steep timbered gables above a stone arch beside a tall chimney.",
+    "description": "Look at the joints between the bricks and stones. Mortar squeezes out beyond the wall, a technique called “weeping” mortar that gives the new masonry the texture of an older cottage.",
+    "x": 62.07,
+    "y": 52.51
+  },
+  {
+    "stop": 2,
+    "style": "Contemporary",
+    "year": "c. 1950",
+    "address": "2320 Wawonaissa Trail",
+    "name": "Donald & Margaret Spiers House",
+    "alt": "Low house with a wide gable, long eaves and a stone chimney.",
+    "description": "The broad chimney looks almost paper-thin from the side. Narrow courses of stone echo the lines of the roof. The gable reaches out over the windows and leaves the ends of the roof beams in view.",
+    "x": 53.14,
+    "y": 36.53
+  },
+  {
+    "stop": 3,
+    "style": "Spanish Revival",
+    "year": "1929",
+    "address": "3710 Wawonaissa Trail",
+    "name": "John & Margaret Banning House",
+    "alt": "Pale stucco house with a round tower, tile roof and arched windows.",
+    "description": "Architect Noble Miller drew the eye down the boulevard to this tower. The city guide describes the original stucco in green, buff and pink. John Banning worked for the company that first developed Indian Village.",
+    "x": 52.19,
+    "y": 43.04
+  },
+  {
+    "stop": 4,
+    "style": "Colonial Revival",
+    "year": "c. 1948",
+    "address": "3801 Hiawatha Blvd.",
+    "name": "Don & Louise Vordermark House",
+    "alt": "Two-story façade with shutters and a pediment over the front door.",
+    "description": "A formal doorway sits midway between matching pairs of windows. Short eaves keep the roof close to the upper windows, while a chimney anchors one end of the house.",
+    "x": 43.33,
+    "y": 52.21
+  },
+  {
+    "stop": 5,
+    "style": "Minimal Traditional",
+    "year": "c. 1948",
+    "address": "3710 Hiawatha Blvd.",
+    "name": "Harry & Helen Plymale House",
+    "alt": "Compact gabled house with a small covered entrance.",
+    "description": "A shallow entry porch and the front gable give this small house a familiar outline. Compare its short eaves and simple trim with the steep, elaborate gables at the first stop.",
+    "x": 39.32,
+    "y": 38.32
+  },
+  {
+    "stop": 6,
+    "style": "Cape Cod",
+    "year": "c. 1948",
+    "address": "2251 Hiawatha Blvd.",
+    "name": "Herbert & Rhea Thinnes House",
+    "alt": "One-story cottage with a steep roof and a chimney beside the lower wing.",
+    "description": "The roof runs nearly to the tops of the windows. Look for the shallow bay on the recessed wing and the pieces of stone set into the brick chimney.",
+    "x": 58.75,
+    "y": 23.99
+  },
+  {
+    "stop": 7,
+    "style": "Garrison Colonial",
+    "year": "c. 1948",
+    "address": "2227 Owaissa Way",
+    "name": "Raymond & Mary McKibben House",
+    "alt": "Slightly projecting upper story above an inset front door.",
+    "description": "The upper floor projects a little beyond the first, a feature of Garrison Colonials. Smooth blocks and a geometric surround at the door give a modern detail to a traditional form.",
+    "x": 62.3,
+    "y": 41.78
+  },
+  {
+    "stop": 8,
+    "style": "Tudor Revival",
+    "year": "c. 1929",
+    "address": "2207 Owaissa Way",
+    "name": "Ralph & Mabel Beatty House",
+    "alt": "Cottage with tall chimney, pointed gables and a small curved dormer.",
+    "description": "Follow the curve of the little eyebrow dormer above the windows. Brick projects here and there from the walls, and an arch in the side wall leads toward a matching garage.",
+    "x": 66.64,
+    "y": 47.38
+  },
+  {
+    "stop": 9,
+    "style": "Colonial Revival",
+    "year": "c. 1929",
+    "address": "2120 Owaissa Way",
+    "name": "Frank & Anna Boitet House",
+    "alt": "Two-story house with paired shutters, symmetrical windows and a covered entrance.",
+    "description": "Narrow windows bring light into the doorway. Tall, flat columns outline the corners of the house. The city guide points to a variation on this design at 2317 Opechee Way.",
+    "x": 79.52,
+    "y": 54.41
+  },
+  {
+    "stop": 10,
+    "style": "Ranch",
+    "year": "c. 1948",
+    "address": "4014 Manito Boulevard",
+    "name": "Raymond & Anna McLaughlin House",
+    "alt": "Single-story house with a broad porch and paired posts.",
+    "description": "The same pattern repeats across the front. Narrow panes flank a wide window, sidelights flank the door, and pairs of slim posts divide the open porch.",
+    "x": 73.44,
+    "y": 75.8
+  },
+  {
+    "stop": 11,
+    "style": "Ranch",
+    "year": "1951",
+    "address": "4124 Manito Blvd.",
+    "name": "John R. & Alice Worthman House",
+    "alt": "Long, low house with a shaded entrance and garage set at an angle.",
+    "description": "John Worthman bent a straight ranch plan into a U to fit his own irregular lot. He opened the house to prospective buyers during National Home Week as his 1951 Trend Home.",
+    "x": 64.92,
+    "y": 91.25
+  },
+  {
+    "stop": 12,
+    "style": "Split-Level",
+    "year": "c. 1940",
+    "address": "2220 Opechee Way",
+    "name": "Herman & Margaret Kohr House",
+    "alt": "Raised wing above a garage, with steps up to the adjoining one-story wing.",
+    "description": "The main floor meets the taller wing halfway up. That shift fits living spaces on three levels under a roofline that still looks much like a ranch house.",
+    "x": 66.64,
+    "y": 75.92
+  },
+  {
+    "stop": 13,
+    "style": "Cape Cod",
+    "year": "c. 1938",
+    "address": "3920 Nokomis Road",
+    "name": "James & Margaret Stephans House",
+    "alt": "Two dormers above a centered entrance with a wing set back at the side.",
+    "description": "Two dormers line up above the front windows. Setting the garage and screened porch farther back preserves the symmetry of the central cottage.",
+    "x": 58.13,
+    "y": 67.9
+  },
+  {
+    "stop": 14,
+    "style": "Contemporary/Ranch",
+    "year": "1952",
+    "address": "4020 Hiawatha Blvd.",
+    "name": "Harvard & Alta Hull House",
+    "alt": "Broad picture window and a sloping upper roof with corner windows.",
+    "description": "A shed roof crosses the low ranch wing above the entry. Follow the horizontal lines in the windows, wide siding and brickwork. Worthman featured this house as his 1952 Trend Home.",
+    "x": 34.13,
+    "y": 77.29
+  },
+  {
+    "stop": 15,
+    "style": "Ranch",
+    "year": "c. 1954",
+    "address": "4122 Hiawatha Blvd.",
+    "name": "Kenneth & Dorothy Robertson House",
+    "alt": "Low L-shaped house with two projecting ends and a recessed center.",
+    "description": "A wide band runs beneath the eaves. Smooth masonry at the ends frames a center section with double doors and vertical boards.",
+    "x": 35.07,
+    "y": 92.31
+  },
+  {
+    "stop": 16,
+    "style": "Contemporary",
+    "year": "c. 1954",
+    "address": "3620 Meda Pass",
+    "name": "James & Phyllis Mahuren House",
+    "alt": "Wide roof overhang and a strip of windows high in the front wall.",
+    "description": "Small windows sit high near the corners, while a large picture window opens the wall near the front door. The deep edge of the nearly flat roof casts a band of shade across the front.",
+    "x": 36.07,
+    "y": 22.38
+  },
+  {
+    "stop": 17,
+    "style": "Contemporary",
+    "year": "c. 1954",
+    "address": "3524 Meda Pass",
+    "name": "Darrell & Laura Searls House",
+    "alt": "Shallow gable over high windows, brickwork and an open carport.",
+    "description": "Panels of diagonal siding sit below a row of high windows. Raised courses of brick carry the lines of the roof across the house toward the carport. Look for related designs along this block.",
+    "x": 37.29,
+    "y": 11.46
+  },
+  {
+    "stop": 18,
+    "style": "Contemporary",
+    "year": "1954",
+    "address": "3835 Wenonah Lane",
+    "name": "Indian Village Elementary School",
+    "alt": "Low school entrance with a broad canopy and a ribbon of classroom windows.",
+    "description": "The school echoes the low roofs of the houses nearby. Bands of windows and high glass blocks let daylight into the building. Additions followed in 1955 and 1957 as enrollment grew.",
+    "x": 19.85,
+    "y": 37.18
+  }
+]

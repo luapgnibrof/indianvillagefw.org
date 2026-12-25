@@ -1,0 +1,21 @@
+{{- $slug := .Get "image" -}}
+{{- $scan := printf "images/history/%s.jpg" $slug | relURL -}}
+{{- $edit := printf "images/history/interpretations/%s.webp" $slug | relURL -}}
+{{- $cover := eq $slug "brochure-cover" -}}
+{{- $first := cond $cover $scan $edit -}}
+{{- $other := cond $cover $edit $scan -}}
+<figure class="history-photo{{ if $cover }} history-cover{{ end }}">
+  <a href="{{ $first }}">
+    <img src="{{ $first }}" alt="{{ .Get "alt" }} ({{ if $cover }}original scan{{ else }}AI colorization{{ end }})" width="{{ if $cover }}797{{ else }}1448{{ end }}" height="{{ if $cover }}600{{ else }}1086{{ end }}" {{ if ne $slug "boulevard-cars" }}loading="lazy"{{ end }}>
+  </a>
+  <figcaption>
+    <span class="history-label">{{ if $cover }}Original cover{{ else }}AI colorization{{ end }}</span>
+    {{ .Get "caption" }}
+    <details>
+      <summary>{{ if $cover }}See the AI restoration{{ else }}Compare with the original scan{{ end }}</summary>
+      <a href="{{ $other }}">
+        <img src="{{ $other }}" alt="{{ .Get "alt" }} ({{ if $cover }}AI restoration{{ else }}original scan{{ end }})" loading="lazy">
+      </a>
+    </details>
+  </figcaption>
+</figure>

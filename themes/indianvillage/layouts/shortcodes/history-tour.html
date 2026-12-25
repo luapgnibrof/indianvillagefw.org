@@ -1,0 +1,36 @@
+{{- $stops := hugo.Data.history_tour -}}
+{{- $pdf := "docs/historic-district-tour.pdf" | relURL -}}
+<figure class="tour-map" id="tour-map">
+  <div class="tour-plan">
+    <img src="{{ "images/history/tour/map.png" | relURL }}" alt="City map of the historic district with stops 1 through 18, from Indian Village Boulevard to the school on Wenonah Lane." width="1090" height="804" loading="lazy">
+    <nav class="tour-key" aria-label="Jump to a walking tour stop">
+      {{- range $stops }}
+      <a href="#stop-{{ .stop }}" aria-label="Stop {{ .stop }}, {{ .address }}" title="{{ .address }}"
+         style="{{ printf "left:%.2f%%;top:%.2f%%" .x .y | safeCSS }}">{{ .stop }}</a>
+      {{- end }}
+    </nav>
+  </div>
+  <figcaption>
+    Choose a number to see the building. <a href="{{ $pdf }}#page=7">Open the city map in the tour PDF</a>
+  </figcaption>
+</figure>
+<div class="tour-stops">
+  {{- range $stops }}
+    {{- $photo := printf "images/history/tour/stop-%02d.jpg" (int .stop) | relURL -}}
+    {{- $page := add 8 (div (sub (int .stop) 1) 2) -}}
+    {{- $heading := cond (eq (int .stop) 18) .name .style -}}
+    <article class="tour-stop" id="stop-{{ .stop }}" aria-labelledby="house-{{ .stop }}">
+      <a class="tour-shot" href="{{ $photo }}" aria-label="Enlarge the city photograph of {{ .address }}">
+        <img src="{{ $photo }}" alt="{{ .alt }}" loading="lazy" width="525" height="375">
+        <span aria-hidden="true">{{ .stop }}</span>
+      </a>
+      <div class="tour-copy">
+        <span class="history-label" id="{{ printf "%s, %s — %s" $heading .year .address | anchorize }}">{{ .style }} · {{ .year }}</span>
+        <h3 id="house-{{ .stop }}"><span class="tour-number">Stop {{ .stop }}. </span>{{ .address }}</h3>
+        <p class="tour-name">{{ .name }}</p>
+        <p>{{ .description }}</p>
+        <footer><a href="{{ $pdf }}#page={{ $page }}" aria-label="Read the city guide for stop {{ .stop }} in the PDF">City guide (PDF)</a><a href="#tour-map">Back to map ↑</a></footer>
+      </div>
+    </article>
+  {{- end }}
+</div>
