@@ -33,7 +33,9 @@ The current Board of Directors is listed on the [About Us](/about/) page. The Bo
 
 **What are the covenants / CC&Rs?**
 
-Indian Village was developed across eight separate subdivisions between 1927 and 1956, each with its own set of recorded covenants. These historical covenants have either **expired or lack enforceable mechanisms**. In January 2024, the IVCA adopted a new [Constitution and Bylaws](/docs/ivca-2024-constitution-and-bylaws.pdf), filed with the Allen County Recorder, which serves as the sole current governing document for the association. The historical covenants are preserved for reference on the [Documents](/documents/) page. For more background on the legal history, see our [Survey and Voluntary Association](/posts/2023-01-22-survey-and-voluntary-association/) post.
+CC&Rs are covenants, conditions and restrictions. The [historical covenant listing](/documents/#historical-protective-covenants) follows the seven sections on the neighborhood’s historical map. It lists Amended A separately from Section A and includes both Indian Hills filings under Section F.
+
+The [2024 Constitution and Bylaws](/docs/ivca-2024-constitution-and-bylaws.pdf) govern the association. For background on the earlier covenants, see [Survey and Voluntary Association](/posts/2023-01-22-survey-and-voluntary-association/).
 
 ---
 
@@ -51,7 +53,7 @@ Yes. The Indian Village Historic District was listed on the National Register in
 
 **Where is the neighborhood boundary?**
 
-The Indian Village Neighborhood consists of eight sections developed between 1927 and 1956. It is bounded roughly by Nuttman Avenue to the north, Bluffton Road to the east, Engle Road to the south, and the Norfolk Southern railroad right-of-way to the west. See the [Neighborhood Map](/map/) page or the [Assessor's Map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/Assessors%20Map%20of%20Indian%20Village%20and%20Indian%20Hills.png) for details.
+The [historical section map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/IV%20Map%20Sections.jpg) shows the neighborhood’s seven sections. Indian Village is bounded roughly by Nuttman Avenue to the north, Bluffton Road to the east, Engle Road to the south, and the Norfolk Southern railroad right-of-way to the west. See the [Neighborhood Map](/map/) page or the [Assessor's Map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/Assessors%20Map%20of%20Indian%20Village%20and%20Indian%20Hills.png) for details.
 
 ---
 

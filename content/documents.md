@@ -34,23 +34,27 @@ The following documents have been **superseded** by the 2024 Constitution and By
 
 ## Historical Protective Covenants
 
-Indian Village was developed across eight separate subdivisions between 1927 and 1956, each with its own set of recorded covenants. These covenants are **historical documents** — they either have expired or lack enforceable mechanisms. The 2024 Constitution and Bylaws is now the sole governing document for the association. These covenants are preserved here for reference and historical interest.
+The [historical section map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/IV%20Map%20Sections.jpg) shows seven sections of Indian Village. Find your lot on the map, then match its section and color to the records below.
 
-| Section | Established | Document |
-|---------|-------------|----------|
-| Section A | 1927 | [Original](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1927-06%20INDIAN%20VILLAGE%20SEC%20A.pdf) · [Amended](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1927-05%20INDIAN%20VILLAGE%20SEC%20A%20AMENDED.pdf) |
-| Section B | 1945 | [Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1945-09%20INDIAN%20VILLAGE%20SEC%20B.pdf) · [1946 Amendment](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1946-04%20INDIAN%20VILLAGE%20SEC%20B%20(B16A2-P109).pdf) |
-| Section C | 1947 | [Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1947-07%20INDIAN%20VILLAGE%20SEC%20C.pdf) |
-| Section D | 1950 | [Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1950-06%20INDIAN%20VILLAGE%20SEC%20D.pdf) |
-| Section E | 1953 | [Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1953-08%20INDIAN%20VILLAGE%20SEC%20E.pdf) |
-| Indian Hills (Sec F) | 1953 | [Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1953-04%20Protective%20Covenants%20Indian%20Hills.pdf) · [Extended (1956)](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1956-02%20Protective%20Covenants%20Indian%20Hills%20Extended.pdf) |
-| Indian Village Inc. | 1957 | [Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1957-08%20INDIAN%20VILLAGE%20INC.pdf) |
+| Section on the map | Historical records (PDF) |
+|---|---|
+| **Section A** (light green)<br>Indian Village Boulevard and both ends of Manito Boulevard | [1927 original plat](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1927-06%20INDIAN%20VILLAGE%20SEC%20A.pdf) |
+| **Amended A** (dark green)<br>Hiawatha Boulevard between Algonquin Pass and Ojibway Trail | [1928 amended plat, lots 204–217](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1927-05%20INDIAN%20VILLAGE%20SEC%20A%20AMENDED.pdf) |
+| **Section B** (yellow)<br>Wawonaissa Trail between Manito Boulevard and Owaissa Way | [1945 plat and covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1945-09%20INDIAN%20VILLAGE%20SEC%20B.pdf)<br>[1946 amendment](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1946-04%20INDIAN%20VILLAGE%20SEC%20B%20(B16A2-P109).pdf) |
+| **Section C** (red)<br>Engle Road near Muscoday Pass and Wawonaissa Trail | [1947 plat and covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1947-07%20INDIAN%20VILLAGE%20SEC%20C.pdf) |
+| **Section D** (white)<br>Hiawatha Boulevard, Meda Pass and Wenonah Lane south of Ojibway Trail | [1950 plat and covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1950-06%20INDIAN%20VILLAGE%20SEC%20D.pdf) |
+| **Section E** (purple)<br>Meda Pass and Wenonah Lane near Nuttman Avenue | [1953 plat and covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1953-08%20INDIAN%20VILLAGE%20SEC%20E.pdf) |
+| **Section F — Indian Hills** (pink)<br>Indian Hills Drive, Mound Pass and Enola Court | [1953 Indian Hills](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1953-04%20Protective%20Covenants%20Indian%20Hills.pdf)<br>[1956 Indian Hills Extended](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1956-02%20Protective%20Covenants%20Indian%20Hills%20Extended.pdf) |
 
-**Later filings (also historical):**
+The **Amended A** plat, recorded May 18, 1928, replaced 19 original Section A lots with 14 larger lots. The map shows these lots separately. It groups Indian Hills and Indian Hills Extended together as **Section F**.
+
+**Later filings**
+
 - [1991 Protective Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1991-09%20Protective%20Covenants.pdf)
 - [1998 Amendment to Protective Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1998-01%20Amendment%20to%20the%20Indian%20Village%20Protective%20Covenants.pdf)
-- [First Amendment to Declaration of Restrictions (Lots 1–203)](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/First%20Amendment%20to%20the%20Declaration%20of%20Restrictions%20for%20Lots%201%20to%20203.pdf)
-- [Finding Your Covenants — Allen County Recorder Guide](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/Allen%20County%20Recorder%20Finding%20Your%20Covenants.pdf)
+- [First Amendment to the Declaration of Restrictions for Section A, lots 1–203](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/First%20Amendment%20to%20the%20Declaration%20of%20Restrictions%20for%20Lots%201%20to%20203.pdf)
+
+For help finding records for a specific property, see the Allen County Recorder’s guide, [Finding Your Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/Allen%20County%20Recorder%20Finding%20Your%20Covenants.pdf).
 
 ---
 
