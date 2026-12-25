@@ -1,10 +1,10 @@
 ---
 title: "Neighborhood Map"
 type: "page"
-description: "Find your Indian Village section on the color-coded neighborhood map and open its historical plats and covenants."
+description: "Look up your Indian Village address on the color-coded section map and open its historical plats and covenants."
 ---
 
-Select one of the seven sections to see its historical covenants and plats. You can also open the PDFs directly from the list below the map.
+Enter your address or select a section on the map to find its historical covenants and plats.
 
 {{< section-map >}}
 

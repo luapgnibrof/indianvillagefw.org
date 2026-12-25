@@ -913,8 +913,8 @@ figure.medium {
 .map-places { fill: #445b5a; stroke-width: 2px; stroke: #ffffffb8; font-weight: 500; }
 .map-area { cursor: pointer; scroll-margin-top: 2rem; }
 .map-area:focus { outline: none; }
-.map-area:is(:hover, :focus, :target) .map-blocks { stroke: #133c74; stroke-width: 4.5; }
-.map-area:is(:hover, :focus, :target) .map-marker { fill: #1456c2; stroke-width: 5; }
+.map-area:is(:hover, :focus, .is-match, :target) .map-blocks { stroke: #133c74; stroke-width: 4.5; }
+.map-area:is(:hover, :focus, .is-match, :target) .map-marker { fill: #1456c2; stroke-width: 5; }
 .page-content .map-key { list-style: none; margin: 0.5rem 0 1rem; }
 .map-key li {
   display: grid;
@@ -951,3 +951,52 @@ figure.medium {
   .section-map { break-inside: avoid; print-color-adjust: exact; }
   .section-map a::after, .map-key a::after, .section-covenants a::after { content: none; }
 }
+
+/* Address search appears only when the local index is ready. */
+#section-lookup {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #cdd6df;
+  border-radius: 8px;
+  background: #fff;
+  container-type: inline-size;
+}
+#section-lookup label { font-weight: 650; color: #1e3a5f; }
+.lookup-fields { display: flex; gap: 0.5rem; margin: 0.4rem 0; }
+.lookup-fields input {
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  border: 1px solid #788ba0;
+  border-radius: 4px;
+  padding: 0.5rem 0.7rem;
+}
+.lookup-fields .btn { border: 0; font: inherit; cursor: pointer; min-height: 44px; }
+#lookup-hint { color: #495b6a; display: block; }
+#section-result:not(:empty) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #d1dbe6;
+}
+#section-result > div { grid-column: 1 / -1; font-size: 0.94rem; color: #495b6a; }
+#section-result .map-key-name { font-size: 1.1rem; }
+#section-result button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.4rem;
+  color: #1d4ed8;
+}
+#section-result .map-records { padding: 0; }
+#section-result a { padding-block: 0.3rem; text-decoration: underline; }
+#section-result button:hover { text-decoration: underline; }
+.village-plan.has-match .map-area:not(.is-match, :hover, :focus) { opacity: 0.46; }
+@container (max-width: 390px) {
+  .lookup-fields { flex-direction: column; }
+  .lookup-fields input { flex: auto; width: 100%; }
+}
+@media print { #section-lookup { display: none; } }
