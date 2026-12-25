@@ -156,9 +156,30 @@ class CheckBook(PersonalBook):
         print("PASS No test card remains, existing people and all group memberships match baseline")
 
 
+class MemoryBook:
+    """Exercise live IMAP even when CardDAV has not been configured."""
+    def start(self):
+        from scripts.test_registration import TestBook
+        self.book = TestBook()
+        self.apply = self.book.apply
+        print("Testing real Fastmail IMAP with simulated contact writes only")
+
+    def verify(self, expected):
+        self.book.load()
+        cards = [card for card in self.book.people if EMAIL in card.emails]
+        require(len(cards) == int(bool(expected)), "Simulated contact count mismatch")
+        if cards:
+            groups = {k for k, g in self.book.groups.items() if cards[0].uid in g.members()}
+            require(groups == {expected}, "Simulated group mismatch")
+
+    def cleanup(self):
+        pass
+
+
 def exercise(mail, book):
     book.start()
-    print("PASS Loaded live CardDAV contacts and both private role groups")
+    if isinstance(book, CheckBook):
+        print("PASS Loaded live CardDAV contacts and both private role groups")
     try:
         for role, expected in [(BLANK, None), ("Owner", "Owners"), ("Owner", "Owners"),
                                ("Renter", "Renters"), (BLANK, "Renters"), ("Owner", "Owners")]:
@@ -176,7 +197,9 @@ def exercise(mail, book):
             require(done[0].split() == [str(number).encode()] and not list(sync.pending(mail)),
                     "Registration not marked complete")
             book.verify(expected)
-            print("PASS", role, "->", expected or "no card", "verified from a fresh server read")
+            print("PASS", role, "->", expected or "no card",
+                  "verified from a fresh server read" if isinstance(book, CheckBook)
+                  else "verified with real IMAP and simulated CardDAV")
     finally:
         book.cleanup()
 
@@ -187,7 +210,7 @@ def main():
         sync.checked(mail.login(os.environ["FASTMAIL_USERNAME"].strip(),
                                 os.environ["FASTMAIL_APP_PASSWORD"].strip()))
         with mailbox(mail):
-            exercise(mail, CheckBook())
+            exercise(mail, MemoryBook() if "--mail-only" in sys.argv else CheckBook())
 
 
 if __name__ == "__main__":

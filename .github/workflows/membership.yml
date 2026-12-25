@@ -39,14 +39,19 @@ jobs:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
           FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
+          CHECK_VARIABLE: ${{ vars.FASTMAIL_CARDDAV_PASSWORD != '' }}
         run: |
           python -m scripts.membership
+          if [[ "$CHECK_VARIABLE" == 'true' ]]; then
+            echo "::warning::CardDAV setting also exists as an Actions variable"
+          fi
           if [[ -z "$FASTMAIL_CARDDAV_PASSWORD" ]]; then
+            python -u -m scripts.registration_check --mail-only
             echo "::error::CardDAV credential unavailable to the membership workflow"
             exit 1
           fi
       - name: Verify isolated test registrations and remove the fixtures
-        if: github.event.before == '9310fed0c65ef57d2dd7807ff6a07bcea3fb1c94'
+        if: github.event.before == '749b0af8525b551a77cae29837a31f2a7a949caf'
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
