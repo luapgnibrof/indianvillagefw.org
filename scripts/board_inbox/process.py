@@ -60,7 +60,7 @@ def verify_file(item):
 def check_one(db, inbox, identifier, blob):
     key = "fb-" + identifier
     row = db.rows.get(key)
-    if row and row["status"] in ("sending", "confirming"):
+    if row and review.uncertain_delivery(row):
         raise RuntimeError("Check uncertain mail before retrying")
     if row and row["status"] in DONE:
         if row["blob"] != blob:
@@ -87,7 +87,7 @@ def check_one(db, inbox, identifier, blob):
         return
     if row["snapshot"] != item["snapshot"]:
         raise RuntimeError("Rendering changed after review")
-    review.check_decision(db, inbox, row)
+    review.check_decision(db, inbox, row, item)
     if row["status"] != "approved":
         return
 

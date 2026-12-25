@@ -129,6 +129,13 @@ class Review(unittest.TestCase):
         board.process(self.db, None, self.event)
         publish.assert_not_called()
         self.assertEqual(github.call_args.args[1]["state_reason"], "not_planned")
+        self.assertEqual(deliver.call_count, 2)
+        subject, body, msg_id = deliver.call_args.args
+        self.assertIn("rejection confirmed", subject)
+        self.assertIn(self.event["title"], subject)
+        self.assertIn(self.event["detail"].splitlines()[0], body)
+        self.assertIn("Fastmail or the website calendar", body)
+        self.assertEqual(msg_id, "rejected-" + self.db.rows[self.event["key"]]["ref"])
 
     @patch.object(board, "read", return_value=None)
     @patch.object(board, "github")
@@ -196,5 +203,59 @@ class Review(unittest.TestCase):
         with patch.object(board, "reply", return_value="REJECT"):
             board.check_test(self.db, None, row)
         self.assertEqual(row["status"], "rejected")
+        board.check_test(self.db, None, row)
         board.confirm(self.db, row)
-        deliver.assert_called_once()
+        self.assertEqual(deliver.call_count, 2)
+        self.assertTrue(deliver.call_args.args[0].startswith("TEST"))
+        self.assertIn("This was a test", deliver.call_args.args[1])
+
+    @patch.object(board, "github")
+    @patch.object(board, "deliver")
+    def test_article_rejection_from_reply(self, deliver, github):
+        board.request_review(self.db, self.post)
+        row = self.db.rows[self.post["key"]]
+        code = deliver.call_args.args[1].split("\nREJECT ")[1].split()[0]
+        decision = mail.decision(message(code, row["ref"], "REJECT"), row["ref"],
+                                 row["proof"], row["created"], row["created"])
+        with patch.object(board, "reply", return_value=decision) as reply:
+            self.assertTrue(board.process(self.db, None, self.post))
+            self.assertTrue(board.process(self.db, None, self.post))
+            reply.assert_called_once()
+        self.assertEqual(row["status"], "rejected")
+        self.assertEqual(row["rejection_notice"], "sent")
+        self.assertEqual(deliver.call_count, 2)
+        subject, body, mid = deliver.call_args.args
+        self.assertIn(self.post["title"], subject)
+        self.assertIn("Waynedale News article", body)
+        self.assertNotIn(code, subject + body + mid)
+        self.assertNotIn(self.post["url"], body)
+        github.assert_not_called()
+
+    @patch.object(board, "deliver")
+    @patch.object(board, "reply", return_value="REJECT")
+    def test_rejection_timeout_no_resend(self, reply, deliver):
+        board.request_review(self.db, self.post)
+        row = self.db.rows[self.post["key"]]
+        def timeout(*args):
+            self.assertEqual(row["status"], "rejected")
+            self.assertEqual(row["rejection_notice"], "sending")
+            self.db.save.assert_called_once()
+            raise TimeoutError()
+        self.db.save.reset_mock()
+        deliver.side_effect = timeout
+        with self.assertRaises(TimeoutError):
+            board.process(self.db, None, self.post)
+        with self.assertRaises(RuntimeError):
+            board.process(self.db, None, self.post)
+        self.assertEqual(deliver.call_count, 2)
+
+    @patch.object(board, "deliver")
+    def test_no_backfill_or_expiry_notice(self, deliver):
+        row = dict(status="rejected", snapshot=self.post["snapshot"])
+        self.db.rows[self.post["key"]] = row
+        self.assertTrue(board.process(self.db, None, self.post))
+        row.update(status="pending", created=0)
+        with patch.object(board, "reply", return_value=None):
+            self.assertFalse(board.process(self.db, None, self.post))
+        self.assertEqual(row["status"], "expired")
+        deliver.assert_not_called()

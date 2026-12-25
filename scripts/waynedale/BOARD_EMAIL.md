@@ -14,7 +14,15 @@ if the login is subscribed to the board list. Do not auto-file those replies.
 Fastmail sends each review to board@indianvillagefw.org. Reply directly with
 APPROVE or REJECT and the matching code on the first plain text line. Any
 holder can decide within seven days. The first valid reply wins. Do not
-forward the code. Only the signed-in Facebook reading and drafting stay on the device.
+forward the code.
+
+A new valid REJECT reply triggers a separate Fastmail confirmation to the
+board with the proposal title and outcome. Event notices include the local
+date and time. The message omits the reviewer, reply text and code. Earlier
+rejections, withdrawals, expired reviews and manual closures do not trigger
+mail. Rejections never publish a post or create a calendar entry.
+
+Only the signed-in Facebook reading and drafting stay on the device.
 
 ## Encrypted device inbox
 
@@ -66,6 +74,12 @@ The waynedale-mail-state branch stores public proposal metadata, a random
 reference, timestamps, status and a one-way code verifier. Never merge, delete
 or reset that branch. Never put mail, sender identities, passwords or codes
 in GitHub. A sending or confirming state means the send outcome is uncertain.
+For a rejection, status stays rejected and rejection_notice moves from
+sending to sent. If it stays at sending, the workflow flags the uncertainty
+and will not resend automatically. Verify delivery privately. If definitely
+unsent, send the notice manually once. After verifying delivery, set only
+rejection_notice to sent, leaving status rejected.
+
 Check delivery privately before repairing that branch. If delivery is verified,
 change sending to pending or confirming to confirmed. If definitely unsent,
 remove only that sending record or return confirming to submitted. A pending

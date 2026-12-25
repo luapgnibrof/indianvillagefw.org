@@ -119,7 +119,27 @@ class Reviews(unittest.TestCase):
         self.assertEqual(self.step()["status"], "rejected")
         self.step()
         self.github.assert_not_called()
-        self.deliver.assert_called_once()
+        self.assertEqual(self.deliver.call_count, 2)
+        subject, body, msg_id = self.deliver.call_args.args
+        self.assertIn(DRAFT["title"], subject)
+        self.assertIn("Facebook", body)
+        self.assertIn("original Facebook post is unchanged", body)
+        self.assertNotIn(DRAFT["body"], body)
+        self.assertNotIn(DRAFT["title"], json.dumps(self.db.rows))
+        self.assertEqual(self.db.rows[self.key]["rejection_notice"], "sent")
+        self.live.assert_not_called()
+
+    def test_rejection_timeout(self):
+        self.step()
+        self.reply.return_value = "REJECT"
+        self.deliver.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            self.step()
+        with self.assertRaises(RuntimeError):
+            self.step()
+        self.assertEqual(self.db.rows[self.key]["status"], "rejected")
+        self.assertEqual(self.deliver.call_count, 2)
+        self.github.assert_not_called()
 
     def test_changed_or_withdrawn(self):
         first = self.step()

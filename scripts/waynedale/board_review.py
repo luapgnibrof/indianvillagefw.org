@@ -248,9 +248,9 @@ def request_review(db, item):
     if trial:
         subject = "TEST — " + subject
         intro = ("This is a test of our new board email workflow through GitHub Actions and Fastmail. "
-                 "This example is already live. Approval will send a test confirmation with a link "
+                 "This example is already live. We’ll record your test decision "
                  "without changing the website or calendar.\n\n"
-                 "To test both reviews, please reply to each email separately using its own APPROVE line.")
+                 "Reply with the APPROVE or REJECT line below to receive a test confirmation of that decision.")
     deliver(subject,
             f"""Hi board members,
 
@@ -271,21 +271,55 @@ The first valid reply counts. Please keep the code within the board. It expires 
     db.save()
 
 
-def check_decision(db, inbox, row):
-    if row["status"] == "pending":
-        answer = reply(inbox, row)
-        if answer:
-            row["status"] = "approved" if answer == "APPROVE" else "rejected"
-        elif time.time() >= row["created"] + WEEK:
-            row["status"] = "expired"
-        else:
-            return
+def rejection_message(item, trial):
+    title = item["title"]
+    if item["kind"] == "event":
+        label = "calendar event"
+        title += " — " + item["detail"].splitlines()[0]
+        outcome = "This review won’t add the event to Fastmail or the website calendar."
+    elif "board_section" in item:
+        label = "website draft from Facebook"
+        outcome = "This draft won’t be published on the website. The original Facebook post is unchanged."
+    else:
+        label = "Waynedale News article"
+        outcome = "This draft won’t be published in Local News on the Indian Village website."
+    subject = f"IVCA rejection confirmed — {title}"
+    if trial:
+        subject = "TEST — " + subject
+        outcome = "This was a test. The existing website and calendar entries are unchanged."
+    body = (f"Hi board members,\n\nWe recorded the board’s rejection of this {label}.\n\n"
+            f"{title}\n\n{outcome}\n\nNo further action is needed.")
+    return subject, body
+
+
+def uncertain_delivery(row):
+    return row["status"] in ("sending", "confirming") or row.get("rejection_notice") == "sending"
+
+
+def check_decision(db, inbox, row, item):
+    if row["status"] != "pending":
+        return
+    answer = reply(inbox, row)
+    if answer == "APPROVE":
+        row["status"] = "approved"
+    elif answer == "REJECT":
+        # Persist the decision and claim the send together before contacting SMTP.
+        # Store no rejected draft text, private email or reviewer identity here.
+        row.update(status="rejected", rejection_notice="sending")
         db.save()
+        subject, body = rejection_message(item, "test_item" in row)
+        deliver(subject, body, "rejected-" + row["ref"])
+        row["rejection_notice"] = "sent"
+    elif time.time() >= row["created"] + WEEK:
+        row["status"] = "expired"
+    else:
+        return
+    db.save()
 
 
 def check_test(db, inbox, row):
     # A separate namespace keeps test decisions out of both publishing paths.
-    check_decision(db, inbox, row)
+    check_decision(db, inbox, row, row["test_item"])
     if row["status"] == "approved":
         row.update(status="submitted", submitted=int(time.time()), published=row["test_item"])
         db.save()
@@ -332,7 +366,7 @@ def process(db, inbox, item):
     row = db.rows.get(key)
     if row and row["status"] in ("submitted", "confirmed", "confirming"):
         return row["snapshot"] == item["snapshot"]
-    if row and row["status"] == "sending":
+    if row and uncertain_delivery(row):
         raise RuntimeError("Uncertain delivery")
     if not row or row["snapshot"] != item["snapshot"]:
         if is_event:
@@ -343,7 +377,7 @@ def process(db, inbox, item):
         refresh(item)
         request_review(db, item)
         return False
-    check_decision(db, inbox, row)
+    check_decision(db, inbox, row, item)
     if row["status"] == "rejected":
         if is_event:
             refresh(item)
@@ -410,7 +444,7 @@ def run(inbox, active):
                     print(f"::error::Test reply check failed ({type(exc).__name__}).")
                     errors += 1
                     continue
-            if row["status"] in ("sending", "confirming"):
+            if uncertain_delivery(row):
                 print("::error::Uncertain mail delivery. Check Fastmail before reconciling the ledger.")
                 errors += 1
             if row["status"] == "submitted":
