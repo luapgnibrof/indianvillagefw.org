@@ -22,7 +22,7 @@
     "proof": "ffb64ac5d859fe3187ce28368c307e345c7e06494494adc18b64f1791826c3e2",
     "ref": "abaed73f5855def46d48",
     "snapshot": "3f46ee1f27f03a5ae3bafe54e80fd263e80529345bcbe282ec18c2ba4a54c935",
-    "status": "sending",
+    "status": "pending",
     "test_item": {
       "data": {
         "date": "2027-01-21",
