@@ -32,9 +32,28 @@
   "test-waynedale-grant-event-v1": {
     "created": 1798165351,
     "proof": "ffb64ac5d859fe3187ce28368c307e345c7e06494494adc18b64f1791826c3e2",
+    "published": {
+      "data": {
+        "date": "2027-01-21",
+        "end": "19:00",
+        "location": "Globe Room at the Allen County Public Library\u2019s Main Library, 900 Library Plaza, Fort Wayne",
+        "source": "https://waynedalenews.com/2026/12/residents-can-turn-neighborhood-ideas-into-reality-with-city-grant/",
+        "start": "18:00",
+        "title": "Neighborhood Grant Workshop"
+      },
+      "detail": "Thursday, January 21, 2027 from 6 to 7 p.m. Fort Wayne time\nGlobe Room at the Allen County Public Library\u2019s Main Library, 900 Library Plaza, Fort Wayne\n\nSource\nhttps://waynedalenews.com/2026/12/residents-can-turn-neighborhood-ideas-into-reality-with-city-grant/",
+      "key": "test-waynedale-grant-event-v1",
+      "kind": "event",
+      "number": 8,
+      "snapshot": "3f46ee1f27f03a5ae3bafe54e80fd263e80529345bcbe282ec18c2ba4a54c935",
+      "title": "Neighborhood Grant Workshop",
+      "uid": "cb880eca-ec27-566a-ba10-ab7820b3e045",
+      "url": "https://indianvillagefw.org/events/#event-cb880eca-ec27-566a-ba10-ab7820b3e045"
+    },
     "ref": "abaed73f5855def46d48",
     "snapshot": "3f46ee1f27f03a5ae3bafe54e80fd263e80529345bcbe282ec18c2ba4a54c935",
-    "status": "approved",
+    "status": "submitted",
+    "submitted": 1798165639,
     "test_item": {
       "data": {
         "date": "2027-01-21",
