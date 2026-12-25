@@ -250,7 +250,7 @@ def request_review(db, item):
         intro = ("This is a test of our new board email workflow through GitHub Actions and Fastmail. "
                  "This example is already live. Approval will send a test confirmation with a link "
                  "without changing the website or calendar.\n\n"
-                 "To test both reviews, please reply to each email separately using its own APPROVE line.")
+                 "To test approval, copy the APPROVE line below into your reply.")
     deliver(subject,
             f"""Hi board members,
 
