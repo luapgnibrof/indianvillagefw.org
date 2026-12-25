@@ -71,6 +71,17 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(book.path, "/dav/addressbooks/user/test@example.org/Default/")
         self.assertEqual(base64.b64decode(book.auth.split()[1]), b"test+Default@example.org:synthetic")
 
+    def test_missing_contact_secret_fails_without_processing_mail(self):
+        with patch.dict(os.environ, FASTMAIL_USERNAME="test@example.org",
+                        FASTMAIL_APP_PASSWORD="synthetic", FASTMAIL_CARDDAV_PASSWORD=""), \
+                patch.object(sync.imaplib, "IMAP4_SSL") as connection, \
+                patch.object(sync, "select"), patch.object(sync, "process") as process, \
+                patch("sys.argv", ["membership", "--apply"]), patch("builtins.print"):
+            connection.return_value.__enter__.return_value.login.return_value = ("OK", [])
+            with self.assertRaisesRegex(RuntimeError, "FASTMAIL_CARDDAV_PASSWORD"):
+                sync.main()
+            process.assert_not_called()
+
     def test_signup(self):
         self.assertEqual(sync.parse(message().as_bytes(), {ADDRESS}), REG)
         r = sync.parse(message("Renter").as_bytes(), {ADDRESS})

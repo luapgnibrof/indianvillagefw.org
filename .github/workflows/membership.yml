@@ -1,13 +1,24 @@
 name: IVCA membership contacts
 
 on:
+  schedule:
+    - cron: '13 * * * *'
   push:
-    branches: [test/ivca-registration-32ebf165]
+    branches: [main]
     paths:
       - '.github/workflows/membership.yml'
-      - 'scripts/registration_check.py'
-      - 'scripts/registration_book.py'
       - 'scripts/membership.py'
+      - 'scripts/registration_book.py'
+      - 'scripts/test_registration.py'
+      - 'data/section_addresses.json'
+      - 'themes/indianvillage/layouts/shortcodes/membership.html'
+      - 'themes/indianvillage/static/js/membership.js'
+  workflow_dispatch:
+    inputs:
+      process:
+        type: boolean
+        description: Apply pending registrations (off for connection check)
+        default: false
 
 permissions:
   contents: read
@@ -18,7 +29,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/test/ivca-registration-32ebf165' && github.repository == 'luapgnibrof/indianvillagefw.org'
+    if: github.ref == 'refs/heads/main' && github.repository == 'luapgnibrof/indianvillagefw.org'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -34,23 +45,15 @@ jobs:
         run: |
           python -m pip install defusedxml==0.7.1
           python -m unittest scripts.test_registration
-      # Isolated check of the secret updated with the Contacts app password.
-      # Only proceed on a successful personal book and group check.
-      - name: Check Fastmail access
+      - name: Check Fastmail and process scheduled requests
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
-          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CALDAV_PASSWORD }}
+          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
+          APPLY: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.process) }}
         run: |
-          python -m scripts.membership
-          if [[ -z "$FASTMAIL_CARDDAV_PASSWORD" ]]; then
-            echo "::error::CardDAV credential unavailable to the membership workflow"
-            exit 1
+          if [[ "$APPLY" == true ]]; then
+            python -m scripts.membership --apply
+          else
+            python -m scripts.membership
           fi
-      - name: Verify isolated test registrations and remove the fixtures
-        if: github.event.before == 'c1f2f44235c3f5bbdd75aad0a14500cc1a3a698d'
-        env:
-          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
-          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
-          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CALDAV_PASSWORD }}
-        run: python -u -m scripts.registration_check

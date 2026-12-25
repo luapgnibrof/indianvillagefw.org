@@ -143,8 +143,7 @@ def main():
             select(mail, folder, True)
         print("Verified access to both registration mail folders.")
         if not os.environ.get("FASTMAIL_CARDDAV_PASSWORD", "").strip():
-            print("::warning::Set FASTMAIL_CARDDAV_PASSWORD to enable contact updates. No changes made.")
-            return
+            raise RuntimeError("Missing contact password. Set FASTMAIL_CARDDAV_PASSWORD in Actions")
         book = PersonalBook()
         book.load()
         print("Verified personal CardDAV book and both registration groups.")
