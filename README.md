@@ -314,7 +314,14 @@ for IMAP. Add a separate **Contacts (CardDAV)** app password with write access a
 the repository Actions secret `FASTMAIL_CARDDAV_PASSWORD`. Use the personal
 address book with private groups named **Owners** and **Renters**. A push or
 a manual run with processing off checks the setup without changing live data.
-A missing contacts password leaves requests in the mailbox for a later run.
+The CardDAV login uses Fastmail's `+Default` suffix for this address book only.
+Keep `FASTMAIL_USERNAME` as the full, unmodified Fastmail email address.
+A missing or rejected password fails the job and leaves registrations pending.
+
+Keep these app passwords separate. Use `FASTMAIL_CARDDAV_PASSWORD` for
+**Contacts** and `FASTMAIL_CALDAV_PASSWORD` for **Calendars**. Run the
+membership workflow with processing off after changing the Contacts password
+to verify the personal address book and both groups.
 
 - Keep registrations in Inbox or **Residents & Membership** until processed.
   The workflow reads messages with subject `IVCA membership registration`.
