@@ -1,0 +1,117 @@
+{{- $index := "documents/" | relURL -}}
+<figure class="section-map" aria-labelledby="section-map-title">
+  <input type="checkbox" id="enlarge-sections" aria-controls="section-viewport" aria-label="Enlarge section map">
+  <div class="map-toolbar">
+    <h2 id="section-map-title">Historical sections</h2>
+    <label for="enlarge-sections">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18 18M5 8H11"/><path class="map-plus" d="M8 5V11"/>
+      </svg>
+      <span class="map-plus">Enlarge map</span><span class="map-fit">Fit map</span>
+    </label>
+  </div>
+  <div class="section-viewport" id="section-viewport" tabindex="0" role="region" aria-label="Section map. Scroll to explore when enlarged.">
+    <svg class="village-plan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 675" role="group" aria-labelledby="plan-title plan-summary">
+      <title id="plan-title">Indian Village, Fort Wayne</title>
+      <desc id="plan-summary">North is up. Choose a colored section to open its historical records. The same links appear below.</desc>
+      {{/* Simplified street and park outlines from Allen County GIS, with schematic river and rail context. */}}
+      <g aria-hidden="true">
+        <rect width="1000" height="675" fill="#f1f0e9"/>
+        <path fill="none" stroke="#fcfcf9" stroke-width="10" d="M753,43 755,156M780,119 755,119M721,0 722,44M785,0 785,42M847,0 848,40M597,0 597,47M658,0 658,46M142,630 144,675M40,340 42,368 41,411 45,632M4,633 6,675M530,0 528,48M828,164 807,161 764,160 759,159 755,156M808,41 810,161M577,621 578,675M379,0 330,40 321,52M992,128 931,136M1000,131 992,128M1000,126 992,128"/>
+        <path fill="#d8e5dc" d="M369 123 368 141 366 153 364 165 359 183 261 159 194 224 197 333 132 334 130 241 357 58 367 58ZM990 323 968 343 954 352 937 369 934 379 911 402 872 450 861 463 851 480 833 524 828 542 826 558 825 601 827 633 835 675 1000 675 1000 316Z"/>
+        <path fill="#e0e4e6" d="M359 183 352 200 303 296 296 313 291 330 197 333 194 224 261 159Z"/>
+        <path fill="#d8e5dc" d="M574 296 571 293 566 293 564 294 558 301 548 315 538 331 538 335 539 338 542 340 575 349 599 359 629 374 661 395 663 396 666 394 667 391 666 388 633 364 620 352 607 339 589 318ZM731 421 742 429 762 400 751 393ZM683 401 680 400 678 402 677 405 678 408 766 470 769 470 772 468 773 465 771 462Z"/>
+        <path fill="none" stroke="#a6d6e8" stroke-width="32" d="M832 695C801 581 813 506 864 439S950 337 1025 283"/>
+        <g fill="none" stroke="#a0a6a8">
+          <defs><path id="rail-line" d="M385,25 416,0M35,675 31,413M32,675 28,643 25,509M410,0 280,104M280,104 95,252 65,280 48,306 38,334 33,364 31,413M420,0 407,10M0,325 29,302M29,302 405,0M31,413 29,302M29,302 28,193 31,136 42,66 60,0M280,104 321,76 385,25M385,25 407,10M407,10 423,0" /></defs>
+          <use href="#rail-line" stroke-width="2.5"/>
+          <use href="#rail-line" stroke-width="6" stroke-dasharray="1.5 6"/>
+        </g>
+        <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <defs><path id="arterial-roads" d="M1000,43 986,38 933,38 633,47 0,57M772,614 660,620 438,625 0,633M767,667 767,675M857,386 844,399 805,460 792,485 782,512 771,553 766,585 763,649 763,658 767,667M857,386 848,404 821,443 808,465 790,504 779,542 774,573 771,658 767,667M954,293 903,336 857,386M1000,272 966,292 963,293 954,293M1000,263 958,288 954,293M917,0 921,46 946,269 954,293" /></defs>
+          <use href="#arterial-roads" stroke="#c1c7ca" stroke-width="18"/>
+          <use href="#arterial-roads" stroke="white" stroke-width="15"/>
+          <path stroke="white" stroke-width="12" d="M528,48 528,63 537,188 541,208 549,238 567,281M104,344 106,483M639,151 601,165 574,178 554,189 528,209 514,221 488,251 467,284 449,319 437,352 431,375 427,431 429,500 436,577 438,625M231,340 237,628M774,477 698,422 634,378 579,354 550,345 525,340M782,466 640,368 595,323 567,281M934,288 905,312 885,334 818,412 753,507 724,546 696,594 684,619M448,50 449,121 442,154 426,195 370,305 363,320 360,334 354,391 352,421 357,525 363,572 366,626M164,342 171,629M651,620 650,610 647,602 624,555 582,508M746,246 731,275 718,320 703,352 614,479 601,495 593,502 548,528 527,537M525,340 503,336 468,334 104,344M714,563 685,520 657,490 603,452 566,433 526,420 503,417 352,417M824,405 686,307 652,272 637,254 628,239 619,218 607,176 604,154 597,47M884,356 867,342 795,289 758,255 727,234 713,228 700,225 683,225 667,227 644,232 614,246 581,268 566,282 554,296 533,325 518,358 510,391 508,429 512,477 516,501 524,529 545,588 546,622M488,251 435,212 423,206 364,182M372,51 373,143 369,168 357,200 306,299 300,315 296,332 295,428 302,627"/>
+        </g>
+      </g>
+      {{ range hugo.Data.sections }}
+        <a id="map-{{ .id }}" class="map-area" href="{{ $index }}#{{ .id }}" aria-label="{{ .title }} historical records, {{ .color }}. {{ .area }}">
+          <title>{{ .title }} · {{ .area }}</title>
+          <path class="map-blocks" fill="{{ .fill }}" fill-rule="evenodd" d="{{ .outline }}"/>
+          <g transform="translate({{ .x }} {{ .y }})" aria-hidden="true">
+            <g class="map-marker">
+              {{ if eq .id "section-amended-a" }}
+                <rect x="-38" y="-21" width="76" height="42" rx="21"/>
+                <text y="8" font-size="23">{{ .marker }}</text>
+              {{ else }}
+                <circle r="23"/>
+                <text y="10" font-size="29">{{ .marker }}</text>
+              {{ end }}
+            </g>
+          </g>
+        </a>
+      {{ end }}
+      <g class="map-labels" aria-hidden="true">
+        <text class="main-street" transform="translate(501 54) rotate(-1)">Nuttman Ave</text>
+        <text class="main-street" transform="translate(432 631) rotate(-1)">Engle Rd</text>
+        <text class="main-street" transform="translate(818 463) rotate(-58)">Bluffton Rd</text>
+        <text transform="translate(939 164) rotate(84)">Brooklyn Ave</text>
+        <text class="main-street" transform="translate(262 347) rotate(-1)">Ojibway Trl</text>
+        <text class="main-street" transform="translate(677 409) rotate(34)">Indian Village Blvd</text>
+        <text transform="translate(112 416) rotate(-90)">Enola Ct</text>
+        <text transform="translate(174 487) rotate(-91)">Mound Pass</text>
+        <text transform="translate(240 487) rotate(-91)">Indian Hills Dr</text>
+        <text transform="translate(302 489) rotate(-91)">Wenonah Ln</text>
+        <text transform="translate(361 516) rotate(-94)">Meda Pass</text>
+        <text transform="translate(434 512) rotate(-94)">Hiawatha Blvd</text>
+        <text transform="translate(420 423) rotate(0)">Opechee Way</text>
+        <text transform="translate(530 496) rotate(-100)">Wawonaissa Trl</text>
+        <text transform="translate(631 561) rotate(56)">Muscoday Pass</text>
+        <text transform="translate(650 437) rotate(-55)" font-size="13">Nokomis Rd</text>
+        <text transform="translate(787 459) rotate(-54)">Manito Blvd</text>
+        <text transform="translate(748 357) rotate(35)">Owaissa Way</text>
+        <text transform="translate(797 300) rotate(41)">Wawonaissa Trl</text>
+        <text transform="translate(539 117) rotate(86)">Algonquin Pass</text>
+        <text transform="translate(577 184) rotate(-27)">Hiawatha Blvd</text>
+        <text transform="translate(412 209) rotate(21)">Wendigo Ln</text>
+        <g class="map-places">
+          <text transform="translate(185 157) rotate(-39)">Railroad</text>
+          <text transform="translate(281 139) rotate(-35)">Psi Ote Park</text>
+          <text x="261" y="250">Indian Village<tspan x="261" dy="18">Elementary</tspan></text>
+          <text x="931" y="521">Foster Park</text>
+          <text transform="translate(838 494) rotate(-60)" fill="#1c597a">St. Marys River</text>
+        </g>
+      </g>
+      <g fill="#203a56" text-anchor="middle" aria-hidden="true">
+        <g transform="translate(101 108)">
+          <text font-size="19" font-weight="700">N</text>
+          <path d="M0 7L-12 44 0 35 12 44Z"/><path fill="#fff" d="M0 14V32L8 39Z"/>
+        </g>
+        <g transform="translate(891 621)">
+          <text font-size="16" y="-10">500 ft</text>
+          <path fill="none" stroke="#203a56" stroke-width="3" d="M-54 -6V0H54V-6"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption>
+    Residential areas follow the <a href="https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/IV%20Map%20Sections.jpg">historical section map</a>.
+    Outlines are approximate and based on <a href="https://acimap.us/viewers/comps/">Allen County GIS</a>.
+  </figcaption>
+</figure>
+
+<h2 id="section-records">Covenants and plats</h2>
+<ul class="map-key" aria-labelledby="section-records">
+  {{ range hugo.Data.sections }}
+    <li>
+      <a href="{{ $index }}#{{ .id }}" class="map-key-name">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="4" fill="{{ .fill }}" stroke="#566878"/></svg>
+        {{ .title }}
+      </a>
+      <div class="map-records">
+        {{ range .records }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}
+      </div>
+    </li>
+  {{ end }}
+</ul>
+<p><a href="{{ $index }}#historical-protective-covenants">All historical covenants and later amendments</a></p>

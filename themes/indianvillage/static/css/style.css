@@ -848,3 +848,106 @@ figure.medium {
   a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
   nav a[href]::after { content: none; }
 }
+
+/* Historical section map and linked covenant index */
+.section-map {
+  container-type: inline-size;
+  margin: 1rem 0 1.5rem;
+  background: #fff;
+  border: 1px solid #cdd6df;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.25rem 1rem;
+  color: #1e3a5f;
+}
+.map-toolbar h2 { font-size: 1.05rem; line-height: 1.25; }
+.map-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+.map-toolbar label:hover { text-decoration: underline; }
+#enlarge-sections { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+#enlarge-sections:focus-visible + .map-toolbar label { outline: 2px solid #2563eb; }
+.map-fit, #enlarge-sections:checked + .map-toolbar .map-plus { display: none; }
+#enlarge-sections:checked + .map-toolbar .map-fit { display: inline; }
+.section-viewport {
+  overflow: auto;
+  border-block: 1px solid #cdd6df;
+  outline-offset: -3px;
+}
+.village-plan { display: block; width: 100%; height: auto; }
+#enlarge-sections:checked ~ .section-viewport { max-height: 72vh; }
+#enlarge-sections:checked ~ .section-viewport .village-plan { width: 1250px; }
+.section-map figcaption {
+  font-size: 0.84rem;
+  text-align: left;
+  color: #495b6a;
+  padding: 0.6rem 1rem;
+}
+.map-blocks { stroke: #566878; stroke-width: 1.5; stroke-linejoin: round; }
+.map-marker { fill: #17314d; stroke: white; stroke-width: 3; }
+.map-marker text { fill: #fff; stroke: none; text-anchor: middle; font-weight: 700; }
+.map-labels {
+  pointer-events: none;
+  fill: #3b4a58;
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+  stroke: white;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.map-places { fill: #445b5a; stroke-width: 2px; stroke: #ffffffb8; font-weight: 500; }
+.map-area { cursor: pointer; scroll-margin-top: 2rem; }
+.map-area:focus { outline: none; }
+.map-area:is(:hover, :focus, :target) .map-blocks { stroke: #133c74; stroke-width: 4.5; }
+.map-area:is(:hover, :focus, :target) .map-marker { fill: #1456c2; stroke-width: 5; }
+.page-content .map-key { list-style: none; margin: 0.5rem 0 1rem; }
+.map-key li {
+  display: grid;
+  grid-template-columns: minmax(13rem, 32%) 1fr;
+  align-items: center;
+  column-gap: 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #d1dbe6;
+}
+.map-key-name { display: flex; align-items: center; gap: 0.6rem; color: #1e3a5f; font-weight: 600; }
+.map-key-name svg { flex: none; }
+.map-records { display: flex; flex-wrap: wrap; column-gap: 1.1rem; font-size: 0.95rem; }
+.map-key a { padding-block: 0.3rem; }
+.section-covenants tr { scroll-margin-top: 2rem; }
+.section-covenants tr:target td { background: #e7f1ff; }
+.section-covenants tr:target { outline: 2px solid #2563eb; }
+@container (max-width: 540px) {
+  #enlarge-sections:not(:checked) ~ .section-viewport .map-marker { transform: scale(1.55); }
+  #enlarge-sections:not(:checked) ~ .section-viewport #map-section-amended-a .map-marker { transform: scale(1.23); }
+  #enlarge-sections:not(:checked) ~ .section-viewport .map-labels > :not(.main-street) { display: none; }
+  #enlarge-sections:not(:checked) ~ .section-viewport .main-street { font-size: 23px; }
+}
+@media (max-width: 960px) {
+  .map-key li { grid-template-columns: 1fr; }
+  .map-records { padding-left: 1.85rem; }
+  .map-toolbar { padding-inline: 0.65rem; }
+  .map-toolbar label { font-size: 0.85rem; }
+  .page-content .section-covenants td, .page-content .section-covenants th { padding: 0.55rem; }
+}
+@media print {
+  .map-toolbar label { display: none; }
+  #enlarge-sections:checked ~ .section-viewport { max-height: none; }
+  #enlarge-sections:checked ~ .section-viewport .village-plan { width: 100%; }
+  .section-map { break-inside: avoid; print-color-adjust: exact; }
+  .section-map a::after, .map-key a::after, .section-covenants a::after { content: none; }
+}

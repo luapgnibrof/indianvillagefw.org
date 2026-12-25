@@ -1,0 +1,20 @@
+<table class="section-covenants">
+  <thead>
+    <tr><th scope="col">Section on the map</th><th scope="col">Historical records (PDF)</th></tr>
+  </thead>
+  <tbody>
+    {{ range hugo.Data.sections }}
+      <tr id="{{ .id }}" tabindex="-1">
+        <td>
+          <a href="{{ "map/" | relURL }}#map-{{ .id }}" aria-label="Show {{ .title }} on the neighborhood map"><strong>{{ .title }}</strong></a> ({{ .color }})<br>
+          {{ .area }}
+        </td>
+        <td>
+          {{ range $index, $record := .records }}
+            {{ if $index }}<br>{{ end }}<a href="{{ $record.url }}">{{ $record.label }}</a>
+          {{ end }}
+        </td>
+      </tr>
+    {{ end }}
+  </tbody>
+</table>

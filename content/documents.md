@@ -34,17 +34,9 @@ The following documents have been **superseded** by the 2024 Constitution and By
 
 ## Historical Protective Covenants
 
-The [historical section map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/IV%20Map%20Sections.jpg) shows seven sections of Indian Village. Find your lot on the map, then match its section and color to the records below.
+The [historical section map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/IV%20Map%20Sections.jpg) shows seven sections of Indian Village. Use the [interactive neighborhood map](/map/) to find your section, or select a section name below to see its location.
 
-| Section on the map | Historical records (PDF) |
-|---|---|
-| **Section A** (light green)<br>Indian Village Boulevard and both ends of Manito Boulevard | [1927 original plat](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1927-06%20INDIAN%20VILLAGE%20SEC%20A.pdf) |
-| **Amended A** (dark green)<br>Hiawatha Boulevard between Algonquin Pass and Ojibway Trail | [1928 amended plat, lots 204–217](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1927-05%20INDIAN%20VILLAGE%20SEC%20A%20AMENDED.pdf) |
-| **Section B** (yellow)<br>Wawonaissa Trail between Manito Boulevard and Owaissa Way | [1945 plat and covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1945-09%20INDIAN%20VILLAGE%20SEC%20B.pdf)<br>[1946 amendment](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1946-04%20INDIAN%20VILLAGE%20SEC%20B%20(B16A2-P109).pdf) |
-| **Section C** (red)<br>Engle Road near Muscoday Pass and Wawonaissa Trail | [1947 plat and covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1947-07%20INDIAN%20VILLAGE%20SEC%20C.pdf) |
-| **Section D** (white)<br>Hiawatha Boulevard, Meda Pass and Wenonah Lane south of Ojibway Trail | [1950 plat and covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1950-06%20INDIAN%20VILLAGE%20SEC%20D.pdf) |
-| **Section E** (purple)<br>Meda Pass and Wenonah Lane near Nuttman Avenue | [1953 plat and covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1953-08%20INDIAN%20VILLAGE%20SEC%20E.pdf) |
-| **Section F — Indian Hills** (pink)<br>Indian Hills Drive, Mound Pass and Enola Court | [1953 Indian Hills](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1953-04%20Protective%20Covenants%20Indian%20Hills.pdf)<br>[1956 Indian Hills Extended](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1956-02%20Protective%20Covenants%20Indian%20Hills%20Extended.pdf) |
+{{< covenant-table >}}
 
 The **Amended A** plat, recorded May 18, 1928, replaced 19 original Section A lots with 14 larger lots. The map shows these lots separately. It groups Indian Hills and Indian Hills Extended together as **Section F**.
 

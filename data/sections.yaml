@@ -1,0 +1,97 @@
+# Shared by the Neighborhood Map and the historical covenant table.
+# The map follows the IVCA historical section key. Outlines are simplified
+# groups of Allen County residential parcels in the SVG's 1000 x 675 viewBox.
+- id: section-a
+  title: Section A
+  color: light green
+  area: Indian Village Boulevard and both ends of Manito Boulevard
+  records:
+    - label: "1927 original plat"
+      url: https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1927-06%20INDIAN%20VILLAGE%20SEC%20A.pdf
+  fill: "#bddb88"
+  marker: "A"
+  x: 713
+  y: 489
+  outline: "M497 141 497 180 491 185 515 207 526 198 529 191 524 127 496 128ZM470 301 458 327 493 327 524 330 540 304 558 281 545 251 535 219 514 239 537 259 498 313ZM403 328 402 300 389 301 390 328ZM421 382 429 345 390 345 382 410 418 410ZM452 344 444 377 440 410 480 409 502 410 503 395 507 378 511 362 517 346 485 344ZM519 383 515 412 543 418 571 428 596 440 622 457 658 407 626 385 596 369 564 357 530 348 523 366ZM503 463 501 423 481 422 439 423 439 456 474 456 474 468ZM417 457 418 423 383 423 382 457ZM567 170 598 155 596 125 572 131 552 142 542 141 546 183ZM609 209 604 193 601 177 575 191 550 207 559 239 571 268 595 250 621 236ZM602 261 590 270 578 280 583 289 601 315 622 339 645 360 675 382 696 353 708 329 681 310 661 292 642 271 627 247ZM541 431 514 425 516 457 540 454 559 475 585 474 598 487 615 468 596 455 578 446 560 438ZM610 150 639 141 628 108 616 111 608 111ZM650 161 630 166 613 172 621 202 632 230 661 221 654 195 659 194ZM666 233 639 242 653 263 670 283 689 300 713 317 722 286 700 283 691 256 687 256 683 231ZM666 490 686 511 699 529 708 542 711 545 715 545 718 544 721 542 764 481 669 414 633 465 651 477ZM646 490 625 475 609 495 629 513 630 512 637 520 656 543 672 566 665 583 649 589 656 604 659 608 664 610 679 610 683 608 686 605 704 569 704 563 690 539 678 522 663 505ZM705 362 686 389 731 421 751 393 762 400 742 429 781 457 817 406 719 337ZM929 284 933 279 936 273 937 267 936 260 905 271 901 266 879 268 844 318 873 338 901 308ZM729 310 724 325 825 396 865 348 836 328 814 354 772 326Z"
+
+- id: section-amended-a
+  title: Amended A
+  color: dark green
+  area: Hiawatha Boulevard between Algonquin Pass and Ojibway Trail
+  records:
+    - label: "1928 amended plat, lots 204–217"
+      url: https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1927-05%20INDIAN%20VILLAGE%20SEC%20A%20AMENDED.pdf
+  fill: "#438562"
+  marker: "Am. A"
+  x: 467
+  y: 274
+  outline: "M483 240 499 223 515 207 491 185 456 219ZM467 262 475 251 448 229 428 260 407 302 402 300 403 328 435 327 441 310 449 293ZM514 239 501 254 489 269 479 284 470 301 498 313 537 259Z"
+
+- id: section-b
+  title: Section B
+  color: yellow
+  area: Wawonaissa Trail between Manito Boulevard and Owaissa Way
+  records:
+    - label: "1945 plat and covenants"
+      url: https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1945-09%20INDIAN%20VILLAGE%20SEC%20B.pdf
+    - label: "1946 amendment"
+      url: https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1946-04%20INDIAN%20VILLAGE%20SEC%20B%20(B16A2-P109).pdf
+  fill: "#ffda60"
+  marker: "B"
+  x: 780
+  y: 218
+  outline: "M676 218 693 218 719 223 741 231 753 237 766 245 777 255 801 283 815 297 829 308 844 318 870 281 815 227 815 183 659 194 654 195 661 221ZM698 232 683 231 687 256 691 256 700 283 722 286 729 267 739 248 718 239ZM770 272 750 255 743 267 738 279 729 310 772 326 814 354 836 328 818 315 800 301 782 284Z"
+
+- id: section-c
+  title: Section C
+  color: red
+  area: Engle Road near Muscoday Pass and Wawonaissa Trail
+  records:
+    - label: "1947 plat and covenants"
+      url: https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1947-07%20INDIAN%20VILLAGE%20SEC%20C.pdf
+  fill: "#ed7871"
+  marker: "C"
+  x: 587
+  y: 575
+  outline: "M516 457 521 494 531 529 549 521 567 511 585 499 598 487 585 474 559 475 540 454ZM509 500 503 463 474 468 474 501 510 613 540 613 540 597 538 585 535 576 523 548 516 526ZM560 530 535 542 548 572 551 585 553 596 553 613 635 611 638 610 640 608 641 604 639 598 630 581 620 564 602 539 580 518ZM609 495 590 511 608 528 623 547 637 568 649 589 665 583 672 566 655 541 634 517 630 512 629 513Z"
+
+- id: section-d
+  title: Section D
+  color: white
+  area: Hiawatha Boulevard, Meda Pass and Wenonah Lane south of Ojibway Trail
+  records:
+    - label: "1950 plat and covenants"
+      url: https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1950-06%20INDIAN%20VILLAGE%20SEC%20D.pdf
+  fill: "#ffffff"
+  marker: "D"
+  x: 394
+  y: 528
+  outline: "M301 419 308 618 360 617 357 572 350 493 347 435 349 390 353 346 301 347ZM265 348 271 619 297 618 290 421 291 347ZM360 379 358 410 382 410 390 345 365 346ZM358 424 359 451 360 488 368 572 371 616 427 615 425 575 418 507 417 457 382 457 383 423ZM439 456 440 506 447 574 449 615 510 613 474 501 474 456Z"
+
+- id: section-e
+  title: Section E
+  color: purple
+  area: Meda Pass and Wenonah Lane near Nuttman Avenue
+  records:
+    - label: "1953 plat and covenants"
+      url: https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1953-08%20INDIAN%20VILLAGE%20SEC%20E.pdf
+  fill: "#b8a0d7"
+  marker: "E"
+  x: 482
+  y: 98
+  outline: "M378 58 379 129 378 145 376 162 371 179 419 198 429 179 434 166 439 152 442 137 444 113 443 56ZM368 189 361 205 313 299 307 315 302 330 356 328 358 318 362 307 414 207ZM407 302 428 260 448 229 424 212 372 312 369 320 367 328 390 328 389 301 402 300ZM454 56 455 113 453 139 449 154 444 170 439 183 429 202 443 209 456 219 497 180 497 141 496 128 524 127 519 55ZM604 53 608 111 616 111 628 108 626 52ZM591 53 536 54 542 141 552 142 572 131 596 125Z"
+
+- id: section-f
+  title: Section F — Indian Hills
+  color: pink
+  area: Indian Hills Drive, Mound Pass and Enola Court
+  records:
+    - label: "1953 Indian Hills"
+      url: https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1953-04%20Protective%20Covenants%20Indian%20Hills.pdf
+    - label: "1956 Indian Hills Extended"
+      url: https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1956-02%20Protective%20Covenants%20Indian%20Hills%20Extended.pdf
+  fill: "#f5b7cf"
+  marker: "F"
+  x: 199
+  y: 474
+  outline: "M44 352 46 497 102 496 98 492 96 487 97 481 101 477 98 351ZM109 352 112 477 116 481 118 486 116 492 112 496 135 495 137 590 110 591 111 622 165 621 159 351ZM170 351 176 621 232 619 226 349ZM236 349 243 619 271 619 265 348Z"
