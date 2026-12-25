@@ -1,0 +1,49 @@
+<form id="registration" class="registration" method="post" hidden
+      data-board="{{ .Site.Params.email }}" data-subject="IVCA membership registration">
+  <div class="reg-field">
+    <label for="reg-name">Full name</label>
+    <input id="reg-name" type="text" maxlength="80" autocomplete="name" required>
+  </div>
+  <div class="reg-field">
+    <label for="reg-email">Your email address</label>
+    <input id="reg-email" type="email" maxlength="120" autocomplete="email" aria-describedby="sender-help" required>
+    <small id="sender-help">Send the registration from this email address.</small>
+  </div>
+  <fieldset class="reg-address">
+    <legend>Indian Village property address</legend>
+    <label>House number
+      <input id="reg-number" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required>
+    </label>
+    <label>Street
+      <select id="reg-street" required>
+        <option value="">Choose a street</option>
+        {{ range $street, $_ := hugo.Data.section_addresses }}
+          <option>{{ $street }}</option>
+        {{ end }}
+      </select>
+    </label>
+  </fieldset>
+  <div class="reg-field">
+    <label for="reg-role">Do you own or rent this home? <span>(optional)</span></label>
+    <select id="reg-role" aria-describedby="reg-privacy">
+      <option value="">Prefer not to say</option>
+      <option>Owner</option>
+      <option>Renter</option>
+    </select>
+    <small id="reg-privacy">If you answer, IVCA uses your choice to update its private contact groups. Leave this blank to keep your groups unchanged.</small>
+  </div>
+  <button type="submit" class="btn">Prepare registration email</button>
+  <div id="reg-review" hidden>
+    <h2 tabindex="-1">Review and send</h2>
+    <p>Open your email app and press <strong>Send</strong> to finish. Nothing has been sent yet.</p>
+    <a id="reg-compose" class="btn">Open email app</a>
+    <details>
+      <summary>Use webmail or copy the message</summary>
+      <p>Send this message to <strong>{{ .Site.Params.email }}</strong> with the subject <strong>IVCA membership registration</strong>.</p>
+      <label for="reg-copy">Message to copy</label>
+      <textarea id="reg-copy" rows="7" readonly></textarea>
+    </details>
+  </div>
+</form>
+<noscript><p>Email <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a> with your name and Indian Village address to register. You may include whether you own or rent.</p></noscript>
+<script src="{{ "js/membership.js" | relURL }}" defer></script>

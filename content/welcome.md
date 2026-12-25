@@ -29,7 +29,7 @@ The IVCA works to:
 
 The association is governed by the [IVCA Constitution and Bylaws (2024)](/docs/ivca-2024-constitution-and-bylaws.pdf), adopted by the membership in January 2024 and filed with the Allen County Recorder.
 
-To join, pay dues, or just introduce yourself: [email the board](mailto:board@indianvillagefw.org).
+[Register or renew your membership](/membership/), or [email the board](mailto:board@indianvillagefw.org) to ask about dues or introduce yourself.
 
 ---
 

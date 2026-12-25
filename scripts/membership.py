@@ -135,9 +135,6 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
-    if not os.environ.get("FASTMAIL_CARDDAV_PASSWORD", "").strip():
-        print("::warning::Set FASTMAIL_CARDDAV_PASSWORD to enable contact updates. No changes made.")
-        return
     with imaplib.IMAP4_SSL("imap.fastmail.com", ssl_context=ssl.create_default_context(),
                            timeout=35) as mail:
         checked(mail.login(os.environ["FASTMAIL_USERNAME"].strip(),
@@ -145,6 +142,9 @@ def main():
         for folder in FOLDERS:
             select(mail, folder, True)
         print("Verified access to both registration mail folders.")
+        if not os.environ.get("FASTMAIL_CARDDAV_PASSWORD", "").strip():
+            print("::warning::Set FASTMAIL_CARDDAV_PASSWORD to enable contact updates. No changes made.")
+            return
         book = PersonalBook()
         book.load()
         print("Verified personal CardDAV book and both registration groups.")

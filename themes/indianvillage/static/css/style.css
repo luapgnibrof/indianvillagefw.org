@@ -1000,3 +1000,49 @@ figure.medium {
   .lookup-fields input { flex: auto; width: 100%; }
 }
 @media print { #section-lookup { display: none; } }
+
+/* IVCA membership registration */
+.registration {
+  background: white;
+  border: 1px solid #cdd6df;
+  border-radius: 8px;
+  padding: clamp(1rem, 4vw, 1.6rem);
+  margin: 1.25rem 0;
+}
+.registration label, .registration legend { display: block; font-weight: 600; color: #1e3a5f; }
+.registration span, .registration small { font-weight: 400; color: #495b6a; }
+.registration small { display: block; font-size: 0.91rem; margin-top: 0.3rem; }
+.reg-field, .reg-address { margin-bottom: 1rem; }
+.registration input, .registration select, .registration textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  background: #fff;
+  border: 1px solid #788ba0;
+  border-radius: 4px;
+  color: #23394c;
+  padding: 0.55rem;
+  margin-top: 0.25rem;
+  font: inherit;
+  line-height: 1.4;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.reg-address {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+  gap: 0.7rem;
+  border: none;
+}
+.reg-address label { font-size: 0.9rem; font-weight: 400; min-width: 0; }
+.registration .btn { border: none; font: inherit; min-height: 44px; cursor: pointer; }
+#reg-review { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #cdd6df; }
+#reg-review h2 { font-size: 1.22rem; color: #1e3a5f; scroll-margin-top: 2rem; }
+#reg-review summary { cursor: pointer; padding: 0.7rem 0; color: #1d4ed8; }
+#reg-review p { overflow-wrap: anywhere; }
+@media (max-width: 540px), (min-width: 769px) and (max-width: 940px) {
+  .reg-address { grid-template-columns: 1fr; }
+  .registration .btn { display: block; width: 100%; text-align: center; }
+}
+@media print { .registration { display: none; } }

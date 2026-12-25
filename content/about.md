@@ -29,7 +29,7 @@ Membership is **voluntary** and open to all adult residents (including renters) 
 
 Special Membership may also be extended to persons, businesses, or organizations outside the community who wish to donate or participate — though special members do not hold voting rights.
 
-To join or pay dues: [email the board](mailto:board@indianvillagefw.org).
+[Register or renew your membership](/membership/). For questions about dues, [email the board](mailto:board@indianvillagefw.org).
 
 ---
 

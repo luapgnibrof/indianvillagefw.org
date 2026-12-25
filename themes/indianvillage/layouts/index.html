@@ -15,6 +15,7 @@
 {{ end }}
 
 <div class="action-buttons">
+  <a href="{{ "membership/" | relURL }}" class="btn">Join or Renew Membership</a>
   <a href="mailto:{{ .Site.Params.email }}" class="btn">Send Us An Email</a>
   <a href="{{ .Site.Params.contactFormURL }}" class="btn" target="_blank" rel="noopener">Update Your Contact Info</a>
 </div>

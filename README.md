@@ -300,3 +300,37 @@ python -m pip install -r scripts/waynedale/requirements.txt
 python -m unittest discover -s scripts/waynedale
 python -m scripts.waynedale.discover
 ```
+
+## Membership registration
+
+The [membership page](https://indianvillagefw.org/membership/) prepares a plain-text
+message to the board. The resident reviews it and sends it from their own account.
+The Mailchimp newsletter remains separate. Dues and member standing stay with the
+board. The public site never receives a registration or Fastmail credentials.
+
+The **IVCA membership contacts** workflow runs at minute 13 every hour on GitHub
+Actions. It uses the existing `FASTMAIL_USERNAME` and `FASTMAIL_APP_PASSWORD`
+for IMAP. Add a separate **Contacts (CardDAV)** app password with write access as
+the repository Actions secret `FASTMAIL_CARDDAV_PASSWORD`. Use the personal
+address book with private groups named **Owners** and **Renters**. A push or
+a manual run with processing off checks the setup without changing live data.
+A missing contacts password leaves requests in the mailbox for a later run.
+
+- Keep registrations in Inbox or **Residents & Membership** until processed.
+  The workflow reads messages with subject `IVCA membership registration`.
+  Fastmail must report a passing DMARC check for the From domain, the form
+  email must match that sender, and the address must be in the map index.
+- A blank choice leaves contacts and groups unchanged. Owner and Renter are
+  self-reported. They update only the two registration groups, never **Rentals**,
+  **Former Owners**, or the parcel-based section and street lists.
+- For a unique matching email, the name and any recorded street address must agree.
+  A new name and email create a private card. Existing personal fields are preserved.
+  Multiple matches, a same-name contact with a different email, unknown addresses
+  and verification failures are held for manual review.
+- Review flagged registration messages in Fastmail. Processed and held messages
+  have IMAP keywords `IVCARegDone` and `IVCARegReview` respectively. The workflow
+  preserves read status and folder placement. After a correction, ask the
+  resident to send a fresh registration or update the private groups manually.
+- For offline tests, install `defusedxml==0.7.1` and run
+  `python -m unittest scripts.test_registration` at the repository root.
+  Use synthetic data only in tests, logs, issues and commits.

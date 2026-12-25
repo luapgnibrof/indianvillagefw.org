@@ -15,7 +15,7 @@ No. The IVCA is a **voluntary** neighborhood association governed by the [IVCA C
 
 **How do I join or pay dues?**
 
-Membership is open to all adult residents (including renters) and property owners in the Indian Village Neighborhood. Annual dues are **$20**, payable at any time during the calendar year. Membership expires December 31 each year. To pay dues or learn more, [email the board](mailto:board@indianvillagefw.org).
+Membership is open to all adult residents (including renters) and property owners in the Indian Village Neighborhood. Annual dues are **$20**, payable at any time during the calendar year. Membership expires December 31 each year. [Register or renew your membership](/membership/). To pay dues or learn more, [email the board](mailto:board@indianvillagefw.org).
 
 ---
 
