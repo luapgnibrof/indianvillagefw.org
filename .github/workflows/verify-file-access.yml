@@ -1,0 +1,48 @@
+name: Verify Fastmail Files access
+on:
+  push:
+    branches: ['test/ivca-registration-32ebf165']
+    paths: ['.github/workflows/verify-file-access.yml']
+permissions: {}
+jobs:
+  check:
+    if: github.repository == 'luapgnibrof/indianvillagefw.org' && github.event.before == '28d1e8c3b0d6c6fdd908ba01a4e89068b5d697dd' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read Fastmail Files directory metadata without logging user data
+        env:
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_FILES_PASSWORD: ${{ secrets.FASTMAIL_FILES_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import http.client
+          import os
+          import xml.etree.ElementTree as ET
+
+          user = os.environ['FASTMAIL_USERNAME'].strip()
+          password = os.environ['FASTMAIL_FILES_PASSWORD'].strip()
+          if not user or not password:
+              raise SystemExit("::error::Fastmail Files configuration is incomplete")
+          conn = http.client.HTTPSConnection("myfiles.fastmail.com", timeout=30)
+          try:
+              auth = base64.b64encode(f"{user}:{password}".encode()).decode()
+              conn.request("PROPFIND", "/", b'<propfind xmlns="DAV:"><prop><resourcetype/></prop></propfind>',
+                           {"Authorization": "Basic " + auth, "Depth": "1",
+                            "Content-Type": "application/xml; charset=utf-8"})
+              res = conn.getresponse()
+              if res.status != 207:
+                  raise SystemExit(f"::error::Fastmail WebDAV returned HTTP {res.status}")
+              root = ET.fromstring(res.read(8388608))
+              if root.tag != "{DAV:}multistatus" or not any(
+                      " 200 " in p.findtext("{DAV:}status","") and
+                      p.find("{DAV:}prop/{DAV:}resourcetype/{DAV:}collection") is not None
+                      for p in root.findall("{DAV:}response/{DAV:}propstat")):
+                  raise SystemExit("::error::Fastmail did not confirm directory access")
+              print("PASS WebDAV authenticated and returned a Files directory listing. No files changed.")
+          except Exception as exc:
+              raise SystemExit("::error::Files check failed (" + type(exc).__name__ + ")") from None
+          finally:
+              conn.close()
+          PY
