@@ -75,38 +75,3 @@ jobs:
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
           IVCA_FACEBOOK_QUEUE_KEY: ${{ secrets.IVCA_FACEBOOK_QUEUE_KEY }}
         run: python -m scripts.board_inbox.process
-      - name: Send one encrypted Christmas tree recycling test review
-        if: >-
-          github.event_name == 'push' && github.run_attempt == '1' &&
-          github.event.before == '30dfaf82f03fe8d492eb590bf45ee8333c960bc1'
-        env:
-          IVCA_FACEBOOK_QUEUE_KEY: ${{ secrets.IVCA_FACEBOOK_QUEUE_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
-          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
-          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          from scripts.board_inbox import process as queue
-          from scripts.waynedale import board_review as review
-          
-          queue.ROOT = "/contents/board-tests"
-          identifier = "12e93e8c6417b75f9c85db0a26455ddf6616d1e5cc3fb874465a416da4017544"
-          blob = "ad82a049d979dce7b16a3206641207b666921846"
-          key = "test-facebook-tree-recycling-v1"
-          db = review.Ledger()
-          if key in db.rows:
-              raise SystemExit("Existing test found. No repeat send.")
-          item = queue.make_item(identifier, blob, queue.load_file(identifier, blob))
-          path = Path("content/posts/2026-12-24-christmas-tree-recycling.md")
-          if item["path"] != str(path) or path.read_text().strip() != item["content"].strip() or not review.live(item):
-              raise SystemExit("Could not verify the published post. No test sent.")
-          item["key"] = key
-          item.pop("content")
-          item.pop("path")
-          try:
-              review.request_review(db, item)
-          except Exception as exc:
-              raise SystemExit(f"Check the review state before retrying ({type(exc).__name__}).") from None
-          print("Fastmail accepted the Christmas tree recycling test approval request. Status pending.")
-          PY
