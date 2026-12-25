@@ -5,7 +5,7 @@
     "proof": "ee438817d272e2d82d5909b4025173f92c17f2876d47225d77ac393b7702755a",
     "ref": "934e53cae181ea4826a3",
     "snapshot": "08ec43429b1536b8c912b7677212432b7bd9ebc9fb35b9a459fda6edcf060912",
-    "status": "sending",
+    "status": "pending",
     "test_item": {
       "blob": "ad82a049d979dce7b16a3206641207b666921846",
       "board_section": "Board Updates",
