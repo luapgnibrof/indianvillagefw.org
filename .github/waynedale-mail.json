@@ -3,9 +3,21 @@
     "blob": "ad82a049d979dce7b16a3206641207b666921846",
     "created": 1798166336,
     "proof": "ee438817d272e2d82d5909b4025173f92c17f2876d47225d77ac393b7702755a",
+    "published": {
+      "blob": "ad82a049d979dce7b16a3206641207b666921846",
+      "board_section": "Board Updates",
+      "detail": "Board Updates \u00b7 2026-12-24 \u00b7 IVCA Volunteers\n\nAllen County residents can drop off natural Christmas trees for free from December 26, 2026, through January 15, 2027. The South Lot near the airport is open daily from dawn to dusk.\n\nThe South Lot is at **10100 Smith Road, Fort Wayne**. Remove ornaments, tinsel and plastic bags before drop-off. The county turns the trees into mulch.\n\nRegular trash collection won\u2019t take Christmas trees. The recycling sites cannot accept artificial trees, wreaths or garlands.\n\n[See all drop-off locations and hours on Allen County\u2019s website](https://www.allencounty.in.gov/797/Christmas-Tree-Recycling).",
+      "key": "test-facebook-tree-recycling-v1",
+      "kind": "article",
+      "snapshot": "08ec43429b1536b8c912b7677212432b7bd9ebc9fb35b9a459fda6edcf060912",
+      "summary": "Allen County residents can drop off natural Christmas trees for free from December 26, 2026, through January 15, 2027. The South Lot near the airport is open daily from dawn to dusk.",
+      "title": "Free Christmas tree recycling near the airport",
+      "url": "https://indianvillagefw.org/posts/2026-12-24-christmas-tree-recycling/"
+    },
     "ref": "934e53cae181ea4826a3",
     "snapshot": "08ec43429b1536b8c912b7677212432b7bd9ebc9fb35b9a459fda6edcf060912",
-    "status": "approved",
+    "status": "submitted",
+    "submitted": 1798166521,
     "test_item": {
       "blob": "ad82a049d979dce7b16a3206641207b666921846",
       "board_section": "Board Updates",
