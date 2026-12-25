@@ -60,3 +60,34 @@ jobs:
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
           FASTMAIL_CALDAV_PASSWORD: ${{ secrets.FASTMAIL_CALDAV_PASSWORD }}
         run: python -m scripts.waynedale.board_review
+      - name: Process only the two existing Waynedale test replies
+        if: >-
+          github.event_name == 'push' && github.run_attempt == '1' &&
+          github.event.before == '97e6f387f00b2d1c422327842bead4783cdca17b'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          from scripts.waynedale.board_review import Ledger, check_test, confirm, connect
+          
+          db = Ledger()
+          with connect() as inbox:
+              for kind in ("article", "event"):
+                  row = db.rows["test-waynedale-grant-" + kind + "-v1"]
+                  assert row["test_item"]["kind"] == kind
+                  try:
+                      check_test(db, inbox, row)
+                      print(f"{kind} test decision state: {row['status']}")
+                      if row["status"] == "submitted":
+                          confirm(db, row)
+                          if row["status"] == "confirmed":
+                              print(f"Fastmail accepted the {kind} test confirmation for the board.")
+                      print(f"{kind} test final state: {row['status']}")
+                  except Exception as exc:
+                      print(f"::error::{kind} test check stopped ({type(exc).__name__}).")
+          if not all(db.rows["test-waynedale-grant-" + kind + "-v1"]["status"] == "confirmed"
+                     for kind in ("article", "event")):
+              raise SystemExit("Check test review states before retrying.")
+          PY
