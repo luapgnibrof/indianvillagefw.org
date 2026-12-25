@@ -38,22 +38,33 @@ jobs:
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
-          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
+          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets['FASTMAIL_CARDDAV_PASSWORD'] }}
+          EXPECTED_SET: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD != '' }}
+          ALTERNATE_SPELLING: ${{ secrets.FASTMAIL_CARDAV_PASSWORD != '' }}
+          ALTERNATE_SUFFIX: ${{ secrets.FASTMAIL_CARDDAV_APP_PASSWORD != '' }}
           CHECK_VARIABLE: ${{ vars.FASTMAIL_CARDDAV_PASSWORD != '' }}
         run: |
+          if [[ "$EXPECTED_SET" == 'true' ]]; then
+            echo 'Verified the requested CardDAV secret is available in this new run'
+          elif [[ "$ALTERNATE_SPELLING" == 'true' ]]; then
+            echo '::warning::CardDAV credential name has a single D'
+          elif [[ "$ALTERNATE_SUFFIX" == 'true' ]]; then
+            echo '::warning::CardDAV credential name has an extra APP segment'
+          else
+            echo '::warning::CardDAV repository credential name unavailable in new run'
+          fi
           python -m scripts.membership
           if [[ "$CHECK_VARIABLE" == 'true' ]]; then
             echo "::warning::CardDAV setting also exists as an Actions variable"
           fi
           if [[ -z "$FASTMAIL_CARDDAV_PASSWORD" ]]; then
-            python -u -m scripts.registration_check --mail-only
             echo "::error::CardDAV credential unavailable to the membership workflow"
             exit 1
           fi
       - name: Verify isolated test registrations and remove the fixtures
-        if: github.event.before == 'e4d8a7ab03b0204f03a276b6478e61f3c52aa46b'
+        if: github.event.before == '7bf009fc636f5ba32abda38971d80073b91d89e3'
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
-          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
+          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets['FASTMAIL_CARDDAV_PASSWORD'] }}
         run: python -u -m scripts.registration_check
