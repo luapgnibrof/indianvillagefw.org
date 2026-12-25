@@ -209,6 +209,8 @@ def live(item):
     if item["kind"] == "article":
         description = page.find("meta", attrs={"property": "og:description"})
         text = plain(page.get_text(" ", strip=True) + " " + (description.get("content", "") if description else ""))
+        if "board_section" in item:
+            return plain(item["title"]) in text and plain(item["summary"]) in text
         return (plain(item["title"]) in text and plain(item["summary"]) in text
                 and page.find("a", href=item["source"]) is not None)
     node = page.find(id="event-" + item["uid"])
@@ -227,6 +229,8 @@ def request_review(db, item):
     created = int(time.time())
     row = dict(ref=ref, created=created, proof=digest(ref + code),
                snapshot=item["snapshot"], status="sending")
+    if "board_section" in item:
+        row["blob"] = item["blob"]
     trial = item["key"].startswith("test-")
     if trial:
         if item["key"] in db.rows:
@@ -238,6 +242,9 @@ def request_review(db, item):
     target = "IVCA Community Events in Fastmail and on the website" if item["kind"] == "event" else "Local News on the website"
     intro = f"Please check the source, details and privacy of this proposed {item['kind']} for {target}."
     subject = f"IVCA Waynedale {item['kind']} review [{ref}] — {item['title']}"
+    if "board_section" in item:
+        subject = f"IVCA website review [{ref}] — {item['title']}"
+        intro = "Please check this website draft for accuracy and privacy before publication on indianvillagefw.org."
     if trial:
         subject = "TEST — " + subject
         intro = ("This is a test of our new board email workflow through GitHub Actions and Fastmail. "
@@ -290,7 +297,7 @@ def confirm(db, row):
     item = row["published"]
     if not live(item):
         if time.time() - row["submitted"] > 10800:
-            print(f"::warning::Still waiting for live verification of #{item['number']}.")
+            print("::warning::Still waiting for live verification of an approved item.")
         return
     row["status"] = "confirming"
     db.save()
@@ -394,6 +401,8 @@ def run(inbox, active):
     print(f"Eligible proposals checked: {count}")
     if active:
         for key, row in db.rows.items():
+            if key.startswith("fb-"):
+                continue  # The encrypted inbox step owns these reviews.
             if key.startswith("test-"):
                 try:
                     check_test(db, inbox, row)

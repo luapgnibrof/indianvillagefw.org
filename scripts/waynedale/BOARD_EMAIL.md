@@ -1,8 +1,8 @@
-# Waynedale board email
+# IVCA board email
 
 The daily news and event scanners still propose work in bot PRs and issues.
-Waynedale board email checks main at minute 43 each hour. GitHub may delay runs.
-Use Actions → Waynedale board email → Run workflow on main for a read-only
+IVCA board email checks main at minute 43 each hour. GitHub may delay runs.
+Use Actions → IVCA board email → Run workflow on main for a read-only
 preview. Enable Process only to process the live inbox and send due mail.
 Push runs preview only. Never run privileged jobs on proposal branches.
 
@@ -14,9 +14,39 @@ if the login is subscribed to the board list. Do not auto-file those replies.
 Fastmail sends each review to board@indianvillagefw.org. Reply directly with
 APPROVE or REJECT and the matching code on the first plain text line. Any
 holder can decide within seven days. The first valid reply wins. Do not
-forward the code. The private Facebook post review stays on the device.
+forward the code. Only the signed-in Facebook reading and drafting stay on the device.
 
-The workflow handles only complete, supported Waynedale posts and single-day
+## Encrypted device inbox
+
+The computer checks the private group and prepares original, public-safe
+Board Updates or Newsletter drafts. Keep group content, member information,
+source IDs and group links off GitHub and out of mail. The local submit.js
+helper runs queue.cjs with the device key. Store the same 32-byte random key
+(64 hex digits) in the repository Actions secret IVCA_FACEBOOK_QUEUE_KEY and
+the owner's private ~/.local/share/ivca-review/IVCA_FACEBOOK_QUEUE_KEY.txt
+file with permissions 0600. Never commit, log or sync that file.
+
+Only the encrypted packets go to board-inbox/ on the ivca-board-inbox branch.
+It is public. File counts, timestamps, sizes and opaque IDs are visible.
+Each ID is derived locally with HMAC. The original group ID is excluded from
+the packet. AES-256-GCM authenticates each packet with its own ID. The check
+packet is a fixed synthetic sample and is never eligible for review. Run a
+preview after any configuration change. Do not rotate the key without a plan
+to move pending packets and retain deduplication. Keep queue.cjs on the
+device identical to the reviewed version in scripts/board_inbox/.
+
+The same hourly job checks the packet version before sending and before
+publication. A device correction needs a new decision. A withdrawal stops
+the pending item. Once handed off, the computer can be off. It must be on
+to find a subsequent Facebook edit or deletion. A change cannot recall an
+email or undo a completed publication. Approved text goes to a new post on
+main. Confirmation follows verification of its live title and summary.
+Do not merge or reset the inbox branch. Keep old packets for duplicate
+checks. Plan archiving before 1,000 inbox files or 1 MB of ledger entries.
+
+## Waynedale proposals
+
+The Waynedale step handles only complete, supported Waynedale posts and single-day
 timed events. Check Actions warnings for incomplete proposals. Correct the
 issue JSON or the individual PR file to start a new review. Keep the generated
 front matter format, summary as the lead, and original story link. A change
@@ -29,6 +59,8 @@ Approved events use the same create-only CalDAV path as manual approvals.
 The hourly Pages build picks up changes. A later mail run checks the public
 article or both the Fastmail feed and website event before confirming.
 Check scheduled Actions regularly, including after long periods of inactivity.
+
+## Recovery
 
 The waynedale-mail-state branch stores public proposal metadata, a random
 reference, timestamps, status and a one-way code verifier. Never merge, delete
