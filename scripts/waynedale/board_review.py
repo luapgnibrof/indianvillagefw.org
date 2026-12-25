@@ -227,14 +227,27 @@ def request_review(db, item):
     created = int(time.time())
     row = dict(ref=ref, created=created, proof=digest(ref + code),
                snapshot=item["snapshot"], status="sending")
+    trial = item["key"].startswith("test-")
+    if trial:
+        if item["key"] in db.rows:
+            raise RuntimeError("Test already queued")
+        row["test_item"] = item
     db.rows[item["key"]] = row
     db.save()
     expires = datetime.fromtimestamp(created + WEEK, LOCAL).strftime("%B %d at %I:%M %p %Z")
     target = "IVCA Community Events in Fastmail and on the website" if item["kind"] == "event" else "Local News on the website"
-    deliver(f"IVCA Waynedale {item['kind']} review [{ref}] — {item['title']}",
+    intro = f"Please check the source, details and privacy of this proposed {item['kind']} for {target}."
+    subject = f"IVCA Waynedale {item['kind']} review [{ref}] — {item['title']}"
+    if trial:
+        subject = "TEST — " + subject
+        intro = ("This is a test of our new board email workflow through GitHub Actions and Fastmail. "
+                 "This example is already live. Approval will send a test confirmation with a link "
+                 "without changing the website or calendar.\n\n"
+                 "To test both reviews, please reply to each email separately using its own APPROVE line.")
+    deliver(subject,
             f"""Hi board members,
 
-Please check the source, details and privacy of this proposed {item['kind']} for {target}.
+{intro}
 
 {item['title']}
 
@@ -251,6 +264,26 @@ The first valid reply counts. Please keep the code within the board. It expires 
     db.save()
 
 
+def check_decision(db, inbox, row):
+    if row["status"] == "pending":
+        answer = reply(inbox, row)
+        if answer:
+            row["status"] = "approved" if answer == "APPROVE" else "rejected"
+        elif time.time() >= row["created"] + WEEK:
+            row["status"] = "expired"
+        else:
+            return
+        db.save()
+
+
+def check_test(db, inbox, row):
+    # A separate namespace keeps test decisions out of both publishing paths.
+    check_decision(db, inbox, row)
+    if row["status"] == "approved":
+        row.update(status="submitted", submitted=int(time.time()), published=row["test_item"])
+        db.save()
+
+
 def confirm(db, row):
     if row["status"] != "submitted":
         return
@@ -264,8 +297,14 @@ def confirm(db, row):
     extra = ""
     if item["kind"] == "event":
         extra = "It’s also on IVCA Community Events in Fastmail.\n\n" + item["detail"].split("\n\n")[0] + "\n\n"
-    deliver(f"IVCA published — {item['title']}",
-            f"Hi board members,\n\nThe board approved “{item['title']}” and it’s now live on the Indian Village website.\n\n"
+    subject = f"IVCA published — {item['title']}"
+    message = f"The board approved “{item['title']}” and it’s now live on the Indian Village website."
+    if "test_item" in row:
+        subject = f"TEST — IVCA {item['kind']} confirmation — {item['title']}"
+        message = (f"We recorded the test approval for “{item['title']}” and verified the existing website link. "
+                   "This test made no changes to the website or calendar.")
+    deliver(subject,
+            f"Hi board members,\n\n{message}\n\n"
             + extra + item["url"] + "\n\nThank you for reviewing it. No further action is needed.",
             "live-" + row["ref"])
     row["status"] = "confirmed"
@@ -280,6 +319,8 @@ def already_posted(item):
 
 def process(db, inbox, item):
     key, n = item["key"], item["number"]
+    if key.startswith("test-") or "test_item" in db.rows.get(key, {}):
+        raise ValueError("Test reviews cannot publish")
     is_event = item["kind"] == "event"
     row = db.rows.get(key)
     if row and row["status"] in ("submitted", "confirmed", "confirming"):
@@ -295,15 +336,7 @@ def process(db, inbox, item):
         refresh(item)
         request_review(db, item)
         return False
-    if row["status"] == "pending":
-        answer = reply(inbox, row)
-        if answer:
-            row["status"] = "approved" if answer == "APPROVE" else "rejected"
-        elif time.time() >= row["created"] + WEEK:
-            row["status"] = "expired"
-        else:
-            return False
-        db.save()
+    check_decision(db, inbox, row)
     if row["status"] == "rejected":
         if is_event:
             refresh(item)
@@ -360,7 +393,14 @@ def run(inbox, active):
                 github(f"/issues/{n}", dict(state="closed", state_reason="completed"), method="PATCH")
     print(f"Eligible proposals checked: {count}")
     if active:
-        for row in db.rows.values():
+        for key, row in db.rows.items():
+            if key.startswith("test-"):
+                try:
+                    check_test(db, inbox, row)
+                except Exception as exc:
+                    print(f"::error::Test reply check failed ({type(exc).__name__}).")
+                    errors += 1
+                    continue
             if row["status"] in ("sending", "confirming"):
                 print("::error::Uncertain mail delivery. Check Fastmail before reconciling the ledger.")
                 errors += 1

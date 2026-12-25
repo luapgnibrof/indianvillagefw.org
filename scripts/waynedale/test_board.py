@@ -153,3 +153,48 @@ class Review(unittest.TestCase):
         self.assertFalse(board.live(self.post))
         response.read.return_value = (f'<h1>Neighborhood day</h1><p>A community project.</p><a href="{URL}">Source</a>').encode()
         self.assertTrue(board.live(self.post))
+
+    @patch.object(board, "github")
+    @patch.object(board, "publish_issue")
+    @patch.object(board, "inventory", return_value=[])
+    @patch.object(board, "live", return_value=True)
+    @patch.object(board, "deliver")
+    def test_trial_pair(self, deliver, live, inventory, publish, github):
+        for item in (self.post, self.event):
+            item["key"] = "test-" + item["kind"]
+            board.request_review(self.db, item)
+            subject, text, ref = deliver.call_args.args
+            self.assertTrue(subject.startswith("TEST"))
+            self.assertIn(item["title"], text)
+            code = text.split("\nAPPROVE ")[1].split()[0]
+            row = self.db.rows[item["key"]]
+            self.assertNotIn(code, json.dumps(row))
+            self.assertEqual(mail.decision(message(code, ref), ref, row["proof"],
+                                           row["created"], row["created"]), "APPROVE")
+            with self.assertRaises(RuntimeError):
+                board.request_review(self.db, item)
+            with self.assertRaises(ValueError):
+                board.process(self.db, None, item)
+        self.assertEqual(deliver.call_count, 2)
+        with patch.object(board, "Ledger", return_value=self.db), patch.object(
+                board, "reply", return_value="APPROVE"):
+            board.run(None, True)
+            board.run(None, True)
+        self.assertEqual(deliver.call_count, 4)
+        for item, call in zip((self.post, self.event), deliver.call_args_list[2:]):
+            self.assertTrue(call.args[0].startswith("TEST"))
+            self.assertIn(item["url"], call.args[1])
+            self.assertEqual(self.db.rows[item["key"]]["status"], "confirmed")
+        publish.assert_not_called()
+        github.assert_not_called()
+
+    @patch.object(board, "deliver")
+    def test_trial_rejection(self, deliver):
+        self.event["key"] = "test-event"
+        board.request_review(self.db, self.event)
+        row = self.db.rows["test-event"]
+        with patch.object(board, "reply", return_value="REJECT"):
+            board.check_test(self.db, None, row)
+        self.assertEqual(row["status"], "rejected")
+        board.confirm(self.db, row)
+        deliver.assert_called_once()

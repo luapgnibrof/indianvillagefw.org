@@ -60,3 +60,61 @@ jobs:
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
           FASTMAIL_CALDAV_PASSWORD: ${{ secrets.FASTMAIL_CALDAV_PASSWORD }}
         run: python -m scripts.waynedale.board_review
+      - name: Send two one-time board approval tests via Fastmail
+        if: >-
+          github.event_name == 'push' && github.run_attempt == '1' &&
+          github.event.before == '2cde634ae789aaada5c7dbad46b6c58bbfc75e4d' &&
+          github.event.head_commit.message == 'Send the board one Waynedale article and one calendar test via Fastmail'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          import json
+          from scripts.waynedale.board_review import Ledger, digest, live, request_review
+          
+          items = [
+              {
+                  "key": "test-waynedale-grant-article-v1",
+                  "kind": "article",
+                  "number": 9,
+                  "title": "Residents Can Turn Neighborhood Ideas Into Reality With City Grant",
+                  "summary": "A $5,000 city grant helped restore Indian Village’s historic entrance in 2026. Fort Wayne opens applications for the next round of neighborhood projects on January 18, 2027.",
+                  "source": "https://waynedalenews.com/2026/12/residents-can-turn-neighborhood-ideas-into-reality-with-city-grant/",
+                  "detail": "Local News · December 21, 2026\n\nA $5,000 city grant helped restore Indian Village’s historic entrance in 2026. Fort Wayne opens applications for the next round of neighborhood projects on January 18, 2027.\n\nSource\nhttps://waynedalenews.com/2026/12/residents-can-turn-neighborhood-ideas-into-reality-with-city-grant/",
+                  "url": "https://indianvillagefw.org/posts/2026-12-21-residents-can-turn-neighborhood-ideas-into-reality-with-city-grant/"
+              },
+              {
+                  "key": "test-waynedale-grant-event-v1",
+                  "kind": "event",
+                  "number": 8,
+                  "title": "Neighborhood Grant Workshop",
+                  "uid": "cb880eca-ec27-566a-ba10-ab7820b3e045",
+                  "data": {
+                      "title": "Neighborhood Grant Workshop",
+                      "date": "2027-01-21",
+                      "start": "18:00",
+                      "end": "19:00",
+                      "location": "Globe Room at the Allen County Public Library’s Main Library, 900 Library Plaza, Fort Wayne",
+                      "source": "https://waynedalenews.com/2026/12/residents-can-turn-neighborhood-ideas-into-reality-with-city-grant/"
+                  },
+                  "detail": "Thursday, January 21, 2027 from 6 to 7 p.m. Fort Wayne time\nGlobe Room at the Allen County Public Library’s Main Library, 900 Library Plaza, Fort Wayne\n\nSource\nhttps://waynedalenews.com/2026/12/residents-can-turn-neighborhood-ideas-into-reality-with-city-grant/",
+                  "url": "https://indianvillagefw.org/events/#event-cb880eca-ec27-566a-ba10-ab7820b3e045"
+              }
+          ]
+          db = Ledger()
+          if not all(live(item) for item in items):
+              raise SystemExit("Could not verify both existing examples. No tests sent.")
+          for item in items:
+              kind = item["kind"]
+              if item["key"] in db.rows:
+                  print(f"Skipped existing {kind} test.")
+                  continue
+              item["snapshot"] = digest(json.dumps(item, sort_keys=True))
+              try:
+                  request_review(db, item)
+              except Exception as exc:
+                  raise SystemExit(f"Check the {kind} test ledger before retrying ({type(exc).__name__}).") from None
+              print(f"Fastmail accepted the {kind} test approval request. Status pending.")
+          PY
