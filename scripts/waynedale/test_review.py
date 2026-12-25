@@ -9,7 +9,7 @@ from icalendar import Calendar
 from scripts.calendar_sync import LOCAL
 from scripts.waynedale import approve
 from scripts.waynedale.discover import scan
-from scripts.waynedale.review import authorized, duplicate, review_body, validate
+from scripts.waynedale.review import approval_command, authorized, duplicate, review_body, validate
 
 SOURCE = "https://waynedalenews.com/2026/12/community-event/"
 EXAMPLE = dict(title="Park cleanup", date="2090-06-02", start="09:00", end="12:00",
@@ -66,6 +66,14 @@ class Review(unittest.TestCase):
             p = payload()
             p["comment"]["body"] = comment
             self.assertFalse(authorized(p, {"luapgnibrof"}))
+
+    def test_email_snapshot(self):
+        p = payload()
+        p["comment"]["body"] = approval_command(p["issue"]["body"])
+        self.assertTrue(authorized(p, {"luapgnibrof"}))
+        self.assertFalse(authorized(p, {"other"}))
+        p["issue"]["body"] = review_body(dict(EXAMPLE, location="Changed venue"))
+        self.assertFalse(authorized(p, {"luapgnibrof"}))
 
     def test_invalid(self):
         for changes in [dict(location=""), dict(end="08:00"), dict(date="2001-12-01"),

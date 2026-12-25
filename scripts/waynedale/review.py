@@ -73,12 +73,17 @@ comment. Close without approval to dismiss. Only single-day timed events are sup
 """
 
 
+def approval_command(body):
+    # Bind emailed approval to the complete reviewed issue, including the venue.
+    return "/approve " + hashlib.sha256(body.replace("\r\n", "\n").encode()).hexdigest()
+
+
 def authorized(payload, reviewers):
     issue = payload["issue"]
     return (payload["action"] == "created" and "pull_request" not in issue
             and issue["state"] == "open" and issue["user"]["login"] == "github-actions[bot]"
             and issue["title"].startswith("[Event review] ")
-            and payload["comment"]["body"].strip() == "/approve"
+            and payload["comment"]["body"].strip() in ("/approve", approval_command(issue["body"]))
             and payload["comment"]["user"]["login"].lower() in reviewers)
 
 
