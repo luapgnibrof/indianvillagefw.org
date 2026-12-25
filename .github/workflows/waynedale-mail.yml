@@ -1,20 +1,36 @@
 name: Waynedale board email
 on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+    inputs:
+      process:
+        description: Process reviews and send due mail (off for preview)
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
       - '.github/workflows/waynedale-mail.yml'
       - 'scripts/waynedale/board_*.py'
-  workflow_dispatch:
+      - 'scripts/waynedale/test_board.py'
 
 permissions:
-  contents: read
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: waynedale-board-mail
+  cancel-in-progress: false
 
 jobs:
   check:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'luapgnibrof/indianvillagefw.org'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    env:
+      TZ: UTC
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,8 +38,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify Fastmail access without sending mail
+          cache: pip
+          cache-dependency-path: |
+            scripts/requirements.txt
+            scripts/waynedale/requirements.txt
+      - name: Test review and publication rules
+        run: |
+          python -m pip install -r scripts/waynedale/requirements.txt
+          python -m unittest discover -s scripts/waynedale
+      - name: Verify Fastmail login without sending mail
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.process)
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
         run: python -m scripts.waynedale.board_mail
+      - name: Check proposals and board decisions
+        env:
+          SEND_REVIEWS: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.process) }}
+          GITHUB_TOKEN: ${{ github.token }}
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
+          FASTMAIL_CALDAV_PASSWORD: ${{ secrets.FASTMAIL_CALDAV_PASSWORD }}
+        run: python -m scripts.waynedale.board_review

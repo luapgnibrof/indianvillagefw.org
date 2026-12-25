@@ -58,7 +58,10 @@ def publish(payload):
     if not authorized(payload, reviewers):
         print("No authorized approval.")
         return
-    issue = payload["issue"]
+    return publish_issue(payload["issue"])
+
+
+def publish_issue(issue, close=True):
     path = f"/issues/{int(issue['number'])}"
 
     def notify(message):
@@ -97,6 +100,8 @@ def publish(payload):
         print("CalDAV step failed:", type(error).__name__)
         notify("Fastmail did not confirm creation. Check the calendar and workflow settings before retrying.")
         raise RuntimeError("Calendar creation unconfirmed") from None
+    if not close:
+        return True
     notify("Added to IVCA Community Events. The website will refresh on its next scheduled build.")
     github(path, {"state": "closed", "state_reason": "completed"}, method="PATCH")
 
