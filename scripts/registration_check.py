@@ -4,6 +4,7 @@ import imaplib
 import os
 import ssl
 import sys
+import time
 import uuid
 from contextlib import contextmanager
 from email.message import EmailMessage
@@ -185,8 +186,15 @@ def exercise(mail, book):
                                ("Renter", "Renters"), (BLANK, "Renters"), ("Owner", "Owners")]:
             raw = fixture(role)
             sync.checked(mail.append(FOLDER, None, None, raw))
-            queue = list(sync.pending(mail))
-            require(len(queue) == 1, "Scratch registration search failed")
+            for delay in (0, 1, 2, 4, 8, 12):
+                if delay:
+                    time.sleep(delay)
+                queue = list(sync.pending(mail))
+                if queue:
+                    break
+            require(len(queue) == 1, "Scratch registration search returned " + str(len(queue)))
+            if delay:
+                print("PASS Newly appended test registration appeared after a retry")
             date, number, folder, validity, received = queue[0]
             require(folder == FOLDER and received == raw, "Unexpected registration payload")
             # Model a successful delivery in memory only. No email is sent or vouched for.
