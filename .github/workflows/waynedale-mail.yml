@@ -1,0 +1,29 @@
+name: Waynedale board email
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/waynedale-mail.yml'
+      - 'scripts/waynedale/board_*.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Fastmail access without sending mail
+        env:
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
+        run: python -m scripts.waynedale.board_mail
