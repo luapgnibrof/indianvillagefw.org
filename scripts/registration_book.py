@@ -129,7 +129,13 @@ class PersonalBook:
     def __init__(self):
         username = os.environ["FASTMAIL_USERNAME"].strip()
         password = os.environ["FASTMAIL_CARDDAV_PASSWORD"].strip()
-        self.auth = "Basic " + base64.b64encode(f"{username}:{password}".encode()).decode()
+        # Fastmail's direct personal address book URL uses +Default on the
+        # login only. The URL itself still contains the full account address.
+        local, _, domain = username.rpartition("@")
+        if not local or not domain:
+            raise RuntimeError("Fastmail requires the full email address for CardDAV")
+        login = f"{local}+Default@{domain}"
+        self.auth = "Basic " + base64.b64encode(f"{login}:{password}".encode()).decode()
         self.path = "/dav/addressbooks/user/" + quote(username, safe="@") + "/Default/"
 
     def request(self, method, path, body=None, headers=None):

@@ -46,7 +46,7 @@ jobs:
             exit 1
           fi
       - name: Verify isolated test registrations and remove the fixtures
-        if: github.event.before == '7cef0d536fd8463eb8c92d779a5b5fa85fc1b707'
+        if: github.event.before == '625501658f57d5014fe309f2056f2e0bbb598466'
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}

@@ -1,4 +1,6 @@
 """Offline tests. All mail and contacts are synthetic."""
+import base64
+import os
 import unittest
 from dataclasses import replace
 from email.message import EmailMessage
@@ -62,6 +64,13 @@ class TestBook(PersonalBook):
 
 
 class RegistrationTests(unittest.TestCase):
+    def test_personal_book_login(self):
+        with patch.dict(os.environ, FASTMAIL_USERNAME="test@example.org",
+                        FASTMAIL_CARDDAV_PASSWORD="synthetic"):
+            book = PersonalBook()
+        self.assertEqual(book.path, "/dav/addressbooks/user/test@example.org/Default/")
+        self.assertEqual(base64.b64decode(book.auth.split()[1]), b"test+Default@example.org:synthetic")
+
     def test_signup(self):
         self.assertEqual(sync.parse(message().as_bytes(), {ADDRESS}), REG)
         r = sync.parse(message("Renter").as_bytes(), {ADDRESS})
