@@ -1,24 +1,13 @@
 name: IVCA membership contacts
 
 on:
-  schedule:
-    - cron: '13 * * * *'
   push:
-    branches: [main]
+    branches: [test/ivca-registration-32ebf165]
     paths:
       - '.github/workflows/membership.yml'
-      - 'scripts/membership.py'
+      - 'scripts/registration_check.py'
       - 'scripts/registration_book.py'
-      - 'scripts/test_registration.py'
-      - 'data/section_addresses.json'
-      - 'themes/indianvillage/layouts/shortcodes/membership.html'
-      - 'themes/indianvillage/static/js/membership.js'
-  workflow_dispatch:
-    inputs:
-      process:
-        type: boolean
-        description: Apply pending registrations (off for connection check)
-        default: false
+      - 'scripts/membership.py'
 
 permissions:
   contents: read
@@ -29,7 +18,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main' && github.repository == 'luapgnibrof/indianvillagefw.org'
+    if: github.event.before == 'ef7a366cc8a59b9d083c019abed29ff328d00846' && github.ref == 'refs/heads/test/ivca-registration-32ebf165' && github.repository == 'luapgnibrof/indianvillagefw.org'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -42,18 +31,28 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test registration and group updates
+        id: tests
         run: |
-          python -m pip install defusedxml==0.7.1
+          python -m pip install -r scripts/waynedale/requirements.txt
           python -m unittest scripts.test_registration
-      - name: Check Fastmail and process scheduled requests
+      - name: Verify Fastmail IMAP and SMTP without sending mail
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        env:
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
+        run: python -m scripts.waynedale.board_mail
+      - name: Check IVCA Community Events access and permissions without publishing
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        env:
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_CALDAV_PASSWORD: ${{ secrets.FASTMAIL_CALDAV_PASSWORD }}
+        run: python -m scripts.calendar_access_check
+      - name: Verify isolated test registrations and remove the fixtures
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
           FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
-          APPLY: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.process) }}
         run: |
-          if [[ "$APPLY" == true ]]; then
-            python -m scripts.membership --apply
-          else
-            python -m scripts.membership
-          fi
+          python -m scripts.membership
+          python -u -m scripts.registration_check
