@@ -75,37 +75,3 @@ jobs:
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
           IVCA_FACEBOOK_QUEUE_KEY: ${{ secrets.IVCA_FACEBOOK_QUEUE_KEY }}
         run: python -m scripts.board_inbox.process
-      - name: Verify Christmas tree test reply and send its confirmation once
-        if: >-
-          github.event_name == 'push' && github.run_attempt == '1' &&
-          github.event.before == '9988a10a7c6b287cee62224c2233d2e43e3cba84'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
-          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
-        run: |
-          python - <<'PY'
-          from scripts.waynedale.board_review import Ledger, check_test, confirm, connect
-          
-          db = Ledger()
-          row = db.rows["test-facebook-tree-recycling-v1"]
-          if (row["test_item"]["url"] != "https://indianvillagefw.org/posts/2026-12-24-christmas-tree-recycling/"
-                  or row["blob"] != "ad82a049d979dce7b16a3206641207b666921846"):
-              raise SystemExit("Review mismatch.")
-          try:
-              if row["status"] == "pending":
-                  with connect() as inbox:
-                      check_test(db, inbox, row)
-              elif row["status"] == "approved":
-                  check_test(db, None, row)
-              if row["status"] == "submitted":
-                  print("Christmas tree test approval verified.")
-                  confirm(db, row)
-                  if row["status"] == "confirmed":
-                      print("Fastmail accepted the Christmas tree test confirmation for the board.")
-              print("Christmas tree test final state:", row["status"])
-          except Exception as exc:
-              raise SystemExit(f"Test review stopped ({type(exc).__name__}). Check ledger before retrying.") from None
-          if row["status"] != "confirmed":
-              raise SystemExit("Test confirmation has not been verified.")
-          PY
