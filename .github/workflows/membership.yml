@@ -1,24 +1,13 @@
 name: IVCA membership contacts
 
 on:
-  schedule:
-    - cron: '13 * * * *'
   push:
-    branches: [main]
+    branches: [test/ivca-registration-32ebf165]
     paths:
       - '.github/workflows/membership.yml'
-      - 'scripts/membership.py'
+      - 'scripts/registration_check.py'
       - 'scripts/registration_book.py'
-      - 'scripts/test_registration.py'
-      - 'data/section_addresses.json'
-      - 'themes/indianvillage/layouts/shortcodes/membership.html'
-      - 'themes/indianvillage/static/js/membership.js'
-  workflow_dispatch:
-    inputs:
-      process:
-        type: boolean
-        description: Apply pending registrations (off for connection check)
-        default: false
+      - 'scripts/membership.py'
 
 permissions:
   contents: read
@@ -29,7 +18,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main' && github.repository == 'luapgnibrof/indianvillagefw.org'
+    if: github.ref == 'refs/heads/test/ivca-registration-32ebf165' && github.repository == 'luapgnibrof/indianvillagefw.org'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -45,15 +34,14 @@ jobs:
         run: |
           python -m pip install defusedxml==0.7.1
           python -m unittest scripts.test_registration
-      - name: Check Fastmail and process scheduled requests
+      - name: Check Fastmail access
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
           FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
-          APPLY: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.process) }}
         run: |
-          if [[ "$APPLY" == true ]]; then
-            python -m scripts.membership --apply
-          else
-            python -m scripts.membership
+          python -m scripts.membership
+          if [[ -z "$FASTMAIL_CARDDAV_PASSWORD" ]]; then
+            echo "::error::CardDAV credential unavailable to the membership workflow"
+            exit 1
           fi
