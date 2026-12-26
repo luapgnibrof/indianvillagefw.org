@@ -1,47 +1,35 @@
 name: IVCA private archive
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "31 * * * *"
   push:
     branches: [main]
     paths:
       - .github/workflows/ivca-archive.yml
       - scripts/ivca_archive.py
+      - scripts/test_ivca_archive.py
 
 permissions:
   contents: read
+concurrency:
+  group: ivca-private-archive
+  cancel-in-progress: false
 
 jobs:
   check:
     if: github.ref == 'refs/heads/main' && github.repository == 'luapgnibrof/indianvillagefw.org'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify private Files connection
+      - name: Test mailbox and file safeguards
+        run: python3 -m unittest -b scripts.test_ivca_archive
+      - name: Update the private Fastmail index
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_FILES_PASSWORD: ${{ secrets.FASTMAIL_FILES_PASSWORD }}
+          FASTMAIL_APP_PASSWORD: ${{ secrets.FASTMAIL_APP_PASSWORD }}
         run: python3 scripts/ivca_archive.py
-      - name: Test public forms from an isolated browser
-        if: always()
-        run: |
-          python3 -m pip install playwright
-          python3 - <<'PY'
-          from playwright.sync_api import sync_playwright
-          with sync_playwright() as p:
-              browser = p.chromium.launch(channel="chrome", headless=True)
-              for host, path in [('policeactivitylog.acfw.net','/'),('fireactivitylog.acfw.net','/'),
-                                 ('tools.usps.com','/zip-code-lookup.htm?byaddress')]:
-                  page = browser.new_page()
-                  try:
-                      r = page.goto('https://' + host + path, timeout=30000)
-                      print(host, r.status, 'forms:', page.locator('form:visible').count(),
-                            'search fields:', page.locator('form input:visible').count())
-                  except Exception:
-                      print(host, 'No search form verified')
-                  finally:
-                      page.close()
-              browser.close()
-          PY
