@@ -1,0 +1,66 @@
+name: IVCA postal verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/zip-review.yml
+      - scripts/zip_review.py
+      - scripts/zip_usps.py
+      - scripts/test_zip_review.py
+
+permissions:
+  contents: read
+concurrency:
+  group: ivca-membership
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'luapgnibrof/indianvillagefw.org'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      REVIEW_DIR: /dev/shm/ivca-zip-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare verification
+        run: |
+          python -m pip install defusedxml==0.7.1
+          python -m venv "$RUNNER_TEMP/postal-browser"
+          "$RUNNER_TEMP/postal-browser/bin/python" -m pip install playwright
+      - name: Check the private selection against a fresh export
+        env:
+          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
+          FASTMAIL_FILES_PASSWORD: ${{ secrets.FASTMAIL_FILES_PASSWORD }}
+          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
+        run: python -m scripts.zip_review prepare
+      - name: Check the USPS form without account credentials
+        if: always()
+        run: |
+          "$RUNNER_TEMP/postal-browser/bin/python" - <<'PY'
+          from scripts.zip_usps import CONTROL, search, exact
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as driver:
+              browser = driver.chromium.launch(channel="chrome")
+              result = search(browser, CONTROL)
+              print("Public library control passed" if exact(CONTROL,result) == "46802-3600" else "Public library control incomplete")
+              browser.close()
+          PY
+      - name: Clear temporary memory
+        if: always()
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          folder = Path(os.environ["REVIEW_DIR"])
+          if folder.is_dir():
+              for name in ("queries.json", "responses.json", "version.json"):
+                  (folder / name).unlink(missing_ok=True)
+              folder.rmdir()
+          PY
