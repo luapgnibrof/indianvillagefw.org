@@ -394,3 +394,23 @@ to verify the personal address book and both groups.
 - For offline tests, install `defusedxml==0.7.1` and run
   `python -m unittest scripts.test_registration` at the repository root.
   Use synthetic data only in tests, logs, issues and commits.
+
+### Private postal follow-up
+
+The IVCA postal workflow runs at 9 am Fort Wayne time and on dispatch or
+changes to its own code. Its private selection is limited to the original
+outstanding entries. It requires the existing Fastmail Files and CardDAV
+credentials. The address book is processed in memory. Only address fields
+are passed through temporary memory to a separate USPS browser step without
+Fastmail credentials. Never upload contacts, query files, results or browser
+traces to this repository or its artifacts.
+
+The public library check must succeed before any lookups. A unique exact
+USPS match and unchanged original identity and address are required.
+The workflow verifies a private backup before any edit, uses conditional
+writes and verifies a second export against the expected contents. A pending
+transaction blocks new edits until privately reconciled. Review status and
+the HTML report in private Fastmail Files. Once complete or disabled in the
+private configuration, runs skip the address book and lookup. Run the offline
+tests with `python -m unittest scripts.test_zip_review` using the membership
+test dependencies above.

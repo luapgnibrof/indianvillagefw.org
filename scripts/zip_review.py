@@ -140,9 +140,136 @@ def prepare(folder):
         json.dump([tag, state_tag], out)
 
 
+def comparable(raw):
+    # Fastmail may update REV and refold lines. All other properties must survive.
+    return sorted(re.sub(r"\r?\n[ \t]", "", line)
+                  for key, _, line in properties(raw) if key != "REV")
+
+
+def patched(card, target, postal):
+    entries, _ = select({card.path: card}, [target])
+    _, parts, line = entries[target]
+    if not re.fullmatch(parts[5] + r"-[0-9]{4}", postal):
+        raise ValueError()
+    unfolded = re.sub(r"\r?\n[ \t]", "", line)
+    header, _, original = unfolded.partition(":")
+    if original != ";".join(parts) or card.raw.count(line) != 1:
+        raise ValueError()
+    replacement = parts.copy()
+    replacement[5] = postal
+    return card.raw.replace(line, fold(header + ":" + ";".join(replacement)), 1)
+
+
+def state_write(state, old):
+    return put_private(STATE, (json.dumps(state, indent=2) + "\n").encode(), "application/json", old)
+
+
+def apply(book, cards, plan, stamp, version, state_tag):
+    if len({card.path for card, _, _ in plan}) != len(plan):
+        raise ValueError()
+    snapshot(cards, stamp, "before")
+    if read(CONFIG)[1] != version:
+        raise ValueError()
+    # An interrupted or inconsistent write blocks another edit pending reconciliation.
+    state_tag = state_write({"pending": stamp, "config": version}, state_tag)
+    expected = {key: card.raw for key, card in cards.items()}
+    try:
+        for selected, target, postal in plan:
+            current = book.read(selected.path)
+            if (current.etag != selected.etag or comparable(current.raw) != comparable(selected.raw)
+                    or read(CONFIG)[1] != version):
+                raise ValueError()
+            raw = patched(current, target, postal)
+            confirmed = book.put(current.path, raw, {"If-Match": current.etag})
+            expected[current.path] = raw
+            if comparable(confirmed.raw) != comparable(raw):
+                raise ValueError()
+    finally:
+        refreshed = export(book)
+        snapshot(refreshed, stamp, "after")
+    if (set(expected) != set(refreshed)
+            or any(comparable(refreshed[key].raw) != comparable(raw) for key, raw in expected.items())):
+        raise ValueError()
+    return refreshed, state_tag
+
+
+def report(targets, status, eligible, saved, control, now):
+    retry = list(eligible)
+    extended = sum(s == "Already extended" for s in status.values())
+    held = len(targets) - extended - len(retry)
+    rows = []
+    for index, key in enumerate(targets, 1):
+        if key in eligible:
+            parts = eligible[key][1]
+            address = ", ".join(parts[2:6])
+            reason = "No unique exact match" if control else "USPS lookup unavailable"
+        elif status[key] != "Already extended":
+            address = "See original private entry"
+            reason = status[key]
+        else:
+            continue
+        rows.append(f"<tr><td>{index}</td><td>{html.escape(address)}</td><td>{reason}</td></tr>")
+    body = f"""<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IVCA postal review</title><style>body{{font:17px/1.6 system-ui;max-width:50rem;margin:4% auto;padding:1rem;color:#163430}}
+table{{border-collapse:collapse}}td,th{{padding:.6rem;text-align:left;border-bottom:1px solid #ccc}}</style>
+<h1>IVCA postal review</h1><p>{now.astimezone(ZoneInfo("America/Indiana/Indianapolis")):%B %d, %Y at %I:%M %p %Z}</p>
+<p>{len(targets)} original entries · {saved} saved this check · {extended} with ZIP+4 · {len(retry)} to retry · {held} for review</p>
+<table><thead><tr><th>Original row</th><th>Address</th><th>Status</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></html>"""
+    code, _, tag = files("GET", REPORT_FILE)
+    if code != 404 and (code != 200 or not tag or tag.startswith("W/")):
+        raise ValueError()
+    put_private(REPORT_FILE, body.encode(), "text/html; charset=utf-8", tag if code == 200 else None)
+
+
+def finish(folder):
+    if not (folder / "version.json").exists():
+        return
+    config, version = read(CONFIG)
+    state, state_tag = read(STATE)
+    if (config.get("enabled") is not True or (state and state.get("pending"))
+            or [version, state_tag] != json.loads((folder / "version.json").read_bytes())):
+        raise ValueError()
+    targets = target_list(config)
+    response = json.loads((folder / "responses.json").read_bytes())
+    control = response["control"] is True
+    matches = {}
+    for address, rows in response["matches"]:
+        if not control or tuple(address) in matches:
+            raise ValueError()
+        matches[tuple(address)] = exact(address, rows)
+    book = PersonalBook()
+    cards = export(book)
+    eligible, status = select(cards, targets)
+    plan = []
+    for target, (card, parts, _) in eligible.items():
+        code = matches.get(tuple(parts[2:6]))
+        if code:
+            plan.append((card, target, code))
+    now = datetime.now(timezone.utc)
+    stamp = now.strftime("%Y%m%dT%H%M%SZ-") + os.environ["GITHUB_RUN_ID"]
+    if plan:
+        cards, state_tag = apply(book, cards, plan, stamp, version, state_tag)
+        eligible, status = select(cards, targets)
+        if any(status[target] != "Already extended" for _, target, _ in plan):
+            raise ValueError()
+    elif state is None:
+        # Verify the private export and readback path once during commissioning.
+        snapshot(cards, stamp, "before")
+    report(targets, status, eligible, len(plan), control, now)
+    totals = {"config": version, "checked": now.isoformat(), "complete": not eligible,
+              "control": control, "saved": len(plan), "retry": len(eligible),
+              "extended": sum(x == "Already extended" for x in status.values())}
+    state_write(totals, state_tag)
+    print("Private report verified.")
+    if eligible and not control:
+        print("::warning::USPS control unavailable. No edits made. Retry scheduled.")
+
+
 if __name__ == "__main__":
     os.umask(0o077)
     try:
-        prepare(Path(os.environ["REVIEW_DIR"]))
+        {"prepare": prepare, "finish": finish}[sys.argv[1]](Path(os.environ["REVIEW_DIR"]))
     except Exception as error:
-        sys.exit("Private matching failed (" + type(error).__name__ + ").")
+        sys.exit("Private verification stopped (" + type(error).__name__ + "). Check private status.")
