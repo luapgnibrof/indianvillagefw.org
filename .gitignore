@@ -9,3 +9,4 @@ data/waynedale_feed.json
 /data/calendar.json
 /static/calendar.ics
 __pycache__/
+/static/pickups.ics

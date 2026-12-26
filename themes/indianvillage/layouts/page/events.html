@@ -6,6 +6,39 @@
   <p><a href="webcal://indianvillagefw.org/calendar.ics">Subscribe to IVCA Community Events</a>
     · <a href="/calendar.ics">Download iCal file</a></p>
   {{ end }}
+  <section id="pickups" class="pickup-calendar">
+    <h2>Garbage &amp; Recycling</h2>
+    {{ with partialCached "upcoming-pickups.html" . }}
+      <p>Garbage pickup is every Friday. Recycling is every other Friday (Week A).
+        Set carts out the evening before pickup.</p>
+      <p class="pickup-links"><a href="webcal://indianvillagefw.org/pickups.ics">Subscribe to pickups</a>
+        <a href="/pickups.ics" download>Download calendar (.ics)</a>
+        <a href="https://garbagerecyclelookup.cityoffortwayne.org/">Check your address</a></p>
+      <details>
+        <summary>Pickup dates through {{ (time hugo.Data.pickups.through).Format "January 2006" }} (including holiday changes)</summary>
+        <div class="pickup-months">
+          {{ $dates := . }}
+          {{ $months := slice }}
+          {{ range . }}{{ $months = $months | append (substr .date 0 7) }}{{ end }}
+          {{ range uniq $months }}
+            {{ $month := . }}
+            <section>
+              <h3>{{ (time (printf "%s-01" .)).Format "January 2006" }}</h3>
+              <ul class="pickup-list">
+                {{ range $dates }}
+                  {{ if hasPrefix .date $month }}{{ partial "pickup-row.html" . }}{{ end }}
+                {{ end }}
+              </ul>
+            </section>
+          {{ end }}
+        </div>
+        <a href="{{ hugo.Data.pickups.city_calendar }}">City recycling calendar (PDF)</a>
+      </details>
+    {{ else }}
+      <p><a href="https://garbagerecyclelookup.cityoffortwayne.org/">Check your collection day</a>
+        and <a href="https://www.cityoffortwayne.in.gov/669/Solid-Waste">see Fort Wayne’s current calendar</a>.</p>
+    {{ end }}
+  </section>
   {{ $calendar := partialCached "community-events.html" . }}
   <h2 class="events-section-heading">Upcoming Events</h2>
   {{ range $calendar.upcoming }}

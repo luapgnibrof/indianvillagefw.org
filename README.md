@@ -107,6 +107,27 @@ An empty valid calendar clears imported events. Check Actions for errors or run
 the deploy workflow manually for urgent edits. GitHub may disable schedules after
 60 days of repository inactivity. Re-enable the workflow in Actions if needed.
 
+### Garbage and recycling
+
+The [pickup calendar](https://indianvillagefw.org/events/#pickups) is a separate
+subscription at `https://indianvillagefw.org/pickups.ics`. The same build produces
+the pickup list for Events and the sidebar. Keep these dates out of Fastmail so
+they stay out of the community feed, featured events and Facebook drafts.
+
+Before the end of each year, check the [city lookup](https://garbagerecyclelookup.cityoffortwayne.org/)
+and [Solid Waste calendars](https://www.cityoffortwayne.in.gov/669/Solid-Waste).
+The December 2026 check matched all 505 addresses in `data/section_addresses.json`
+to Friday, Week A. The [2026 calendar](https://www.cityoffortwayne.in.gov/DocumentCenter/View/10061)
+and [2027 calendar](https://www.cityoffortwayne.in.gov/DocumentCenter/View/12982)
+supply the service delays.
+
+To extend `data/pickups.json`, confirm the alternating weeks still align with
+`first_recycling_friday`. Keep existing dates and add each delayed **regular
+Friday** to `holiday_delays` with the holiday name. Update `through` to the last
+verified Friday, `city_calendar` to the new PDF and `revised` to the edit date.
+Check the new dates in `tests/test_pickups.py` and run the calendar build above.
+When dates run out, the website points residents to the city lookup.
+
 ## Local Projects (`data/projects.yaml`)
 
 The **Local Projects** page is driven by `data/projects.yaml`. Each project entry controls the status badge, latest update text, timeline, key dates, and links shown on that page — and project updates also appear in the homepage feed.

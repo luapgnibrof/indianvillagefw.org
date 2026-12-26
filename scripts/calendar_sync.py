@@ -1,6 +1,6 @@
 """Build the community calendar and a public, read-only subscription."""
 import json
-from datetime import datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from urllib.request import urlopen
 from uuid import NAMESPACE_URL, uuid5
@@ -84,9 +84,54 @@ def build(raw, now):
     return list(events.values()), feed.to_ical()
 
 
+def build_pickups(schedule):
+    """Generate an opt-in calendar and website dates from the same Friday routes."""
+    friday = first = date.fromisoformat(schedule["first_recycling_friday"])
+    through = date.fromisoformat(schedule["through"])
+    revised = datetime.combine(date.fromisoformat(schedule["revised"]), time.min, UTC)
+    delays = {date.fromisoformat(day): name for day, name in schedule["holiday_delays"].items()}
+    if first.weekday() != 4 or through < first:
+        raise ValueError("Expected a recycling Friday within the published schedule")
+    if any(day.weekday() != 4 or not first <= day <= through for day in delays):
+        raise ValueError("Holiday delays must identify a regular Friday in the schedule")
+
+    feed = Calendar()
+    feed.add("prodid", "-//IVCA//Garbage and Recycling//EN")
+    feed.add("version", "2.0")
+    feed.add("x-wr-calname", "Indian Village Garbage & Recycling")
+    pickups = []
+    while friday <= through:
+        # A holiday moves that collection only. Keep the Week A cycle and UID
+        # anchored to the original Friday, even when both carts go out Saturday.
+        recycling = (friday - first).days % 14 == 0
+        holiday = delays.get(friday, "")
+        day = friday + timedelta(days=1) if holiday else friday
+        pickups.append(dict(date=day.isoformat(), recycling=recycling, holiday=holiday))
+
+        event = Event()
+        event.add("uid", f"pickup-{friday:%Y%m%d}@indianvillagefw.org")
+        event.add("dtstamp", revised)
+        event.add("dtstart", day)
+        event.add("dtend", day + timedelta(days=1))
+        event.add("transp", "TRANSPARENT")
+        event.add("summary", "Garbage & recycling pickup" if recycling else "Garbage pickup")
+        note = "Set both carts out" if recycling else "Set only the garbage cart out"
+        note += " the evening before collection."
+        if holiday:
+            note += f" Pickup is one day later for {holiday}."
+        event.add("description", note)
+        event.add("url", "https://indianvillagefw.org/events/#pickups")
+        feed.add_component(event)
+        friday += timedelta(weeks=1)
+    return pickups, feed.to_ical()
+
+
 if __name__ == "__main__":
     with urlopen(SOURCE, timeout=30) as response:
         events, subscription = build(response.read(), datetime.now(LOCAL))
-    Path("data/calendar.json").write_text(json.dumps({"events": events}), encoding="utf-8")
+    pickups, pickup_feed = build_pickups(json.loads(Path("data/pickups.json").read_text(encoding="utf-8")))
+    data = {"events": events, "pickups": pickups}
+    Path("data/calendar.json").write_text(json.dumps(data), encoding="utf-8")
     Path("static/calendar.ics").write_bytes(subscription)
-    print(f"Published {len(events)} calendar occurrences")
+    Path("static/pickups.ics").write_bytes(pickup_feed)
+    print(f"Published {len(events)} community events and {len(pickups)} pickups")

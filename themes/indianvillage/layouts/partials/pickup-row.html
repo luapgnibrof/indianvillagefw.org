@@ -1,0 +1,9 @@
+<li class="pickup-row">
+  <time datetime="{{ .date }}">{{ (time .date).Format "Mon, Jan 2" }}</time>
+  {{ if .recycling }}
+    <span class="pickup-both">Garbage &amp; recycling</span>
+  {{ else }}
+    <span>Garbage only</span>
+  {{ end }}
+  {{ with .holiday }}<small>One day later for {{ . }}</small>{{ end }}
+</li>

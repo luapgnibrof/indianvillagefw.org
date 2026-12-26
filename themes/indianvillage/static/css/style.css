@@ -178,6 +178,7 @@ img { max-width: 100%; height: auto; }
 
 /* === Upcoming Event Callout === */
 .event-callout {
+  overflow-wrap: anywhere;
   background: #fefce8;
   border: 2px solid #d97706;
   border-radius: 6px;
@@ -345,6 +346,46 @@ img { max-width: 100%; height: auto; }
   font-size: 0.85rem;
   font-style: italic;
 }
+
+/* === Garbage & Recycling === */
+.pickup-calendar {
+  scroll-margin-top: 2rem;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #d6e0f0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.pickup-calendar h2 { font-size: 1.2rem; color: #1e3a5f; }
+.pickup-calendar p { margin: 0.4rem 0 0.65rem; }
+.pickup-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+.pickup-calendar summary { color: #1e3a5f; font-weight: 600; cursor: pointer; }
+.pickup-calendar summary:hover { text-decoration: underline; }
+.pickup-months {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem 1.5rem;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+}
+.pickup-months h3 { color: #1e3a5f; border-bottom: 2px solid #e8eef6; }
+.pickup-widget h3 { margin-bottom: 0.25rem; }
+.pickup-months .pickup-list, .pickup-widget .pickup-list { list-style: none; margin: 0; }
+.pickup-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+  padding: 0.5rem 0;
+  line-height: 1.4;
+}
+.pickup-row + .pickup-row { border-top: 1px solid #e8eef6; }
+.pickup-row time { font-weight: 600; color: #1e3a5f; }
+.pickup-row span { padding: 0.15rem 0.45rem; background: #f1f5f9; border-radius: 4px; }
+.pickup-row .pickup-both { color: #146040; background: #e4f5eb; }
+.pickup-row small { flex-basis: 100%; font-size: 0.8rem; color: #92400e; }
 
 /* === Newsletter Signup === */
 .newsletter-signup {

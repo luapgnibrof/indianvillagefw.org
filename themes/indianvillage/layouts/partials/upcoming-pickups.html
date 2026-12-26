@@ -1,0 +1,6 @@
+{{/* ISO dates sort in calendar order. Keep today's pickup until Fort Wayne midnight. */}}
+{{ $dates := slice }}
+{{ with hugo.Data.calendar }}
+  {{ $dates = where .pickups "date" "ge" (now.Format "2006-01-02") }}
+{{ end }}
+{{ return $dates }}

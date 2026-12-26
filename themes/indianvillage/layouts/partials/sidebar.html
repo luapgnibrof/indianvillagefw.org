@@ -18,6 +18,19 @@
     </div>
   </section>
 
+  <section class="widget pickup-widget">
+    <h3>Garbage &amp; Recycling</h3>
+    {{ with partialCached "upcoming-pickups.html" . }}
+      {{ $count := cond (eq (index . 0).date (now.Format "2006-01-02")) 3 2 }}
+      <ul class="pickup-list">
+        {{ range first $count . }}{{ partial "pickup-row.html" . }}{{ end }}
+      </ul>
+      <a class="upcoming-more" href="/events/#pickups">Pickup calendar &amp; subscription &rarr;</a>
+    {{ else }}
+      <a href="https://garbagerecyclelookup.cityoffortwayne.org/">Check your collection day with the city &rarr;</a>
+    {{ end }}
+  </section>
+
   <section class="widget community-resources">
     <h3>Community Resources</h3>
     <ul class="resource-list">
