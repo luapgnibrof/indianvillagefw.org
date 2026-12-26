@@ -118,7 +118,7 @@ The scheduled Codex check looks for the next year's calendar on the city's
 [Solid Waste](https://www.cityoffortwayne.in.gov/669/Solid-Waste) and
 [Recycling](https://www.cityoffortwayne.in.gov/679/Fort-Wayne-Recycling) pages.
 It uses web search because automated downloads from the GitHub runner returned
-403. The check runs in the maintainer's Codex app. GitHub handles validation
+403. The check runs in the cloud and can submit a new calendar while the maintainer’s computer is off. GitHub handles validation
 and publication independently once the calendar has been submitted.
 
 The input is one file per year in `pickup-calendars/`. Use
