@@ -1,0 +1,46 @@
+name: IVCA postal verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/zip-review.yml
+      - scripts/zip_review.py
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Test the public postal form with the main library
+        run: |
+          python3 -m pip install playwright
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import re
+
+          def find(browser,address,city,state,zipcode):
+              page = browser.new_page()
+              try:
+                  page.goto("https://tools.usps.com/zip-code-lookup.htm?byaddress", timeout=35000)
+                  page.locator("#tAddress").fill(address)
+                  page.locator("#tCity").fill(city)
+                  page.locator("#tState").select_option(value=state)
+                  if zipcode:
+                      page.locator("#tZip-byaddress").fill(zipcode)
+                  page.locator("#zip-by-address").click()
+                  page.wait_for_function(r"""() => /\b\d{5}-\d{4}\b|this information wasn't found|no addresses|more than one address/i.test(document.body.innerText)""",timeout=20000)
+                  text = page.locator('body').inner_text()
+                  print("USPS example ZIP+4 count", len(re.findall(r"\b\d{5}-\d{4}\b",text)))
+                  print(page.get_by_text(re.compile(r"\d{5}-\d{4}")).evaluate_all("els => els.slice(0,1).map(el=>el.parentElement.parentElement.outerHTML.slice(0,800))"))
+              except Exception as e:
+                  print("USPS example incomplete",type(e).__name__)
+              finally:
+                  page.close()
+          if __name__ == "__main__":
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(channel="chrome")
+                  find(browser,"900 Library Plaza","Fort Wayne","IN","")
+                  browser.close()
+          PY
