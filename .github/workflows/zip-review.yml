@@ -43,12 +43,21 @@ jobs:
       - name: Check the USPS form without account credentials
         if: always()
         run: |
-          "$RUNNER_TEMP/postal-browser/bin/python" - <<'PY'
+          xvfb-run -a "$RUNNER_TEMP/postal-browser/bin/python" - <<'PY'
           from scripts.zip_usps import CONTROL, search, exact
           from playwright.sync_api import sync_playwright
           with sync_playwright() as driver:
-              browser = driver.chromium.launch(channel="chrome")
-              result = search(browser, CONTROL)
+              browser = driver.chromium.launch(channel="chrome", headless=False)
+              page = browser.new_page()
+              page.goto("https://tools.usps.com/zip-code-lookup.htm?byaddress")
+              print("Public form fields", page.locator("#tApt").count(), page.locator(".zipcode-result-address").count())
+              page.locator("#tAddress").fill(CONTROL[0])
+              page.locator("#tZip-byaddress").fill(CONTROL[3])
+              page.locator("#zip-by-address").click()
+              page.wait_for_timeout(8000)
+              result = page.locator(".zipcode-result-address").evaluate_all("els => els.map(el => Array.from(el.querySelectorAll('p'), p => p.textContent))")
+              text = page.locator("body").inner_text()
+              print("Public control summary", len(result), "46802-3600" in text, [s for s in ("not found", "wasn't found", "unavailable","an error", "more than one", "try again","address you") if s in text.lower()])
               print("Public library control passed" if exact(CONTROL,result) == "46802-3600" else "Public library control incomplete")
               browser.close()
           PY
