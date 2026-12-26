@@ -1,17 +1,9 @@
 name: IVCA postal verification
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "0 9 * * *"
-      timezone: America/Indiana/Indianapolis
   push:
     branches: [main]
     paths:
       - .github/workflows/zip-review.yml
-      - scripts/zip_review.py
-      - scripts/zip_usps.py
-      - scripts/test_zip_review.py
-
 permissions:
   contents: read
 concurrency:
@@ -23,8 +15,6 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.repository == 'luapgnibrof/indianvillagefw.org'
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    env:
-      REVIEW_DIR: /dev/shm/ivca-zip-${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,31 +26,9 @@ jobs:
         run: |
           python -m pip install defusedxml==0.7.1
           python -m unittest -b scripts.test_zip_review scripts.test_ivca_archive
-          python -m venv "$RUNNER_TEMP/postal-browser"
-          "$RUNNER_TEMP/postal-browser/bin/python" -m pip install playwright
-      - name: Check the private selection against a fresh export
+      - name: Reconcile independently verified official results once
         env:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_FILES_PASSWORD: ${{ secrets.FASTMAIL_FILES_PASSWORD }}
           FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
-        run: python -m scripts.zip_review prepare
-      - name: Check the USPS form without account credentials
-        run: '"$RUNNER_TEMP/postal-browser/bin/python" -m scripts.zip_usps'
-      - name: Back up, apply exact matches and verify against a fresh export
-        env:
-          FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
-          FASTMAIL_FILES_PASSWORD: ${{ secrets.FASTMAIL_FILES_PASSWORD }}
-          FASTMAIL_CARDDAV_PASSWORD: ${{ secrets.FASTMAIL_CARDDAV_PASSWORD }}
-        run: python -m scripts.zip_review finish
-      - name: Clear temporary memory
-        if: always()
-        run: |
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          folder = Path(os.environ["REVIEW_DIR"])
-          if folder.is_dir():
-              for name in ("queries.json", "responses.json", "version.json"):
-                  (folder / name).unlink(missing_ok=True)
-              folder.rmdir()
-          PY
+        run: python -m scripts.reconcile_postal

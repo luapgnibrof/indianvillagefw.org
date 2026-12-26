@@ -21,10 +21,10 @@ LIMIT = 2_000_000
 
 
 def files(method, name, data=b"", headers=None):
-    if (name not in (CONFIG, INDEX, "Postal-original.json", "Postal-state.json", "IVCA-USPS-remaining.html")
+    if (name not in (CONFIG, INDEX, "Postal-verified.json", "Postal-original.json", "Postal-state.json", "IVCA-USPS-remaining.html")
             and not re.fullmatch(r"ZIP-[0-9]{8}T[0-9]{6}Z-[0-9]+-(before|after)\.vcf", name)):
         raise ValueError()
-    if method not in ("GET", "PUT") or (method == "PUT" and name in (CONFIG, "Postal-original.json")):
+    if method not in ("GET", "PUT") or (method == "PUT" and name in (CONFIG, "Postal-original.json", "Postal-verified.json")):
         raise ValueError()
     login = os.environ["FASTMAIL_USERNAME"].strip()
     password = os.environ["FASTMAIL_FILES_PASSWORD"].strip()

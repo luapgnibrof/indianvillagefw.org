@@ -193,7 +193,7 @@ def apply(book, cards, plan, stamp, version, state_tag):
     return refreshed, state_tag
 
 
-def report(targets, status, eligible, saved, control, now):
+def report(targets, status, eligible, saved, control, now, held_addresses=None):
     retry = list(eligible)
     extended = sum(s == "Already extended" for s in status.values())
     held = len(targets) - extended - len(retry)
@@ -203,6 +203,9 @@ def report(targets, status, eligible, saved, control, now):
             parts = eligible[key][1]
             address = ", ".join(parts[2:6])
             reason = "No unique exact match" if control else "USPS lookup unavailable"
+        elif held_addresses and key in held_addresses:
+            address = ", ".join(held_addresses[key])
+            reason = "Multiple USPS results. Confirm the delivery office, suite or room before retrying."
         elif status[key] != "Already extended":
             address = "See original private entry"
             reason = status[key]
