@@ -24,20 +24,24 @@ jobs:
           FASTMAIL_USERNAME: ${{ secrets.FASTMAIL_USERNAME }}
           FASTMAIL_FILES_PASSWORD: ${{ secrets.FASTMAIL_FILES_PASSWORD }}
         run: python3 scripts/ivca_archive.py
-      - name: Check public search form availability without collecting records
+      - name: Test public forms from an isolated browser
         if: always()
         run: |
+          python3 -m pip install playwright
           python3 - <<'PY'
-          import urllib.request
-          from urllib.error import HTTPError
-          for host, path in [('policeactivitylog.acfw.net', '/'), ('fireactivitylog.acfw.net', '/'),
-                             ('tools.usps.com','/zip-code-lookup.htm?byaddress')]:
-              try:
-                  with urllib.request.urlopen('https://' + host + path, timeout=25) as r:
-                      body = r.read(2000000).lower()
-                      print(host, r.status, 'form present:', b'<form' in body, 'date fields:', b'from date' in body)
-              except HTTPError as e:
-                  print(host, 'HTTP', e.code)
-              except Exception:
-                  print(host, 'connection unavailable')
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch(channel="chrome", headless=True)
+              for host, path in [('policeactivitylog.acfw.net','/'),('fireactivitylog.acfw.net','/'),
+                                 ('tools.usps.com','/zip-code-lookup.htm?byaddress')]:
+                  page = browser.new_page()
+                  try:
+                      r = page.goto('https://' + host + path, timeout=30000)
+                      print(host, r.status, 'forms:', page.locator('form:visible').count(),
+                            'search fields:', page.locator('form input:visible').count())
+                  except Exception:
+                      print(host, 'No search form verified')
+                  finally:
+                      page.close()
+              browser.close()
           PY
