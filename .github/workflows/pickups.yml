@@ -7,17 +7,45 @@ on:
     paths:
       - .github/workflows/pickups.yml
       - scripts/check_pickups.py
+      - pickup-calendars/*.json
+  schedule:
+    # Retry late imports and flag a missing calendar before the last pickup.
+    - cron: "37 10 28-31 12 *"
+      timezone: America/Indiana/Indianapolis
+    - cron: "37 10 1-7 1 *"
+      timezone: America/Indiana/Indianapolis
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: pickup-import
+  cancel-in-progress: false
 
 jobs:
   check:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          persist-credentials: false
-      - name: Verify the city calendar source
-        run: python3 scripts/check_pickups.py
+          python-version: "3.12"
+      - name: Verify Week A, city service holidays and neighborhood routes
+        run: python scripts/check_pickups.py
+      - name: Test the resulting calendar
+        run: |
+          python -m pip install -r scripts/requirements.txt
+          python -m unittest discover -b -s tests -p 'test*pickup*.py'
+      - name: Publish a verified extension for the next hourly website build
+        run: |
+          if git diff --quiet -- data/pickups.json; then
+            echo "Schedule is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/pickups.json
+          git commit -m "Extend Indian Village collections from the verified city calendar" -- data/pickups.json
+          git push origin HEAD:main

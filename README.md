@@ -114,19 +114,31 @@ subscription at `https://indianvillagefw.org/pickups.ics`. The same build produc
 the pickup list for Events and the sidebar. Keep these dates out of Fastmail so
 they stay out of the community feed, featured events and Facebook drafts.
 
-Before the end of each year, check the [city lookup](https://garbagerecyclelookup.cityoffortwayne.org/)
-and [Solid Waste calendars](https://www.cityoffortwayne.in.gov/669/Solid-Waste).
-The December 2026 check matched all 505 addresses in `data/section_addresses.json`
-to Friday, Week A. The [2026 calendar](https://www.cityoffortwayne.in.gov/DocumentCenter/View/10061)
-and [2027 calendar](https://www.cityoffortwayne.in.gov/DocumentCenter/View/12982)
-supply the service delays.
+The scheduled Codex check looks for the next year's calendar on the city's
+[Solid Waste](https://www.cityoffortwayne.in.gov/669/Solid-Waste) and
+[Recycling](https://www.cityoffortwayne.in.gov/679/Fort-Wayne-Recycling) pages.
+It uses web search because automated downloads from the GitHub runner returned
+403. The check runs in the maintainer's Codex app. GitHub handles validation
+and publication independently once the calendar has been submitted.
 
-To extend `data/pickups.json`, confirm the alternating weeks still align with
-`first_recycling_friday`. Keep existing dates and add each delayed **regular
-Friday** to `holiday_delays` with the holiday name. Update `through` to the last
-verified Friday, `city_calendar` to the new PDF and `revised` to the edit date.
-Check the new dates in `tests/test_pickups.py` and run the calendar build above.
-When dates run out, the website points residents to the city lookup.
+The input is one file per year in `pickup-calendars/`. Use
+[2027.json](pickup-calendars/2027.json) as the example for a manual submission.
+Use the official document link, ordered Week A Fridays **before** any shifts,
+marked holiday dates from the monthly grids and the separate service holiday
+list from the calendar. Both date lists use MM-DD. Check all 12 months against
+the city's original PDF. Never infer a new year from the previous year.
+
+On submission, [Check Fort Wayne pickup calendar](.github/workflows/pickups.yml)
+compares the marked dates with the holiday list, checks Week A continuity,
+and matches all addresses in `data/section_addresses.json` against the
+[city collection zones](https://garbagerecyclelookup.cityoffortwayne.org/).
+It computes holiday shifts, tests the calendar, and commits only
+`data/pickups.json` if the verified schedule extends coverage. The hourly
+site build refreshes the existing subscription, Events page and sidebar.
+The action retries around New Year's and can also be run manually. A failed
+check leaves published dates intact. Inspect the Actions log for a missing
+calendar, unreadable maps, a route change, or a conflict with a published
+year. When dates run out, the site points residents to the city lookup.
 
 ## Local Projects (`data/projects.yaml`)
 
