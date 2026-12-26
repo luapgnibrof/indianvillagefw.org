@@ -128,10 +128,7 @@ def collect(mail, watches, index, login):
 def main():
     print("Checking private settings and index.")
     settings, tag = read(CONFIG)
-    if settings is None:
-        print("Private monitoring is not configured.")
-        return
-    if settings.get("version") != 1:
+    if settings is None or settings.get("version") != 1:
         raise ValueError()
     watches = {k: v for k, v in settings["watches"].items() if v["enabled"] is True}
     if not watches:

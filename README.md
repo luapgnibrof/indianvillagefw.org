@@ -164,7 +164,27 @@ Projects without an `engage_url` (e.g. NIPSCO) must be updated manually.
 
 ## Automations
 
-Three GitHub Actions workflows run automatically:
+### Private correspondence index
+
+The [private archive workflow](.github/workflows/ivca-archive.yml) runs hourly
+on a GitHub-hosted runner. It searches Fastmail folders in read-only mode
+using the watch settings held in private Files. It records potential matches
+by message ID in a private index with the date, sender and subject.
+Fastmail retains the messages and attachments. The workflow sends no mail
+and writes no mailbox content to GitHub. Its only output file is the
+index, which is checked after every write.
+
+Keep the operations folder private and outside any Fastmail website. Configure
+the repository secrets `FASTMAIL_USERNAME`, `FASTMAIL_APP_PASSWORD` (mail)
+and `FASTMAIL_FILES_PASSWORD` (Files) separately. Keep all search settings,
+mailbox data and reports out of the repository. Set an individual watch's
+`enabled` field to false in the private settings file after final review.
+A missing or outdated index is a reason to check the mailbox and workflow.
+A match still needs review in Fastmail.
+
+The public activity-log collections run as separate hosted tasks. The
+authenticated portal, private group, final report reconciliation and ZIP+4
+review still use the device.
 
 ### 1. Deploy (`hugo.yml`)
 Runs hourly at minute 17, on each push to `main`, and manually. Tests and imports the Fastmail calendar. Fetches the latest Waynedale News RSS feed into `data/waynedale_feed.json` (falls back gracefully if the feed is unreachable), builds the Hugo site, and deploys to GitHub Pages. The build uses `--buildFuture` so future-dated posts (e.g. upcoming events) are always included.
