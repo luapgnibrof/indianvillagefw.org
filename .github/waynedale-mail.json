@@ -3,9 +3,17 @@
     "blob": "4d46a5969588d7db37bc00fd289cc35a3f06c0ed",
     "created": 1798252696,
     "proof": "812888580adcd1b6740e048b0c7517a60887b12e2050acd8f7172d72e0d160c7",
+    "published": {
+      "board_section": "Board Updates",
+      "kind": "article",
+      "summary": "Indian Village residents can put clean, dry cardboard boxes in Fort Wayne\u2019s curbside recycling carts. Keep plastic mailers, bubble wrap and foam packing materials out of the cart.",
+      "title": "What goes in the recycling cart after the holidays?",
+      "url": "https://indianvillagefw.org/posts/2026-12-25-holiday-packaging-recycling/"
+    },
     "ref": "26bff64cf60b455f2a9c",
     "snapshot": "d996de5f6886afc0335738f183f4190e29f9b3a0f3653aaa731c121b93477375",
-    "status": "approved"
+    "status": "submitted",
+    "submitted": 1798275832
   },
   "test-facebook-tree-recycling-v1": {
     "blob": "ad82a049d979dce7b16a3206641207b666921846",
