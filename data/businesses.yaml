@@ -13,6 +13,18 @@
 #     resident: true
 
 categories:
+  - name: "Arts & Media"
+    slug: "arts-media"
+    businesses:
+      - name: "Lofthouse Films"
+        description: "Produces documentaries, commercials, and event videos for businesses and nonprofits."
+        phone: "(260) 223-0284"
+        website: "https://www.lofthousefilms.com/"
+      - name: "Rebecca Hutchins Art – Black Shed Art"
+        description: "Original paintings, prints, and custom portraits of people, pets, and homes. Studio visits by appointment."
+        phone: "(260) 414-4843"
+        website: "https://rebeccahutchinsart.com/"
+
   - name: "Construction & Home Improvement"
     slug: "construction"
     businesses: []
@@ -28,6 +40,9 @@ categories:
   - name: "Gardening & Landscaping"
     slug: "gardening"
     businesses:
+      - name: "Mod1landscaping"
+        description: "Lawn mowing, trimming, edging, mulching, and seasonal yard cleanup."
+        phone: "(260) 310-3890"
       - name: "SnapShot Landscaping"
         description: "Fort Wayne-grown, fully insured landscaping business specializing in hardscapes and softscapes. Operated by Carson Salkeld."
         phone: "(260) 446-5488"
@@ -58,6 +73,14 @@ categories:
       - name: "D&J Sharpening Service"
         description: "Knife and tool sharpening. Kitchen knives, pocket knives, scissors, mower blades, axes, garden shears, serrated knives, dog grooming shears, salon/barber shears, hedge trimmers, and more. Text for pricing and availability. Owner: Jared Shockey."
         phone: "(859) 582-6474"
+
+  - name: "Pest Control"
+    slug: "pest-control"
+    businesses:
+      - name: "Instant Bed Bug Assassins"
+        description: "The Fort Wayne team provides bed bug inspections and heat treatments for homes, apartments, and businesses."
+        phone: "(260) 267-7750"
+        website: "https://bedbugassassin.com/fort-wayne-bed-bug-removal/"
 
   - name: "Pet Services"
     slug: "pets"

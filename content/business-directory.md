@@ -4,7 +4,7 @@ type: "page"
 layout: "business-directory"
 ---
 
-Support your neighbors! The businesses listed below are owned or operated by Indian Village residents.
+Support your neighbors! This directory highlights businesses owned or operated by Indian Village residents. It also includes a few other businesses with a location in the neighborhood.
 
 ### Add Your Business
 
