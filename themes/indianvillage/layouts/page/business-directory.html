@@ -27,7 +27,8 @@
             <p class="directory-desc">{{ .description }}</p>
             <div class="directory-contact">
               {{ with .phone }}<span class="directory-phone"><a href="tel:{{ replaceRE "[^0-9]" "" . }}">{{ . }}</a></span>{{ end }}
-              {{ with .website }}<span class="directory-website"><a href="{{ . }}" target="_blank" rel="noopener">Website</a></span>{{ end }}
+              {{ with .email }}<span class="directory-email"><a href="mailto:{{ . }}">Email</a></span>{{ end }}
+              {{ with .website }}<span class="directory-website"><a href="{{ . }}" target="_blank" rel="noopener">{{ if hasPrefix . "https://www.facebook.com/" }}Facebook{{ else }}Website{{ end }}</a></span>{{ end }}
               {{ with .address }}<span class="directory-address">{{ . }}</span>{{ end }}
             </div>
           </div>

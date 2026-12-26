@@ -14,6 +14,7 @@ To get your business listed, email [board@indianvillagefw.org](mailto:board@indi
 - **Category** *(required)* — pick from the list below, or suggest a new one
 - **Short description** *(required)* — a sentence or two about what you do
 - **Phone number** *(optional)*
+- **Business email** *(optional)* — for public inquiries
 - **Website** *(optional)*
 - **Address** *(optional)* — if you want customers to visit
 
