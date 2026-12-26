@@ -1,0 +1,23 @@
+name: Check Fort Wayne pickup calendar
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pickups.yml
+      - scripts/check_pickups.py
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the city calendar source
+        run: python3 scripts/check_pickups.py
