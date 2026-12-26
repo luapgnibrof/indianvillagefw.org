@@ -397,15 +397,17 @@ to verify the personal address book and both groups.
 
 ### Private postal follow-up
 
-The IVCA postal workflow runs at 9 am Fort Wayne time and on dispatch or
-changes to its own code. Its private selection is limited to the original
-outstanding entries. It requires the existing Fastmail Files and CardDAV
+The initial postal review is closed. The remaining ambiguous address needs
+delivery details before any further corrections. Recurring retries have stopped.
+Changes to postal code run tests and a read-only check of the closed archive.
+Only a manual dispatch with an enabled, unfinished private selection can run
+lookups. The selection is limited to the original outstanding entries. It requires the existing Fastmail Files and CardDAV
 credentials. The address book is processed in memory. Only address fields
 are passed through temporary memory to a separate USPS browser step without
 Fastmail credentials. Never upload contacts, query files, results or browser
 traces to this repository or its artifacts.
 
-The public library check must succeed before any lookups. A unique exact
+The public library check must succeed before any automated lookups. A unique exact
 USPS match and unchanged original identity and address are required.
 The workflow verifies a private backup before any edit, uses conditional
 writes and verifies a second export against the expected contents. A pending

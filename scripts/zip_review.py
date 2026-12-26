@@ -267,12 +267,61 @@ def finish(folder):
     state_write(totals, state_tag)
     print("Private report verified.")
     if eligible and not control:
-        print("::warning::USPS control unavailable. No edits made. Retry scheduled.")
+        print("::warning::USPS control unavailable. No edits made. Review privately.")
+
+
+def saved_cards(stamp, phase):
+    code, payload, _ = files("GET", f"ZIP-{stamp}-{phase}.vcf")
+    if code != 200 or not payload.startswith(b"BEGIN:VCARD"):
+        raise ValueError()
+    cards = {}
+    for raw in payload.decode().split("BEGIN:VCARD")[1:]:
+        card = Card("", "", "BEGIN:VCARD" + raw)
+        if card.uid in cards or card.values("END") != ["VCARD"]:
+            raise ValueError()
+        cards[card.uid] = card
+    return cards
+
+
+def audit(_folder):
+    state, _ = read(STATE)
+    if not state or not state.get("complete") or not state.get("backups"):
+        return
+    config, tag = read(CONFIG)
+    if state["config"] != tag:
+        return
+    targets = target_list(config)
+    before = saved_cards(state["backups"], "before")
+    after = saved_cards(state["backups"], "after")
+    if set(before) != set(after):
+        raise ValueError()
+    originals, _ = select(before, targets)
+    remaining, _ = select(after, targets)
+    if len(remaining) != state["manual"] or len(originals) != state["saved"] + state["manual"]:
+        raise ValueError()
+    changed = {card.uid: key for key, (card, _, _) in originals.items() if key not in remaining}
+    if len(changed) != state["saved"]:
+        raise ValueError()
+    for uid, card in before.items():
+        expected = card.raw
+        if uid in changed:
+            matches = []
+            for value in after[uid].values("ADR"):
+                parts = value.split(";")
+                if len(parts) == 7 and re.fullmatch(r"[0-9]{5}-[0-9]{4}", parts[5]):
+                    if identity(after[uid], parts[:5] + [parts[5][:5], parts[6]]) == changed[uid]:
+                        matches.append(parts[5])
+            if len(matches) != 1:
+                raise ValueError()
+            expected = patched(card, changed[uid], matches[0])
+        if comparable(expected) != comparable(after[uid].raw):
+            raise ValueError()
+    print("Verified only the intended postal fields changed in the archived address book.")
 
 
 if __name__ == "__main__":
     os.umask(0o077)
     try:
-        {"prepare": prepare, "finish": finish}[sys.argv[1]](Path(os.environ["REVIEW_DIR"]))
+        {"prepare": prepare, "finish": finish, "audit": audit}[sys.argv[1]](Path(os.environ["REVIEW_DIR"]))
     except Exception as error:
         sys.exit("Private verification stopped (" + type(error).__name__ + "). Check private status.")
