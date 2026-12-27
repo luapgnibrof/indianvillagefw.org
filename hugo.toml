@@ -162,6 +162,12 @@ Fort Wayne, IN 46809'''
     [menu.main.params]
       external = true
 
+  [[menu.main]]
+    name = 'Railroad Crossings'
+    parent = 'Resources'
+    url = '/crossings/'
+    weight = 7
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]

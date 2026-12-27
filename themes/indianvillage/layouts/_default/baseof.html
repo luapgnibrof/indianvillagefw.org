@@ -7,6 +7,9 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  {{ if eq .Layout "crossings" }}
+  <link rel="stylesheet" href="{{ "css/crossings.css" | relURL }}">
+  {{ end }}
   {{ if .HasShortcode "history-tour" }}
   <link rel="stylesheet" href="{{ "css/history.css" | relURL }}">
   {{ end }}

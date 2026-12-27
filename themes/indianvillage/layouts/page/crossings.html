@@ -1,0 +1,99 @@
+{{ define "main" }}
+<div class="page-content crossings">
+  <h1>{{ .Title }}</h1>
+  <p>Each road crosses two Norfolk Southern lines. Check both crossings before leaving. IVCA reviews reports from neighbors, so updates may be delayed.</p>
+  <nav class="rail-nav" aria-label="Crossing information">
+    <a href="#report">Report a crossing</a>
+    <a href="#work">Planned work</a>
+    <a href="#alerts">Get alerts</a>
+  </nav>
+  <div class="rail-note">An unknown status means we have no current information. Always obey crossing signals and barricades.</div>
+
+  {{ range .Params.roads }}
+    {{ $road := .name }}
+    <section class="rail-road">
+      <h2>{{ $road }}</h2>
+      <div class="rail-pair">
+        {{ range .tracks }}
+          <article class="rail-card" id="dot-{{ .dot }}">
+            <h3>{{ .side }} crossing</h3>
+            <div class="rail-id">{{ .line }} line &middot; DOT {{ .dot }}</div>
+            <div class="rail-status" role="status" data-dot="{{ .dot }}">Status unknown</div>
+            <div class="rail-links">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .point }}" aria-label="Map of {{ $road }} {{ .side }} crossing">View map</a>
+              <a href="#report" data-report="{{ .dot }}" aria-label="Report on {{ $road }} {{ .side }} crossing">Report here &rarr;</a>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+  <p class="rail-help" id="rail-freshness">Reports expire 30 minutes after observation. Times are local to Fort Wayne.</p>
+
+  <section id="work" class="rail-panel">
+    <h2>Planned track work</h2>
+    {{ $calendar := partialCached "community-events.html" . }}
+    {{ $work := slice }}
+    {{ range $calendar.upcoming }}
+      {{ if hasPrefix (lower .title) "rail crossing " }}{{ $work = $work | append . }}{{ end }}
+    {{ end }}
+    {{ range $work }}
+      <p data-work-end="{{ .end.Unix }}"><strong><a href="{{ .url }}">{{ .title }}</a></strong><br>
+      {{ partial "event-date.html" . }}{{ with .location }}<br>{{ . }}{{ end }}</p>
+    {{ end }}
+    <p id="rail-no-work" {{ if $work }}hidden{{ end }}>IVCA has no upcoming crossing work posted. Some closures happen without advance notice.</p>
+    <a href="https://www.cityoffortwayne.in.gov/1751/Live-Traffic-Map">Check Fort Wayne’s traffic map &rarr;</a>
+  </section>
+
+  <section id="report" class="rail-panel">
+    <h2>Report a crossing</h2>
+    <p>Report only when safely parked. For an emergency, call <a href="tel:911">911</a>. For a hazard on the tracks, call the railroad using the blue sign at the crossing and give the DOT number.</p>
+    <form id="rail-form" data-email="{{ .Site.Params.email }}" hidden>
+      <label for="rail-place">Which crossing?</label>
+      <select id="rail-place" required>
+        <option value="">Choose a crossing</option>
+        {{ range .Params.roads }}
+          {{ $road := .name }}
+          {{ range .tracks }}
+            <option value="{{ .dot }}">{{ $road }} · {{ .side }} · {{ .dot }}</option>
+          {{ end }}
+          <option value="unsure">{{ $road }} · Unsure which tracks</option>
+        {{ end }}
+      </select>
+      <label for="rail-event">What did you see?</label>
+      <select id="rail-event" required>
+        <option value="">Choose an observation</option>
+        <option value="stopped">A stopped train blocking the road</option>
+        <option value="moving">A moving train blocking the road</option>
+        <option value="work">The road closed for track work</option>
+        <option value="reopened">Traffic moving across the tracks again</option>
+      </select>
+      <label for="rail-age">When did you see it?</label>
+      <select id="rail-age">
+        <option value="0">Just now</option>
+        <option value="5">About 5 minutes ago</option>
+        <option value="10">About 10 minutes ago</option>
+        <option value="15">About 15 minutes ago</option>
+        <option value="20">About 20 minutes ago</option>
+        <option value="earlier">Earlier — add the date and time in your email</option>
+      </select>
+      <button type="submit">Prepare email report</button>
+      <div id="rail-preview" hidden>
+        <label for="rail-message">Review your report</label>
+        <textarea id="rail-message" rows="6" readonly></textarea>
+        <a id="rail-compose" class="rail-button">Open email app</a>
+        <button id="rail-copy" type="button">Copy report</button>
+        <span role="status" id="rail-feedback"></span>
+      </div>
+    </form>
+    <p>Send your observation to <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>. Include the road, which tracks, what happened and when. IVCA reviews reports before posting a time and status here. The board inbox is not monitored continuously.</p>
+    <p>For a stopped train, you can also <a href="https://www.fra.dot.gov/blockedcrossings/">file a separate federal blocked crossing report</a>. Use the DOT number above.</p>
+  </section>
+  <section id="alerts" class="rail-panel">
+    <h2>Get alerts</h2>
+    <p><strong>Trains.</strong> Save the four crossings in the <a href="https://crossbuck.app/how-it-works">Crossbuck app</a> for notifications when people report a blockage. You can also review <a href="https://crossbuck.app/areas/fort-wayne-in">past reports in Fort Wayne</a>.</p>
+    <p><strong>Road closures.</strong> Follow the city’s <a href="https://www.cityoffortwayne.in.gov/1751/Live-Traffic-Map">Create Email Alerts instructions</a> to set up a daily one.network email. Draw an area covering both roads and all four crossings. The map only includes restrictions the city knows about.</p>
+  </section>
+</div>
+<script src="{{ "js/crossings.js" | relURL }}" defer></script>
+{{ end }}

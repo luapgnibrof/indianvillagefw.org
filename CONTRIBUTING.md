@@ -340,3 +340,40 @@ Once the page opens:
 5. Click **"Commit changes..."** → **"Commit directly to the main branch"** → **"Commit changes"**
 
 The site will be live within about 1 minute.
+
+## Updating the neighborhood railroad crossings
+
+The [crossings page](https://indianvillagefw.org/crossings/) accepts reports by email.
+Residents must send the draft to the board themselves. Check the observation time,
+location and source before sharing anything. The board inbox is for routine updates.
+Direct emergencies to 911.
+
+### Recent observations
+
+1. Look for **IVCA crossing report** in the board inbox. Confirm which set of tracks
+   the person saw. A train on one line does not establish conditions at the next crossing.
+2. Copy just the single line under **For IVCA review**. It contains the observation
+   time in UTC, DOT number and one of `stopped`, `moving`, `work` or `reopened`.
+   If that line is missing, ask which tracks and when. Use the private crossing log
+   for older or approximate reports.
+3. As a site editor, [edit the public updates file](https://github.com/luapgnibrof/indianvillagefw.org/edit/main/static/crossing-updates.txt).
+   Keep the two comment lines. Replace any earlier line for that DOT number or
+   add the new line at the bottom. Never paste names, contact information, the
+   whole email or a signature. Git history is public.
+4. Commit the change to main and check the page after deployment. Delete an
+   incorrect report if necessary. A new observation of traffic moving supersedes a
+   blockage. The page checks for updates every minute and stops showing a report
+   30 minutes after the observation. Publishing and caching can add a delay.
+
+### Planned work
+
+Confirm the affected crossing, dates and any detour with the city or railroad.
+Create an event in Fastmail on **IVCA Community Events**. Start the title with
+`Rail crossing ` followed by the road, side and restriction. For example,
+**Rail crossing — Nuttman Avenue west closed for repairs**. Set the start and
+end in Fort Wayne time, enter the DOT number in Location and put the public
+notice source and detour in the description. This calendar is public.
+
+The next site build picks up the event on both the crossings and events pages.
+The scheduled build runs hourly. Update or cancel the original calendar event
+if plans change. Record the notice date and actual closure in the private log.
