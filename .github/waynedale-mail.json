@@ -19,9 +19,17 @@
     "blob": "ea366e1a3e161171f58a8715082e66e218189230",
     "created": 1798413319,
     "proof": "414b7984eddd0ed3db2bcca1a99048f2fe59c720ffc1aa29d6b4449fc8f78426",
+    "published": {
+      "board_section": "Board Updates",
+      "kind": "article",
+      "summary": "Indian Village neighbors who know how to repair household items can volunteer for Eco Fest Fort Wayne\u2019s 2027 Fix-It Fair. The fair will give residents a chance to work alongside a volunteer and learn how to fix something they might otherwise throw away.",
+      "title": "Eco Fest seeks repair volunteers for Fort Wayne\u2019s 2027 Fix-It Fair",
+      "url": "https://indianvillagefw.org/posts/2026-12-27-fort-wayne-fix-it-fair-2027/"
+    },
     "ref": "d156da5062473784587a",
     "snapshot": "a64334c6cecb9eaa9418ad70848e1351fd9abb98c4ededcccb1bb04eb6f253fb",
-    "status": "approved"
+    "status": "submitted",
+    "submitted": 1798427865
   },
   "test-facebook-tree-recycling-v1": {
     "blob": "ad82a049d979dce7b16a3206641207b666921846",
