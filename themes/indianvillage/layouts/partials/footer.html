@@ -1,17 +1,22 @@
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <strong>Indian Village Community Association</strong>
-      <span class="footer-address">2310 Indian Village Blvd. &middot; Fort Wayne, IN 46809</span>
-    </div>
-    <div class="footer-contact">
+<footer class="foot">
+  <div class="flexwide footer-inner">
+    <section>
+      <h2>Indian Village Community Association</h2>
+      <p>2310 Indian Village Blvd. · Fort Wayne, IN 46809</p>
       <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
-    </div>
-    <div class="footer-note">
-      This site is maintained by volunteers on the IVCA Board.
-    </div>
-    <div class="footer-copy">
-      &copy; {{ now.Year }} Indian Village Community Association
-    </div>
+      <p><a href="/about/#contact-us">Board contact</a> · <a href="{{ .Site.Params.contactFormURL }}">Update contact info</a></p>
+    </section>
+    <nav aria-label="Community links">
+      <a href="/posts/">News archive</a>
+      <a href="https://archive.ivcafw.org/">IVCA archive</a>
+      <a href="https://www.facebook.com/groups/indianvillagefw">Facebook</a>
+      <a href="https://nextdoor.com/">Nextdoor</a>
+      <a href="https://pocopool.org/">Poco Pool</a>
+    </nav>
+    {{ partial "newsletter-signup.html" . }}
+  </div>
+  <div class="flexwide footer-line">
+    <small>© {{ now.Year }} IVCA · Maintained by board volunteers</small>
+    <a href="#top">Back to top ↑</a>
   </div>
 </footer>

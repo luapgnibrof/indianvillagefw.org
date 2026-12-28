@@ -1,11 +1,11 @@
 /* History archive and the city walking tour */
 .page-content:has(.history-nav) h2 {
   clear: both;
-  color: #1e3a5f;
-  font: 700 1.8rem/1.18 Georgia, serif;
+  color: var(--navy);
+  font: normal clamp(1.75rem, 3.7vw, 2.25rem)/1.18 var(--display);
   margin: 2.3rem 0 .85rem;
 }
-.page-content:has(.history-nav) h3 { color: #243e54; line-height: 1.3; margin: 1.5rem 0 .5rem; }
+.page-content:has(.history-nav) h3 { color: var(--navy); line-height: 1.3; margin: 1.5rem 0 .5rem; }
 .page-content:has(.history-nav) .photo-credit { color: #555; display: block; }
 .page-content:has(.history-nav) figcaption { padding: .8rem 1rem; font-size: .92rem; }
 .history-nav {
@@ -17,11 +17,11 @@
 }
 .history-nav a, .history-photo summary, .history-dates summary, .tour-copy footer a, .history-books a {
   font-weight: 600;
-  color: #1f5680;
+  color: var(--brown);
   text-decoration: underline;
   text-underline-offset: .18em;
 }
-.history-nav a { padding: .25rem 0; }
+.history-nav a { padding: .55rem 0; }
 .history-label { display: block; color: #805022; font-size: .78rem; font-weight: bold; letter-spacing: .055em; text-transform: uppercase; margin-bottom: .25rem; }
 .history-pair, .history-books, .tour-stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.4rem; margin: 1.3rem 0; }
 .history-pair figure { margin: 0; }
@@ -34,7 +34,7 @@
 .history-dates p { margin-top: .8rem; }
 .history-dates p:last-child { margin-bottom: 0; }
 .history-cover { float: right; width: 40%; margin: .2rem 0 1rem 1.5rem; }
-.history-books article { padding: 1.15rem; background: #fff; border: 1px solid #d6dde0; border-top: 3px solid #a77431; display: flex; flex-direction: column; }
+.history-books article { padding: 1.15rem; background: #fff; border: 1px solid var(--divider); border-top: 3px solid #a77431; display: flex; flex-direction: column; }
 .history-books article p:last-child { margin: auto 0 0; font-size: .92rem; }
 .page-content .history-books article h3, .page-content .tour-stops article h3 { margin: .15rem 0 .55rem; font: 700 1.32rem/1.2 Georgia, serif; }
 .tour-map { container-type: inline-size; }
@@ -44,7 +44,7 @@
   display: grid;
   place-items: center;
   color: #fff;
-  background: #193e5a;
+  background: var(--navy);
   border-radius: .25rem;
   font-weight: bold;
   line-height: 1;
@@ -65,7 +65,7 @@
   }
 }
 .tour-stop {
-  border: 1px solid #d6dde0;
+  border: 1px solid var(--divider);
   border-radius: 6px;
   background: #fff;
   display: flex;
@@ -75,11 +75,11 @@
 .tour-stop:target { outline: 3px solid #ac7329; outline-offset: 3px; }
 .tour-shot { position: relative; }
 .tour-shot img { display: block; width: 100%; }
-.tour-shot span { position: absolute; top: .65rem; right: .65rem; min-height: 2.35rem; width: 2.35rem; background: #f2b035; color: #182939; font: 700 1.4rem Georgia, serif; }
+.tour-shot span { position: absolute; top: .65rem; right: .65rem; min-height: 2.35rem; width: 2.35rem; background: var(--gold); color: #182939; font: 700 1.4rem Georgia, serif; }
 .tour-copy { flex: 1; display: flex; flex-direction: column; padding: 1.1rem; font-size: .96rem; }
 .tour-copy .tour-name { color: #475865; font-style: italic; margin-bottom: .75rem; }
 .tour-number { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
-.tour-copy footer { display: flex; gap: .5rem; justify-content: space-between; flex-wrap: wrap; margin-top: auto; padding-top: .75rem; border-top: 1px solid #d6dde0; font-size: .88rem; }
+.tour-copy footer { display: flex; gap: .5rem; justify-content: space-between; flex-wrap: wrap; margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--divider); font-size: .88rem; }
 @media (max-width: 680px) {
   .history-cover { width: 100%; float: none; margin: 1rem 0; }
 }
@@ -89,3 +89,11 @@
   .tour-stop, .history-books article, .history-photo { break-inside: avoid; }
   .tour-stops, .history-books { grid-template-columns: 1fr 1fr; gap: .6rem; }
 }
+.tour-copy .tour-step { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:space-between; border-top:1px solid var(--divider); margin-top:.5rem; }
+.tour-step a, .tour-copy footer a { display:inline-flex; min-height:44px; align-items:center; }
+.tour-step a { font-size:.92rem; font-weight:600; }
+.tour-plan img { display:block; width:100%; }
+.history-photo { background:white; }
+.history-photo img { display:block; width:100%; }
+.history-photo figcaption { text-align:left; }
+@media print { .tour-step { display:none !important; } }

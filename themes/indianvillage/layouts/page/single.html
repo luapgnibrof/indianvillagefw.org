@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="page-content">
+<div class="page-content{{ if eq .File.ContentBaseName "public-safety" }} safety{{ end }}">
   <h1>{{ .Title }}</h1>
   {{ .Content }}
 </div>

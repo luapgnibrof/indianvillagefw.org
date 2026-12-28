@@ -1,8 +1,8 @@
-<section class="widget newsletter-signup">
-  <h3>Subscribe to Important Newsletters</h3>
+<section class="newsletter-signup" id="subscribe">
+  <h2>Neighborhood newsletter</h2>
   <form action="{{ .Site.Params.mailchimp.actionURL }}" method="post" target="_blank">
-    <label for="mce-EMAIL">Email Address</label>
-    <input type="email" name="EMAIL" id="mce-EMAIL" required placeholder="you@example.com">
+    <label for="mce-EMAIL">Email address</label>
+    <input type="email" name="EMAIL" id="mce-EMAIL" autocomplete="email" required placeholder="you@example.com">
     <button type="submit">Subscribe</button>
   </form>
 </section>

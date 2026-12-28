@@ -1,0 +1,22 @@
+<div class="posts">
+  {{ range .Pages }}
+    <article class="post-summary">
+      {{ if .IsPage }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      {{ end }}
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Summary }}<p>{{ . | plainify | htmlUnescape | truncate 255 }}</p>{{ end }}
+      <div class="post-meta">
+        {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        {{ with .Params.author }}<span>{{ . }}</span>{{ end }}
+      </div>
+    </article>
+  {{ end }}
+</div>
+{{ if gt .TotalPages 1 }}
+  <nav class="pagination" aria-label="Archive pages">
+    {{ with .Prev }}<a rel="prev" href="{{ if eq .URL "/" }}/posts/{{ else }}{{ .URL }}{{ end }}">← Previous</a>{{ end }}
+    <span aria-current="page">Page {{ .PageNumber }} of {{ .TotalPages }}</span>
+    {{ with .Next }}<a rel="next" href="{{ .URL }}">Next →</a>{{ end }}
+  </nav>
+{{ end }}

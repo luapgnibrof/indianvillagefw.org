@@ -4,4 +4,4 @@ type: "page"
 layout: "financial-reports"
 ---
 
-Monthly financial reports from the IVCA Treasurer. Each report includes beginning balance, income, expenses, and ending balance for full transparency.
+Treasurer’s reports show the opening balance, income, expenses and closing balance. The report title identifies the month covered.

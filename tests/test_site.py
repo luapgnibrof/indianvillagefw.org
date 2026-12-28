@@ -1,0 +1,79 @@
+"""Exercise the generated site with an isolated calendar, without network access."""
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+
+@unittest.skipUnless(shutil.which("hugo"), "Hugo Extended required for render tests")
+class SiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        directory = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(directory.cleanup)
+        cls.root = Path(directory.name)
+        source = Path(__file__).resolve().parents[1]
+        for name in ("content", "data", "themes", "static"):
+            shutil.copytree(source / name, cls.root / name, ignore=shutil.ignore_patterns("posts"))
+        # Future resident announcements must not change this fixture's event order.
+        posts = cls.root / "content/posts"
+        posts.mkdir()
+        (posts / "sample.md").write_text(
+            '---\ntitle: Example\ndate: 2026-12-31\ncategories: ["Board Updates"]\n---\nSample.\n'
+        )
+        shutil.copy(source / "hugo.toml", cls.root)
+        cls.pickups = [
+            dict(date="2027-01-02", holiday="New Year’s Day", recycling=False),
+            dict(date="2027-01-08", holiday="", recycling=True),
+        ]
+        cls.events = [
+            dict(id="early", title="Rail crossing closure", allday=False,
+                 start="2027-01-02T09:00:00-05:00", end="2027-01-02T10:00:00-05:00",
+                 location="Nuttman", description="Details https://example.org/work\n<script>alert(1)</script>"),
+            dict(id="late", title="Open house", allday=True,
+                 start="2027-01-12T00:00:00-05:00", end="2027-01-13T00:00:00-05:00",
+                 location="", description="See https://example.org/a and https://example.org/b. <script>alert(2)</script>"),
+        ]
+
+    def render(self, clock, calendar=True):
+        data = self.root / "data/calendar.json"
+        if calendar:
+            data.write_text(json.dumps(dict(events=self.events, pickups=self.pickups)))
+        else:
+            data.unlink(missing_ok=True)
+        subprocess.run(["hugo", "--clock", clock, "--cacheDir", str(self.root / "cache"),
+                        "--logLevel", "error"], cwd=self.root, check=True, stdout=subprocess.DEVNULL)
+        return (self.root / "public/index.html").read_text()
+
+    def test_holiday_and_active_closure(self):
+        home = self.render("2027-01-02T09:30:00-05:00")
+        self.assertIn("One day late for New Year’s Day", home)
+        self.assertIn("Recycling returns Friday, Jan 8", home)
+        self.assertIn('class="closure"', home)
+        self.assertIn("/events/#event-early", home)
+        self.assertIn("Dec 28, 2026 – Jan 3, 2027", home)
+        events = (self.root / "public/events/index.html").read_text()
+        self.assertIn('href="https://example.org/work"', events)
+        self.assertIn('href="https://example.org/b"', events)
+        self.assertNotIn("<script>alert(1)</script>", events)
+        self.assertNotIn("<script>alert(2)</script>", events)
+        self.assertIn('id="event-early"', events)
+
+    def test_expired_and_future_dates(self):
+        home = self.render("2027-01-02T10:01:00-05:00")
+        self.assertNotIn('class="closure"', home)
+        self.assertNotIn("/events/#event-early", home)
+        self.assertIn("Coming up", home)
+        self.assertIn("/events/#event-late", home)
+        self.assertIn('id="event-early"', (self.root / "public/events/index.html").read_text())
+        self.assertIn("Garbage &amp; recycling", self.render("2027-01-03T00:01:00-05:00"))
+        self.assertNotIn("/events/#event-late", self.render("2027-01-13T00:01:00-05:00"))
+
+    def test_without_import(self):
+        home = self.render("2027-01-03T09:00:00-05:00", calendar=False)
+        self.assertIn("Check garbage and recycling dates with the city", home)
+        self.assertIn('href="/posts/"', home)
+        self.assertNotIn('href="/events/#event-', home)
+        self.assertIn('id="pickups"', (self.root / "public/events/index.html").read_text())

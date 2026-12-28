@@ -1,102 +1,57 @@
-{{ define "hero" }}
-<section class="hero" style="background-image: url('{{ "images/hero/boulevard-sign.jpg" | relURL }}');">
-  <div class="hero-overlay">
-    <p class="hero-tagline">A National Register Historic District</p>
-    <p class="hero-subtitle">Fort Wayne's Super-Subdivision since 1925</p>
-  </div>
-</section>
-{{ end }}
-
 {{ define "main" }}
-{{ with .Content }}
-<div class="welcome-text">
-  {{ . }}
-</div>
-{{ end }}
-
-<div class="action-buttons">
-  <a href="{{ "membership/" | relURL }}" class="btn">Join or Renew Membership</a>
-  <a href="mailto:{{ .Site.Params.email }}" class="btn">Send Us An Email</a>
-  <a href="{{ .Site.Params.contactFormURL }}" class="btn" target="_blank" rel="noopener">Update Your Contact Info</a>
-</div>
-
-<div class="posts">
-  {{ $paginator := .Paginate (where .Site.RegularPages "Section" "posts") }}
-
-  {{ if eq $paginator.PageNumber 1 }}
-    {{/* Page 1: interleave project updates with posts, sorted by date */}}
-    {{ $calendar := partialCached "community-events.html" . }}
-    {{ range first 1 $calendar.upcoming }}
-    <div class="event-callout">
-      <span class="event-callout-badge">Upcoming Event</span>
-      <h2><a href="{{ .url }}">{{ .title }}</a></h2>
-      <p class="event-callout-date">{{ partial "event-date.html" . }}</p>
-      {{ with .location }}<p>{{ . }}</p>{{ end }}
-      {{ with .summary }}<div class="event-callout-summary">{{ . }}</div>{{ end }}
-      <a href="/events/">All events &rarr;</a>
+  {{/* Keep existing /page/N/ URLs usable, with all news also available under /posts/. */}}
+  {{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  {{ $pager := .Paginate $posts }}
+  {{ if gt $pager.PageNumber 1 }}
+    <div class="inside flexwide">
+      <h1>News archive</h1>
+      {{ partial "post-list.html" $pager }}
     </div>
-    {{ end }}
-
-    {{ $items := slice }}
-
-    {{ range $paginator.Pages }}
-      {{ if not (where $calendar.upcoming "url" .RelPermalink) }}
-        {{ $items = $items | append (dict "date" .Date "title" .Title "summary" .Summary "url" .RelPermalink "type" "post" "categories" .Params.categories "author" .Params.author) }}
-      {{ end }}
-    {{ end }}
-
-    {{ range (hugo.Data.projects).projects }}
-      {{ $date := time .updated }}
-      {{ $summary := default .summary .latest_update }}
-      {{ $items = $items | append (dict "date" $date "title" .name "summary" $summary "url" (printf "/local-projects/#%s" .slug) "type" "project" "status_label" .status_label "status" .status) }}
-    {{ end }}
-
-    {{ range sort $items "date" "desc" }}
-    <article class="post-summary{{ if eq .type "project" }} project-update{{ end }}">
-      <div class="post-date">
-        <span class="month">{{ .date.Format "Jan" }}</span>
-        <span class="day">{{ .date.Format "2" }}</span>
-        <span class="year">{{ .date.Format "2006" }}</span>
-      </div>
-      <div class="post-content">
-        <h2>
-          <a href="{{ .url }}">{{ .title }}</a>
-          {{ if eq .type "project" }}<span class="project-status status-{{ .status }}">{{ .status_label }}</span>{{ end }}
-        </h2>
-        <p>{{ if eq .type "post" }}{{ .summary | safeHTML }}{{ else }}{{ .summary }}{{ end }}</p>
-        <div class="post-meta">
-          {{ if eq .type "post" }}
-            {{ with .categories }}<span class="categories">{{ range . }}<a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a> {{ end }}</span>{{ end }}
-            {{ with .author }}<span class="author">{{ . }}</span>{{ end }}
-          {{ else }}
-            <span class="categories"><a href="/local-projects/">Project Update</a></span>
-          {{ end }}
-        </div>
-      </div>
-    </article>
-    {{ end }}
-
   {{ else }}
-    {{/* Pages 2+: regular posts only */}}
-    {{ range $paginator.Pages }}
-    <article class="post-summary">
-      <div class="post-date">
-        <span class="month">{{ .Date.Format "Jan" }}</span>
-        <span class="day">{{ .Date.Format "2" }}</span>
-        <span class="year">{{ .Date.Format "2006" }}</span>
-      </div>
-      <div class="post-content">
-        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-        <p>{{ .Summary }}</p>
-        <div class="post-meta">
-          {{ with .Params.categories }}<span class="categories">{{ range . }}<a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a> {{ end }}</span>{{ end }}
-          {{ with .Params.author }}<span class="author">{{ . }}</span>{{ end }}
+    {{ partial "week.html" . }}
+    {{ partial "shortcuts.html" . }}
+    <div class="flexwide lower">
+      <section class="stories">
+        <h2>Neighborhood news</h2>
+        {{ $news := slice }}
+        {{ range where $posts "Date" "le" now }}
+          {{ if and (lt (len $news) 3) (not (in .Params.categories "Event")) }}
+            {{ $news = $news | append . }}
+          {{ end }}
+        {{ end }}
+        {{ range $news }}
+          <a href="{{ .RelPermalink }}">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}{{ if ne .Date.Year now.Year }} {{ .Date.Year }}{{ end }}</time>
+            <span>{{ .Title }}</span>
+          </a>
+        {{ end }}
+        <div class="more">
+          <a href="/posts/">All news</a>
+          <a href="/categories/board-updates/">Board updates</a>
+          <a href="/local-news/">Local news</a>
         </div>
+      </section>
+      <section class="about">
+        <h2>Join your neighbors</h2>
+        {{ .Content }}
+        <div class="more">
+          <a href="/membership/">Join or renew</a>
+          <a href="/about/#contact-us">Contact the board</a>
+        </div>
+      </section>
+    </div>
+    <section class="tour flexwide">
+      <img src="/images/history/tour/stop-01.jpg" alt="A steep Tudor gable and arched entry on Indian Village Boulevard" width="525" height="375" loading="lazy">
+      <div>
+        <div class="type">Est. 1925 &nbsp; / &nbsp; National Register listing in 2009</div>
+        <h2>Walk the boulevards</h2>
+        <p>Start at a Tudor archway and follow the curves of the neighborhood to the low rooflines of the postwar ranches. Explore 17 homes and one school, from the sidewalk or from home.</p>
+        <div class="more">
+          <a href="/history/#notable-homes-of-the-historic-district">Take the 18-stop tour</a>
+          <a href="/history/">Read our history</a>
+        </div>
+        <small>Photograph from the <a href="/history/#sources">City of Fort Wayne tour guide</a></small>
       </div>
-    </article>
-    {{ end }}
+    </section>
   {{ end }}
-</div>
-
-{{ template "_internal/pagination.html" . }}
 {{ end }}

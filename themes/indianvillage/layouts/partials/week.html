@@ -1,0 +1,74 @@
+{{ $today := now }}
+{{ $weekday := int $today.Weekday }}
+{{ $monday := $today.AddDate 0 0 (sub 0 (mod (add $weekday 6) 7)) }}
+{{ $sunday := $monday.AddDate 0 0 6 }}
+{{ $calendar := partialCached "community-events.html" . }}
+{{ $pickups := partialCached "upcoming-pickups.html" . }}
+{{/* Surface only confirmed, currently scheduled closures, never infer one from missing reports. */}}
+{{ range $calendar.upcoming }}
+  {{ if and (hasPrefix (lower .title) "rail crossing ") (not (.start.After $today)) (findRE "(?i)closed|closure" .title) }}
+    <aside class="closure" data-expires="{{ .end.Unix }}">
+      <a href="/crossings/#work">{{ .title }} · See scheduled work and reports →</a>
+    </aside>
+  {{ end }}
+{{ end }}
+<div class="weekwrap">
+  <div class="flexwide lead">
+    <section id="week">
+      <div class="legend"><span></span>{{ $monday.Format "Jan 2" }}{{ if ne $monday.Year $sunday.Year }}, {{ $monday.Year }}{{ end }} – {{ $sunday.Format "Jan 2, 2006" }}</div>
+      <h1>This week in the Village</h1>
+      {{ with $pickups }}
+        {{ $next := index . 0 }}
+        {{ $day := time $next.date }}
+        <a class="rowlink" href="/events/#pickups">
+          <time class="stamp" datetime="{{ $next.date }}">{{ $day.Format "Jan" }}<b>{{ $day.Day }}</b></time>
+          <span>
+            <span class="type">City pickup · {{ $day.Format "Monday" }}{{ if eq $next.date ($today.Format "2006-01-02") }} · Today{{ end }}</span>
+            <strong>{{ if $next.recycling }}Garbage &amp; recycling{{ else }}Garbage only{{ end }}</strong>
+            <span class="note">
+              {{ with $next.holiday }}One day late for {{ . }}.{{ end }}
+              {{ if $next.recycling }}
+                Set both carts out the evening before.
+              {{ else }}
+                {{ with where . "recycling" true }}
+                  Recycling returns {{ (time (index . 0).date).Format "Monday, Jan 2" }}.
+                {{ else }}Set out the garbage cart the evening before.{{ end }}
+              {{ end }}
+            </span>
+          </span>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+      {{ else }}
+        <a class="rowlink" href="/events/#pickups">
+          <span></span><strong>Check garbage and recycling dates with the city</strong><span class="arr" aria-hidden="true">→</span>
+        </a>
+      {{ end }}
+      {{ range first 1 $calendar.upcoming }}
+        {{ $later := gt (.start.Format "2006-01-02") ($sunday.Format "2006-01-02") }}
+        <a class="rowlink" href="{{ .url }}">
+          <time class="stamp" datetime="{{ .start.Format "2006-01-02" }}">{{ .start.Format "Jan" }}<b>{{ .start.Day }}</b></time>
+          <span>
+            <span class="type">{{ if $later }}Coming up{{ else if in (lower .title) "fundraiser" }}Fundraiser{{ else }}Community event{{ end }} · {{ .start.Format "Monday" }}{{ if $later }}, {{ .start.Format "Jan 2, 2006" }}{{ end }}</span>
+            <strong>{{ .title }}</strong>
+            <span class="note">
+              {{ if .allday }}{{ if gt ((.end.AddDate 0 0 -1).Format "2006-01-02") (.start.Format "2006-01-02") }}Through {{ (.end.AddDate 0 0 -1).Format "Jan 2" }}{{ else }}All day{{ end }}
+              {{ else }}{{ .start.Format "3:04 pm" }}{{ if .end.After .start }} – {{ if ne (.end.Format "2006-01-02") (.start.Format "2006-01-02") }}{{ .end.Format "Jan 2, " }}{{ end }}{{ .end.Format "3:04 pm" }}{{ end }}{{ end }}
+              {{ if in (lower .location) "by appointment" }} · By appointment{{ end }}
+            </span>
+          </span>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+      {{ end }}
+      <div class="more"><a href="/events/#pickups">Pickup calendar</a><a href="/events/">All events</a></div>
+    </section>
+    {{ $photo := resources.Get "hero/boulevard-sign.jpg" }}
+    <div class="photo">
+      <img alt="Indian Village Boulevard sign under the trees" width="{{ $photo.Width }}" height="{{ $photo.Height }}" fetchpriority="high"
+           src="{{ ($photo.Resize "960x webp q85").RelPermalink }}"
+           srcset="{{ ($photo.Resize "480x webp q85").RelPermalink }} 480w,
+                   {{ ($photo.Resize "960x webp q85").RelPermalink }} 960w,
+                   {{ ($photo.Resize "1600x webp q85").RelPermalink }} 1600w"
+           sizes="(max-width: 945px) 100vw, 50vw">
+    </div>
+  </div>
+</div>

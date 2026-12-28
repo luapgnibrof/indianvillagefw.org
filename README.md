@@ -24,6 +24,20 @@ hugo server --buildDrafts --buildFuture
 
 Open http://localhost:1313 in your browser. Changes auto-reload.
 
+### Preview with calendars
+
+To include the public event and pickup feeds in your local build, install the
+dependencies in `scripts/requirements.txt` in a virtual environment and run
+`python scripts/calendar_sync.py` before starting Hugo. Generated feeds are
+ignored by Git. The homepage uses Fort Wayne time and the next public event.
+It omits the event row when the calendar is empty. Confirm the pickup dates,
+navigation and both forms at phone width before deploying.
+
+Use the Event category for dated announcements. They appear in the calendar
+and remain accessible in the archive after they end. The three homepage news
+headlines come from the most recent non-Event posts through the current time.
+All posts are available at `/posts/`. The legacy `/page/N/` URLs still work.
+
 ## How to Add a New Post
 
 1. Create a new Markdown file in `content/posts/`:
@@ -60,7 +74,7 @@ The site will automatically rebuild and deploy within ~1 minute.
 - **About Us**: Edit `content/about.md`
 - **Local News Stories**: Edit `content/local-news.md`
 - **Navigation menus**: Edit `hugo.toml` under `[menu]`
-- **Sidebar resources**: Edit `themes/indianvillage/layouts/partials/sidebar.html`
+- **Resident resources**: Edit `hugo.toml` for navigation, `content/public-safety.md` for phone contacts and `themes/indianvillage/layouts/shortcodes/city-resources.html` for city links
 
 ## Categories
 
@@ -100,7 +114,7 @@ hugo server --buildFuture
 ```
 
 The generated JSON and ICS files are ignored by Git. Hugo alone still renders
-legacy event posts. The homepage, sidebar and Events page use the same cutoff.
+legacy event posts. The homepage and Events page use the same cutoff.
 Timed events expire at their end and all-day events at the next local midnight.
 A failed fetch or invalid feed stops deployment, leaving the previous site live.
 An empty valid calendar clears imported events. Check Actions for errors or run
@@ -111,7 +125,7 @@ the deploy workflow manually for urgent edits. GitHub may disable schedules afte
 
 The [pickup calendar](https://indianvillagefw.org/events/#pickups) is a separate
 subscription at `https://indianvillagefw.org/pickups.ics`. The same build produces
-the pickup list for Events and the sidebar. Keep these dates out of Fastmail so
+the pickup list for Events and the homepage. Keep these dates out of Fastmail so
 they stay out of the community feed, featured events and Facebook drafts.
 
 The scheduled Codex check looks for the next year's calendar on the city's
@@ -134,7 +148,7 @@ and matches all addresses in `data/section_addresses.json` against the
 [city collection zones](https://garbagerecyclelookup.cityoffortwayne.org/).
 It computes holiday shifts, tests the calendar, and commits only
 `data/pickups.json` if the verified schedule extends coverage. The hourly
-site build refreshes the existing subscription, Events page and sidebar.
+site build refreshes the existing subscription, Events page and homepage.
 The action retries around New Year's and can also be run manually. A failed
 check leaves published dates intact. Inspect the Actions log for a missing
 calendar, unreadable maps, a route change, or a conflict with a published
@@ -142,7 +156,7 @@ year. When dates run out, the site points residents to the city lookup.
 
 ## Local Projects (`data/projects.yaml`)
 
-The **Local Projects** page is driven by `data/projects.yaml`. Each project entry controls the status badge, latest update text, timeline, key dates, and links shown on that page — and project updates also appear in the homepage feed.
+The **Local Projects** page is driven by `data/projects.yaml`. Each project entry controls the status badge, latest update text, timeline, key dates, and links shown on that page. The page lists active and planned work before completed projects.
 
 ### Updating a project manually
 
@@ -152,7 +166,7 @@ Edit `data/projects.yaml` directly. Key fields:
 |-------|-------------|
 | `status` | Controls badge color: `active` (green), `planned` (blue), `completed` (grey) |
 | `status_label` | Text shown in the badge, e.g. `"Under Construction"`, `"In Progress"`, `"Complete"` |
-| `latest_update` | One-line summary shown in the homepage feed |
+| `latest_update` | One-line summary on Local Projects |
 | `updated` | Date of last update in `YYYY-MM-DD` format |
 | `neighborhood_impact` | Longer description shown on the projects detail page |
 
@@ -230,7 +244,7 @@ These are already configured. If workflows start failing with "not permitted to 
 ```
 .
 ├── content/
-│   ├── _index.md              # Home page welcome text
+│   ├── _index.md              # Home page membership invitation
 │   ├── about.md               # About Us page
 │   ├── events.md              # Events page
 │   ├── local-news.md          # Local News Stories page
@@ -238,13 +252,13 @@ These are already configured. If workflows start failing with "not permitted to 
 │   └── posts/                 # All posts (news, minutes, financials, events)
 ├── data/
 │   ├── projects.yaml          # Local projects data (manually maintained + auto-updated)
-│   └── waynedale_feed.json    # Waynedale News sidebar feed (auto-generated at build time)
+│   └── waynedale_feed.json    # Waynedale News headlines (auto-generated at build time)
 ├── themes/indianvillage/
 │   ├── layouts/
-│   │   ├── index.html         # Homepage template (event callout + post feed)
+│   │   ├── index.html         # Homepage template (weekly dates, news and walking tour)
 │   │   ├── _default/          # Base templates (list, single, baseof)
 │   │   ├── page/              # Per-page templates (events, projects, news, etc.)
-│   │   └── partials/          # Reusable components (header, sidebar, footer)
+│   │   └── partials/          # Reusable components (header, weekly summary, footer)
 │   └── static/css/style.css   # Stylesheet
 ├── .github/
 │   ├── scripts/

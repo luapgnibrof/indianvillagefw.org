@@ -7,6 +7,10 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  {{ if or (.HasShortcode "section-map") (.HasShortcode "covenant-table") (.HasShortcode "membership") }}<link rel="stylesheet" href="{{ "css/forms-map.css" | relURL }}">{{ end }}
+  {{ if .IsHome }}
+    <link rel="stylesheet" href="{{ "css/home.css" | relURL }}">
+  {{ end }}
   {{ if eq .Layout "crossings" }}
   <link rel="stylesheet" href="{{ "css/crossings.css" | relURL }}">
   {{ end }}
@@ -20,16 +24,23 @@
   {{ template "_internal/twitter_cards.html" . }}
   {{ hugo.Generator }}
 </head>
-<body>
+<body id="top">
   <a href="#main-content" class="skip-link">Skip to content</a>
   {{ partial "header.html" . }}
-  {{ block "hero" . }}{{ end }}
-  <div class="site-wrapper">
-    <main id="main-content" class="content">
-      {{ block "main" . }}{{ end }}
-    </main>
-    {{ partial "sidebar.html" . }}
-  </div>
+  <main id="main-content" class="{{ if .IsHome }}homepage{{ else }}inside flexwide{{ end }}">
+    {{ if not .IsHome }}
+      {{ $group := "Indian Village" }}
+      {{ if eq .Section "posts" }}
+        {{ $group = "Neighborhood news" }}
+      {{ else if .IsNode }}
+        {{ $group = "Archives" }}
+      {{ else if and .File (in (slice "about" "membership" "documents" "financial-reports" "newsletters" "meeting-minutes" "faq") .File.ContentBaseName) }}
+        {{ $group = "Community association" }}
+      {{ end }}
+      <div class="eyebrow">{{ $group }}</div>
+    {{ end }}
+    {{ block "main" . }}{{ end }}
+  </main>
   {{ partial "footer.html" . }}
   <script src="{{ "js/main.js" | relURL }}" defer></script>
 </body>

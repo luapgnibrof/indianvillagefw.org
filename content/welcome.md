@@ -3,9 +3,16 @@ title: "Welcome to Indian Village"
 type: "page"
 ---
 
-Whether you just moved in or you're thinking about it — welcome! Here's everything you need to know about life in Indian Village.
+Welcome to Indian Village. Joining the neighborhood association is optional. All adult residents, including renters, and property owners can join.
 
----
+<nav class="jump-links" aria-label="New resident essentials">
+  <a href="/events/#pickups">Pickup dates</a>
+  <a href="#city-services">City services</a>
+  <a href="#schools">Schools</a>
+  <a href="#stay-connected">Email updates</a>
+  <a href="/map/">Map &amp; covenants</a>
+  <a href="/membership/">Join or renew</a>
+</nav>
 
 ## About the Neighborhood
 
@@ -72,7 +79,7 @@ The association is governed by the [IVCA Constitution and Bylaws (2024)](/docs/i
 | Service | Contact |
 |---------|---------|
 | **Non-emergency police** | [260-427-1222](tel:2604271222) or [online reporting](https://www.fwpd.org/Citizens-Online-Reporting) |
-| **City 311 (potholes, streetlights, trash, code enforcement)** | Dial **311** or [online](https://fortwayne.thesmartcity311.com/) |
+| **City 311 (potholes, streetlights, trash, code enforcement)** | Dial [311](tel:311) or [online](https://fortwayne.thesmartcity311.com/) |
 | **Utilities (City Utilities)** | [cityoffortwayne.org](https://www.cityoffortwayne.org/) |
 | **Call Before You Dig** | [811](https://www.call811.com/) |
 | **Blocked railroad crossings** | [FRA online report](https://www.fra.dot.gov/blockedcrossings/) or Norfolk Southern Police: [800-453-2530](tel:8004532530) |

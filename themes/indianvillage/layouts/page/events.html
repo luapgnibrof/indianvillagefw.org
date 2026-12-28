@@ -1,71 +1,112 @@
 {{ define "main" }}
+{{ $calendar := partialCached "community-events.html" . }}
 <div class="page-content">
   <h1>{{ .Title }}</h1>
-  {{ .Content }}
-  {{ if hugo.Data.calendar }}
-  <p><a href="webcal://indianvillagefw.org/calendar.ics">Subscribe to IVCA Community Events</a>
-    · <a href="/calendar.ics">Download iCal file</a></p>
-  {{ end }}
-  <section id="pickups" class="pickup-calendar">
-    <h2>Garbage &amp; Recycling</h2>
-    {{ with partialCached "upcoming-pickups.html" . }}
-      <p>Garbage pickup is every Friday. Recycling is every other Friday (Week A).
-        Set carts out the evening before pickup.</p>
-      <p class="pickup-links"><a href="webcal://indianvillagefw.org/pickups.ics">Subscribe to pickups</a>
-        <a href="/pickups.ics" download>Download calendar (.ics)</a>
-        <a href="https://garbagerecyclelookup.cityoffortwayne.org/">Check your address</a></p>
-      <details>
-        <summary>Pickup dates through {{ (time hugo.Data.pickups.through).Format "January 2006" }} (including holiday changes)</summary>
-        <div class="pickup-months">
-          {{ $dates := . }}
-          {{ $months := slice }}
-          {{ range . }}{{ $months = $months | append (substr .date 0 7) }}{{ end }}
-          {{ range uniq $months }}
-            {{ $month := . }}
-            <section>
+  <nav class="jump-links" aria-label="Calendar sections">
+    <a href="#upcoming">Upcoming events</a>
+    <a href="#pickups">Garbage &amp; recycling</a>
+    <a href="#garage-sales">Garage sales</a>
+    <a href="#past">Past events</a>
+    <a href="mailto:{{ site.Params.email }}">Submit an event</a>
+  </nav>
+  <div class="events-grid">
+    <section id="upcoming">
+      <h2>Upcoming events</h2>
+      {{ with hugo.Data.calendar }}
+        <div class="calendar-links">
+          <a href="webcal://indianvillagefw.org/calendar.ics">Subscribe to events</a>
+          <a href="/calendar.ics" download>Download events (.ics)</a>
+        </div>
+        <p class="feed-description">Subscriptions follow calendar updates. Downloads save a copy of today’s schedule.</p>
+      {{ end }}
+      {{ range $calendar.upcoming }}
+        <article class="event-callout" {{ with .id }}id="event-{{ . }}"{{ end }}>
+          <p class="event-callout-date">{{ partial "event-date.html" . }}</p>
+          <h3>{{ if .post }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+          {{ with .location }}<p>{{ . }}</p>{{ end }}
+          {{ if .description }}{{ partial "event-description.html" . }}{{ end }}
+        </article>
+      {{ else }}
+        <p>No upcoming events are posted. <a href="mailto:{{ site.Params.email }}">Suggest an event</a>.</p>
+      {{ end }}
+    </section>
+    <div>
+      <section id="pickups" class="pickup-calendar">
+        <h2>Garbage &amp; recycling</h2>
+        {{ with partialCached "upcoming-pickups.html" . }}
+          {{ $count := cond (eq (index . 0).date (now.Format "2006-01-02")) 3 2 }}
+          <ul class="pickup-list">
+            {{ range first $count . }}{{ partial "pickup-row.html" . }}{{ end }}
+          </ul>
+          <p>Set carts out the evening before pickup. Garbage is normally collected every Friday, with recycling every other Friday (Week A).</p>
+          <div class="calendar-links">
+            <a href="webcal://indianvillagefw.org/pickups.ics">Subscribe to pickups</a>
+            <a href="/pickups.ics" download>Download pickups (.ics)</a>
+            <a href="https://garbagerecyclelookup.cityoffortwayne.org/">Check your address</a>
+          </div>
+          <details>
+            <summary>All dates and holiday changes through {{ (time hugo.Data.pickups.through).Format "January 2006" }}</summary>
+            {{ $dates := . }}
+            {{ $months := slice }}
+            {{ range . }}{{ $months = $months | append (substr .date 0 7) }}{{ end }}
+            {{ range uniq $months }}
+              {{ $month := . }}
               <h3>{{ (time (printf "%s-01" .)).Format "January 2006" }}</h3>
               <ul class="pickup-list">
                 {{ range $dates }}
                   {{ if hasPrefix .date $month }}{{ partial "pickup-row.html" . }}{{ end }}
                 {{ end }}
               </ul>
-            </section>
+            {{ end }}
+            <a href="{{ hugo.Data.pickups.city_calendar }}">City recycling calendar (PDF)</a>
+          </details>
+        {{ else }}
+          <p><a href="https://garbagerecyclelookup.cityoffortwayne.org/">Check your collection day</a>
+            and <a href="https://www.cityoffortwayne.in.gov/669/Solid-Waste">see Fort Wayne’s current calendar</a>.</p>
+        {{ end }}
+      </section>
+      <section id="garage-sales">
+        <h2>Neighborhood garage sales</h2>
+        {{ .Content }}
+      </section>
+      {{ $dates := slice }}
+      {{ range hugo.Data.projects.projects }}
+        {{ $slug := .slug }}
+        {{ if ne .status "completed" }}
+          {{ range .key_dates }}
+            {{ if and .iso (ge .iso (now.Format "2006-01-02")) }}
+              {{ $dates = $dates | append (dict "date" .iso "slug" $slug "event" .event) }}
+            {{ end }}
           {{ end }}
-        </div>
-        <a href="{{ hugo.Data.pickups.city_calendar }}">City recycling calendar (PDF)</a>
-      </details>
-    {{ else }}
-      <p><a href="https://garbagerecyclelookup.cityoffortwayne.org/">Check your collection day</a>
-        and <a href="https://www.cityoffortwayne.in.gov/669/Solid-Waste">see Fort Wayne’s current calendar</a>.</p>
+        {{ end }}
+      {{ end }}
+      {{ with $dates }}
+        <h2>Upcoming project dates</h2>
+        <ul>
+          {{ range sort . "date" }}
+            <li>{{ (time .date).Format "Jan 2, 2006" }} · <a href="/local-projects/#{{ .slug }}">{{ .event }}</a></li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    </div>
+  </div>
+  <section id="past">
+    <h2>Past events</h2>
+    {{ with $calendar.past }}
+      <ul class="record-list">
+        {{ range . }}
+          <li id="event-{{ .id }}">{{ .title }}<time datetime="{{ .start.Format "2006-01-02" }}">{{ partial "event-date.html" . }}</time></li>
+        {{ end }}
+      </ul>
+    {{ else }}<p>No past events listed.</p>{{ end }}
+    {{ with $calendar.posts }}
+      <h3>Past event announcements</h3>
+      <ul class="record-list">
+        {{ range . }}
+          <li><a href="{{ .url }}">{{ .title }}</a><time datetime="{{ .start.Format "2006-01-02" }}">{{ .start.Format "January 2, 2006" }}</time></li>
+        {{ end }}
+      </ul>
     {{ end }}
   </section>
-  {{ $calendar := partialCached "community-events.html" . }}
-  <h2 class="events-section-heading">Upcoming Events</h2>
-  {{ range $calendar.upcoming }}
-  <article class="event-callout" {{ with .id }}id="event-{{ . }}"{{ end }}>
-    <h3>{{ if .post }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
-    <p class="event-callout-date">{{ partial "event-date.html" . }}</p>
-    {{ with .location }}<p>{{ . }}</p>{{ end }}
-    {{ with .description }}<p style="white-space: pre-line">{{ . }}</p>{{ end }}
-  </article>
-  {{ else }}
-  <p>No upcoming events at this time. Check back soon!</p>
-  {{ end }}
-  {{ with $calendar.past }}
-  <h2 class="events-section-heading">Past Events</h2>
-  <ul>
-    {{ range . }}
-    <li id="event-{{ .id }}">{{ .title }} &mdash; {{ partial "event-date.html" . }}</li>
-    {{ end }}
-  </ul>
-  {{ end }}
-  {{ with $calendar.posts }}
-  <h2 class="events-section-heading">Past Event Announcements</h2>
-  <ul>
-    {{ range . }}
-    <li><a href="{{ .url }}">{{ .title }}</a> &mdash; {{ .start.Format "January 2, 2006" }}</li>
-    {{ end }}
-  </ul>
-  {{ end }}
 </div>
 {{ end }}

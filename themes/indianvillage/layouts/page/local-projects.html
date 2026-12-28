@@ -3,19 +3,21 @@
   <h1>{{ .Title }}</h1>
   {{ .Content }}
 
-  {{ $data := hugo.Data.projects }}
+  {{ $all := hugo.Data.projects.projects }}
+  {{ $projects := (where $all "status" "ne" "completed") | append (where $all "status" "completed") }}
 
   {{/* Quick-nav jump links */}}
   <nav class="project-nav" aria-label="Jump to project">
-    {{ range $data.projects }}
+    {{ range $projects }}
     <a href="#{{ .slug }}" class="project-jump">
       <span class="project-jump-status status-{{ .status }}">{{ .status_label }}</span>
       {{ .name }}
+      <small>Updated {{ (time .updated).Format "Jan 2, 2006" }}</small>
     </a>
     {{ end }}
   </nav>
 
-  {{ range $data.projects }}
+  {{ range $projects }}
   <article class="project-card" id="{{ .slug }}">
     <header class="project-header">
       <div class="project-title-row">
@@ -23,6 +25,7 @@
         <span class="project-status status-{{ .status }}">{{ .status_label }}</span>
       </div>
       <div class="project-meta">
+        <time datetime="{{ .updated }}">Updated {{ (time .updated).Format "Jan 2, 2006" }}</time>
         <span class="project-agency">{{ .agency }}</span>
         <span class="project-timeline">{{ .timeline }}</span>
         {{ with .funding }}<span class="project-funding">{{ . }}</span>{{ end }}
@@ -70,9 +73,6 @@
       {{ end }}
     </div>
 
-    <footer class="project-footer">
-      <span class="project-updated">Last updated {{ .updated }}</span>
-    </footer>
   </article>
   {{ end }}
 </div>

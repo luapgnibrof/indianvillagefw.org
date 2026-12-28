@@ -2,10 +2,12 @@ baseURL = 'https://indianvillagefw.org/'
 languageCode = 'en-us'
 title = 'Historic Indian Village'
 theme = 'indianvillage'
-paginate = 10
 enableRobotsTXT = true
 buildFuture = true
 timeZone = 'America/Indiana/Indianapolis'
+
+[pagination]
+  pagerSize = 10
 
 [params]
   subtitle = 'Waynedale, Fort Wayne, Indiana'
@@ -22,153 +24,132 @@ Fort Wayne, IN 46809'''
 [menu]
 
   [[menu.main]]
-    name = 'Home'
-    url = '/'
+    name = 'Residents'
+    url = '#'
     weight = 1
 
   [[menu.main]]
-    name = 'About'
-    url = '#'
+    name = 'New resident guide'
+    parent = 'Residents'
+    url = '/welcome/'
+    weight = 1
+
+  [[menu.main]]
+    name = 'Garbage & recycling'
+    parent = 'Residents'
+    url = '/events/#pickups'
     weight = 2
 
   [[menu.main]]
-    name = 'About Us'
-    parent = 'About'
+    name = 'Railroad crossings'
+    parent = 'Residents'
+    url = '/crossings/'
+    weight = 3
+
+  [[menu.main]]
+    name = 'Map & covenants'
+    parent = 'Residents'
+    url = '/map/'
+    weight = 4
+
+  [[menu.main]]
+    name = 'Public safety & numbers'
+    parent = 'Residents'
+    url = '/public-safety/'
+    weight = 5
+
+  [[menu.main]]
+    name = 'Roads & projects'
+    parent = 'Residents'
+    url = '/local-projects/'
+    weight = 6
+
+  [[menu.main]]
+    name = 'Business directory'
+    parent = 'Residents'
+    url = '/business-directory/'
+    weight = 7
+
+  [[menu.main]]
+    name = 'Local news'
+    parent = 'Residents'
+    url = '/local-news/'
+    weight = 8
+
+  [[menu.main]]
+    name = 'Events'
+    url = '/events/'
+    weight = 2
+
+  [[menu.main]]
+    name = 'Association'
+    url = '#'
+    weight = 3
+
+  [[menu.main]]
+    name = 'Board & contact'
+    parent = 'Association'
     url = '/about/'
     weight = 1
 
   [[menu.main]]
-    name = 'New Residents'
-    parent = 'About'
-    url = '/welcome/'
+    name = 'Membership'
+    parent = 'Association'
+    url = '/membership/'
     weight = 2
 
   [[menu.main]]
-    name = 'FAQ'
-    parent = 'About'
-    url = '/faq/'
+    name = 'Governing documents'
+    parent = 'Association'
+    url = '/documents/'
     weight = 3
 
   [[menu.main]]
-    name = 'Documents'
-    parent = 'About'
-    url = '/documents/'
+    name = 'Meeting minutes'
+    parent = 'Association'
+    url = '/meeting-minutes/'
     weight = 4
 
   [[menu.main]]
-    name = 'Neighborhood Map'
-    parent = 'About'
-    url = '/map/'
+    name = 'Financial reports'
+    parent = 'Association'
+    url = '/financial-reports/'
     weight = 5
 
   [[menu.main]]
-    name = 'History'
-    url = '/history/'
-    weight = 3
-
-  [[menu.main]]
-    name = 'News'
-    url = '#'
-    weight = 4
+    name = 'Board updates'
+    parent = 'Association'
+    url = '/categories/board-updates/'
+    weight = 6
 
   [[menu.main]]
     name = 'Newsletters'
-    parent = 'News'
+    parent = 'Association'
     url = '/newsletters/'
-    weight = 1
-
-  [[menu.main]]
-    name = 'Financial Reports'
-    parent = 'News'
-    url = '/financial-reports/'
-    weight = 2
-
-  [[menu.main]]
-    name = 'Meeting Minutes'
-    parent = 'News'
-    url = '/meeting-minutes/'
-    weight = 3
-
-  [[menu.main]]
-    name = 'Local News Stories'
-    parent = 'News'
-    url = '/local-news/'
-    weight = 4
-
-  [[menu.main]]
-    name = 'Local Projects'
-    parent = 'News'
-    url = '/local-projects/'
-    weight = 5
-
-  [[menu.main]]
-    name = 'Events'
-    parent = 'News'
-    url = '/events/'
-    weight = 6
-
-  [[menu.main]]
-    name = 'Board Updates'
-    parent = 'News'
-    url = '/categories/board-updates/'
     weight = 7
 
   [[menu.main]]
-    name = 'Resources'
-    url = '#'
-    weight = 5
+    name = 'FAQ'
+    parent = 'Association'
+    url = '/faq/'
+    weight = 8
 
   [[menu.main]]
-    name = 'Public Safety'
-    parent = 'Resources'
-    url = '/public-safety/'
-    weight = 1
-
-  [[menu.main]]
-    name = 'Business Directory'
-    parent = 'Resources'
-    url = '/business-directory/'
-    weight = 2
-
-  [[menu.main]]
-    name = 'Facebook'
-    parent = 'Resources'
-    url = 'https://www.facebook.com/groups/indianvillagefw'
-    weight = 3
-    [menu.main.params]
-      external = true
-
-  [[menu.main]]
-    name = 'NextDoor'
-    parent = 'Resources'
-    url = 'https://nextdoor.com/'
+    name = 'History & tour'
+    url = '/history/'
     weight = 4
-    [menu.main.params]
-      external = true
 
   [[menu.main]]
-    name = 'Poco Pool'
-    parent = 'Resources'
-    url = 'https://pocopool.org/'
+    name = 'Join or renew'
+    url = '/membership/'
     weight = 5
-    [menu.main.params]
-      external = true
-
-  [[menu.main]]
-    name = 'Archive'
-    parent = 'Resources'
-    url = 'https://archive.ivcafw.org/'
-    weight = 6
-    [menu.main.params]
-      external = true
-
-  [[menu.main]]
-    name = 'Railroad Crossings'
-    parent = 'Resources'
-    url = '/crossings/'
-    weight = 7
 
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+# Use Hugo to generate responsive sizes while retaining the original public image URL.
+[[module.mounts]]
+  source = 'static/images/hero'
+  target = 'assets/hero'

@@ -162,7 +162,7 @@ The **Local Projects** page is managed through a data file at `data/projects.yam
 |-------|----------------|
 | `status` | `active` = green badge, `planned` = blue badge, `completed` = grey badge |
 | `status_label` | The text inside the badge. Change to reflect current phase, e.g. `"In Progress"`, `"Complete"` |
-| `latest_update` | Short one-liner shown on the homepage feed. Keep it to one or two sentences. |
+| `latest_update` | Short one-liner shown on Local Projects. Keep it to one or two sentences. |
 | `updated` | Today's date in `YYYY-MM-DD` format |
 | `neighborhood_impact` | Longer description shown on the projects detail page |
 

@@ -5,6 +5,13 @@ type: "page"
 
 The Indian Village Community Association (IVCA) is a voluntary neighborhood association serving the residents of Indian Village in the Waynedale area of Fort Wayne, Indiana. Governed by the [IVCA Constitution and Bylaws (2024)](/docs/ivca-2024-constitution-and-bylaws.pdf) under [Indiana Code 32-25.5](https://iga.in.gov/laws/2024/ic/titles/32#32-25.5), the IVCA works to promote safety, organize events, and facilitate communication among residents and the surrounding community.
 
+<nav class="jump-links" aria-label="Association information">
+  <a href="#board-of-directors">Board members</a>
+  <a href="#membership">Membership</a>
+  <a href="#contact-us">Contact the board</a>
+  <a href="/documents/">Documents</a>
+</nav>
+
 ## Board of Directors
 
 The Board of Directors consists of 5–7 members elected by the membership. Officers are elected by the Board at the first meeting following membership elections and serve a minimum one-year term.

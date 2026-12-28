@@ -1,0 +1,25 @@
+{{/* Keep the calendar description plain text. Link only HTTP(S) URLs, without treating calendar data as HTML or Markdown. */}}
+{{- $parts := split .description "\n" -}}
+{{- range $parts -}}
+  {{- $line := strings.TrimSpace . -}}
+  {{- if $line }}
+    <p>
+      {{- $text := $line -}}
+      {{- range findRE "https?://[^[:space:]<>]+" $line -}}
+        {{- $url := replaceRE "[.,;!?]+$" "" . -}}
+        {{- $fragments := split $text $url -}}
+        {{- $prefix := index $fragments 0 -}}
+        {{- $label := printf "Details at %s" (index (split $url "/") 2) -}}
+        {{- if and (eq (strings.TrimSpace $prefix) "Details from The Waynedale News:") (hasPrefix $url "https://waynedalenews.com/") -}}
+          {{- $label = "Read details in The Waynedale News" -}}
+          {{- if in (lower $.title) "tree pickup" }}{{ $label = "How to arrange tree pickup" }}{{ end -}}
+        {{- else -}}
+          {{- $prefix -}}
+        {{- end -}}
+        <a href="{{ $url }}">{{ $label }}</a>
+        {{- $text = printf "%s" (delimit (after 1 $fragments) $url) -}}
+      {{- end -}}
+      {{- $text -}}
+    </p>
+  {{ end -}}
+{{- end -}}

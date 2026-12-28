@@ -25,11 +25,15 @@
         <span aria-hidden="true">{{ .stop }}</span>
       </a>
       <div class="tour-copy">
-        <span class="history-label" id="{{ printf "%s, %s — %s" $heading .year .address | anchorize }}">{{ .style }} · {{ .year }}</span>
+        <span class="history-label" id="{{ printf "%s, %s — %s" $heading .year .address | anchorize }}">Stop {{ .stop }} of {{ len $stops }} · {{ .style }} · {{ .year }}</span>
         <h3 id="house-{{ .stop }}"><span class="tour-number">Stop {{ .stop }}. </span>{{ .address }}</h3>
         <p class="tour-name">{{ .name }}</p>
         <p>{{ .description }}</p>
         <footer><a href="{{ $pdf }}#page={{ $page }}" aria-label="Read the city guide for stop {{ .stop }} in the PDF">City guide (PDF)</a><a href="#tour-map">Back to map ↑</a></footer>
+        <nav class="tour-step" aria-label="Continue from stop {{ .stop }}">
+          {{ if gt (int .stop) 1 }}<a href="#stop-{{ sub (int .stop) 1 }}">← Previous stop</a>{{ end }}
+          {{ if lt (int .stop) (len $stops) }}<a href="#stop-{{ add (int .stop) 1 }}">Next stop →</a>{{ else }}<a href="#stop-1">Start again</a>{{ end }}
+        </nav>
       </div>
     </article>
   {{- end }}

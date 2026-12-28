@@ -1,0 +1,25 @@
+{{ $page := .page }}
+{{ $records := (where (where site.RegularPages "Section" "posts") "Params.categories" "intersect" (slice .category)).ByDate.Reverse }}
+<div class="page-content records">
+  <h1>{{ $page.Title }}</h1>
+  {{ $page.Content }}
+  {{ range first 1 $records }}
+    <p class="notice">
+      Latest on this site · <a href="{{ .RelPermalink }}">{{ .Title }}</a><br>
+      <small>Posted {{ .Date.Format "January 2, 2006" }}. <a href="mailto:{{ site.Params.email }}">Ask the board about other records</a>.</small>
+    </p>
+  {{ else }}
+    <p>There are no published records in this section yet.</p>
+  {{ end }}
+  {{ range $records.GroupByDate "2006" }}
+    <h2>Published in {{ .Key }}</h2>
+    <ul class="record-list">
+      {{ range .Pages }}
+        <li>
+          <a class="record-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">Posted {{ .Date.Format "January 2, 2006" }}</time>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+</div>

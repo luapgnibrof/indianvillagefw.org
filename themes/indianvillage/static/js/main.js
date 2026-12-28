@@ -1,23 +1,59 @@
-(function() {
-  var toggle = document.querySelector('.menu-toggle');
-  var nav = document.querySelector('.main-nav');
+// Native disclosures also work with JavaScript disabled.
+(() => {
+  const header = document.querySelector('.mast');
+  const menu = header.querySelector('.mopen');
+  const groups = [...header.querySelectorAll('#primary details')];
+  const expanded = () => menu.getAttribute('aria-expanded') === 'true';
 
-  toggle.addEventListener('click', function() {
-    var expanded = nav.classList.toggle('active');
-    toggle.setAttribute('aria-expanded', expanded);
+  function close() {
+    groups.forEach(group => { group.open = false; });
+    menu.setAttribute('aria-expanded', 'false');
+  }
+
+  menu.addEventListener('click', () => {
+    if (expanded()) close();
+    else menu.setAttribute('aria-expanded', 'true');
   });
-
-  // Prevent parent dropdown links (#) from scrolling to top;
-  // on mobile, toggle the submenu on click instead.
-  document.querySelectorAll('.has-children > a[href="#"]').forEach(function(link) {
-    link.addEventListener('click', function(e) {
-      e.preventDefault();
-      var submenu = link.nextElementSibling;
-      if (submenu) {
-        var isOpen = submenu.style.display === 'block';
-        submenu.style.display = isOpen ? '' : 'block';
-        link.setAttribute('aria-expanded', !isOpen);
+  // Older browsers may not support the exclusive details name attribute.
+  for (const group of groups) {
+    group.addEventListener('toggle', () => {
+      if (group.open) {
+        for (const other of groups) if (other !== group) other.open = false;
       }
     });
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const current = groups.find(group => group.open);
+    if (current) {
+      current.open = false;
+      current.querySelector('summary').focus();
+    } else if (expanded()) {
+      close();
+      menu.focus();
+    }
   });
+  for (const type of ['focusin', 'click']) {
+    document.addEventListener(type, event => {
+      if (!header.contains(event.target) || (type === 'click' && event.target.closest('a'))) {
+        close();
+      } else if (type === 'focusin' && !expanded()) {
+        groups.forEach(group => {
+          if (!group.contains(event.target)) group.open = false;
+        });
+      }
+    });
+  }
+  window.addEventListener('pageshow', close);
+  header.classList.add('ready');
 })();
+
+// A scheduled closure may end between hourly builds or while a page stays open.
+document.querySelectorAll('[data-expires]').forEach(banner => {
+  const end = Number(banner.dataset.expires) * 1000;
+  const update = () => {
+    if (Date.now() >= end) banner.hidden = true;
+    else window.setTimeout(update, Math.min(end - Date.now(), 86400000));
+  };
+  update();
+});

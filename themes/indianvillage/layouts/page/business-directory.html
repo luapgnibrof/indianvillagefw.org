@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="page-content">
   <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  <p>{{ .Description }}</p>
 
   {{ $data := hugo.Data.businesses }}
   {{ $hasAny := false }}
@@ -15,6 +15,23 @@
   </div>
   {{ end }}
 
+  <details class="category-index">
+    <summary>Browse by category</summary>
+    <nav class="jump-links" aria-label="Business categories">
+    {{ range $data.categories }}
+      {{ if .businesses }}<a href="#{{ .slug }}">{{ .name }} ({{ len .businesses }})</a>{{ end }}
+    {{ end }}
+    </nav>
+  </details>
+  <details class="submission" id="add-your-business">
+    <summary>Add your business</summary>
+    {{ .Content }}
+    {{ $other := slice }}
+    {{ range $data.categories }}
+      {{ if not .businesses }}{{ $other = $other | append .name }}{{ end }}
+    {{ end }}
+    {{ with $other }}<p>Other categories include {{ delimit . ", " " and " }}.</p>{{ end }}
+  </details>
   <div class="directory-categories">
     {{ range $data.categories }}
       {{ if gt (len .businesses) 0 }}
@@ -39,15 +56,5 @@
     {{ end }}
   </div>
 
-  <div class="directory-all-categories">
-    <h2>Categories</h2>
-    <ul class="category-list">
-      {{ range $data.categories }}
-      <li>
-        {{ if gt (len .businesses) 0 }}<a href="#{{ .slug }}">{{ .name }}</a> ({{ len .businesses }}){{ else }}<span class="category-empty">{{ .name }}</span>{{ end }}
-      </li>
-      {{ end }}
-    </ul>
-  </div>
 </div>
 {{ end }}
