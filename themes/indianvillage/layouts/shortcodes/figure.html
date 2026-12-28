@@ -4,7 +4,14 @@
 {{- $credit := .Get "credit" | default "" -}}
 {{- $class := .Get "class" | default "" -}}
 <figure{{ with $class }} class="{{ . }}"{{ end }}>
-  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+  {{ with resources.Get (strings.TrimPrefix "/images/" $src) }}
+    {{ $small := .Resize "480x webp q82" }}
+    {{ $large := .Resize "960x webp q82" }}
+    <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
+         sizes="(max-width: 945px) 91vw, 864px" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy">
+  {{ else }}
+    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+  {{ end }}
   {{- if or $caption $credit }}
   <figcaption>
     {{- with $caption }}{{ . }}{{ end -}}

@@ -12,6 +12,8 @@ The Indian Village Community Association (IVCA) is a voluntary neighborhood asso
   <a href="/documents/">Documents</a>
 </nav>
 
+{{< next-meeting >}}
+
 ## Board of Directors
 
 The Board of Directors consists of 5–7 members elected by the membership. Officers are elected by the Board at the first meeting following membership elections and serve a minimum one-year term.
@@ -24,7 +26,7 @@ The Board of Directors consists of 5–7 members elected by the membership. Offi
 | Ken Hull | Secretary |
 | Stephen McMurray | Director |
 
-Board meetings are open to all Indian Village residents. Meeting notices and agendas are shared via the monthly newsletter and the [Facebook group](https://www.facebook.com/groups/indianvillagefw).
+Board meetings are open to all Indian Village residents. Meeting notices and agendas are shared via the newsletter and the [Facebook group](https://www.facebook.com/groups/indianvillagefw).
 
 **Want to get involved?** The board is always looking for volunteers to help with safety, communications, historical preservation, community events, and community assistance. [Send us an email](mailto:board@indianvillagefw.org) if you're interested.
 
@@ -71,9 +73,15 @@ As the Indian Village Community Association Board of Directors, we promise to:
 
 ## Contact Us
 
-**Mailing Address**
-Indian Village Community Association
-2310 Indian Village Blvd.
-Fort Wayne, IN 46809
+<div class="contact-actions">
+  <a class="btn" href="mailto:board@indianvillagefw.org">Email the board</a>
+  <button type="button" class="btn" id="copy-board" hidden>Copy email address</button>
+  <span role="status" id="board-feedback"></span>
+</div>
 
-**Email Inquiries** -- board@indianvillagefw.org
+[board@indianvillagefw.org](mailto:board@indianvillagefw.org) · [Next meeting](#next-meeting)
+
+**Mailing address**<br>
+Indian Village Community Association<br>
+2310 Indian Village Blvd.<br>
+Fort Wayne, IN 46809

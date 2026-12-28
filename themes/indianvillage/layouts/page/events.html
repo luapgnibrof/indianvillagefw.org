@@ -67,6 +67,15 @@
       </section>
       <section id="garage-sales">
         <h2>Neighborhood garage sales</h2>
+        {{ $sales := slice }}
+        {{ range $calendar.upcoming }}
+          {{ if in (lower .title) "indian village neighborhood garage sale" }}{{ $sales = $sales | append . }}{{ end }}
+        {{ end }}
+        {{ with first 2 $sales }}
+          <ul class="sale-dates">
+            {{ range . }}<li><a href="{{ .url }}">{{ .start.Format "Monday, January 2, 2006" }}</a></li>{{ end }}
+          </ul>
+        {{ end }}
         {{ .Content }}
       </section>
       {{ $dates := slice }}

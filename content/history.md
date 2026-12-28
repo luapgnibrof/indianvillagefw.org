@@ -68,7 +68,7 @@ Development slowed sharply during the Great Depression. The original company wen
 
 ## The Worthman era
 
-By the mid-1940s, local builder John R. Worthman had taken over the development. Section B followed in 1945, C in 1947, D in 1950 and E in 1953. The association’s [neighborhood map](/map/) also shows the amended plat and Indian Hills. Its seven sections help residents find their records. The historic district has its own boundary, shown on the [walking tour map](#tour-map).
+By the mid-1940s, local builder John R. Worthman had taken over the development. Section B followed in 1945, C in 1947, D in 1950 and E in 1953. The [historical section map](/documents/#section-map-title) also shows the amended plat and Indian Hills. The historic district has its own boundary, shown on the [walking tour map](#tour-map).
 
 Worthman called his construction method “site fabrication.” Crews set up saws near the lots, cut lumber for several houses at once and framed them over prepared basements. Look closely along Meda Pass and you can see how builders varied rooflines, windows and siding on neighboring houses.
 

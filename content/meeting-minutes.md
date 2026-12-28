@@ -6,3 +6,5 @@ description: "Board meeting minutes and association announcements from the India
 ---
 
 Board meeting minutes and association announcements. Each meeting title identifies the meeting date.
+
+{{< next-meeting >}}

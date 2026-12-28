@@ -1,7 +1,9 @@
+{{- $archive := not (.Get "streets") -}}
 {{- $index := "documents/" | relURL -}}
-<form id="section-lookup" role="search" aria-label="Find your section" hidden
+{{ if $archive }}
+<form id="section-lookup" role="search" aria-label="Historical section search" hidden
       data-streets="{{ hugo.Data.section_addresses | jsonify }}">
-  <label for="section-address">Find your section by street address</label>
+  <label for="section-address">Find a historical plat by street address</label>
   <div class="lookup-fields">
     <input id="section-address" type="search" list="neighborhood-addresses" maxlength="140"
            placeholder="House number and street" autocomplete="off" spellcheck="false"
@@ -13,11 +15,12 @@
   <div id="section-result" role="status" aria-live="polite" aria-atomic="true"></div>
 </form>
 <script src="{{ "js/section-lookup.js" | relURL }}" defer></script>
+{{ end }}
 
 <figure class="section-map" aria-labelledby="section-map-title">
-  <input type="checkbox" id="enlarge-sections" aria-controls="section-viewport" aria-label="Enlarge section map">
+  <input type="checkbox" id="enlarge-sections" aria-controls="section-viewport" aria-label="Enlarge map">
   <div class="map-toolbar">
-    <h2 id="section-map-title">Historical sections</h2>
+    <h2 id="section-map-title">{{ if $archive }}Historical sections{{ else }}Street map{{ end }}</h2>
     <label for="enlarge-sections">
       <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L18 18M5 8H11"/><path class="map-plus" d="M8 5V11"/>
@@ -25,10 +28,10 @@
       <span class="map-plus">Enlarge map</span><span class="map-fit">Fit map</span>
     </label>
   </div>
-  <div class="section-viewport" id="section-viewport" tabindex="0" role="region" aria-label="Section map. Scroll to explore when enlarged.">
+  <div class="section-viewport" id="section-viewport" tabindex="0" role="region" aria-label="Neighborhood map. Scroll to explore when enlarged.">
     <svg class="village-plan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 675" role="group" aria-labelledby="plan-title plan-summary">
       <title id="plan-title">Indian Village, Fort Wayne</title>
-      <desc id="plan-summary">North is up. Choose a colored section to open its historical records. The same links appear below.</desc>
+      <desc id="plan-summary">North is up. {{ if $archive }}Choose a colored section to open its historical records. The same links appear below.{{ else }}Nuttman Avenue to the north, Engle Road to the south and Bluffton Road to the east.{{ end }}</desc>
       {{/* Simplified street and park outlines from Allen County GIS, with schematic river and rail context. */}}
       <g aria-hidden="true">
         <rect width="1000" height="675" fill="#f1f0e9"/>
@@ -49,6 +52,7 @@
           <path stroke="white" stroke-width="12" d="M528,48 528,63 537,188 541,208 549,238 567,281M104,344 106,483M639,151 601,165 574,178 554,189 528,209 514,221 488,251 467,284 449,319 437,352 431,375 427,431 429,500 436,577 438,625M231,340 237,628M774,477 698,422 634,378 579,354 550,345 525,340M782,466 640,368 595,323 567,281M934,288 905,312 885,334 818,412 753,507 724,546 696,594 684,619M448,50 449,121 442,154 426,195 370,305 363,320 360,334 354,391 352,421 357,525 363,572 366,626M164,342 171,629M651,620 650,610 647,602 624,555 582,508M746,246 731,275 718,320 703,352 614,479 601,495 593,502 548,528 527,537M525,340 503,336 468,334 104,344M714,563 685,520 657,490 603,452 566,433 526,420 503,417 352,417M824,405 686,307 652,272 637,254 628,239 619,218 607,176 604,154 597,47M884,356 867,342 795,289 758,255 727,234 713,228 700,225 683,225 667,227 644,232 614,246 581,268 566,282 554,296 533,325 518,358 510,391 508,429 512,477 516,501 524,529 545,588 546,622M488,251 435,212 423,206 364,182M372,51 373,143 369,168 357,200 306,299 300,315 296,332 295,428 302,627"/>
         </g>
       </g>
+      {{ if $archive }}
       {{ range hugo.Data.sections }}
         <a id="map-{{ .id }}" class="map-area" href="{{ $index }}#{{ .id }}" aria-label="{{ .title }} historical records, {{ .color }}. {{ .area }}">
           <title>{{ .title }} · {{ .area }}</title>
@@ -65,6 +69,7 @@
             </g>
           </g>
         </a>
+      {{ end }}
       {{ end }}
       <g class="map-labels" aria-hidden="true">
         <text class="main-street" transform="translate(501 54) rotate(-1)">Nuttman Ave</text>
@@ -110,12 +115,13 @@
     </svg>
   </div>
   <figcaption>
-    Residential areas follow the <a href="https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/IV%20Map%20Sections.jpg">historical section map</a>.
+    {{ if $archive }}For historical reference only. Residential areas follow the <a href="https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/IV%20Map%20Sections.jpg">historical section map</a>.{{ else }}Enlarge the map to see all street names.{{ end }}
     Outlines are approximate and based on <a href="https://acimap.us/viewers/comps/">Allen County GIS</a>.
   </figcaption>
 </figure>
 
-<h2 id="section-records">Covenants and plats</h2>
+{{ if $archive }}
+<h2 id="section-records">Historical plats and filings</h2>
 <ul class="map-key" aria-labelledby="section-records">
   {{ range hugo.Data.sections }}
     <li id="records-{{ .id }}" data-color="{{ .color }}">
@@ -129,4 +135,5 @@
     </li>
   {{ end }}
 </ul>
-<p><a href="{{ $index }}#historical-protective-covenants">All historical covenants and later amendments</a></p>
+<p><a href="#historical-filings-by-section">More historical filings and amendments</a></p>
+{{ end }}

@@ -77,3 +77,42 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="/posts/"', home)
         self.assertNotIn('href="/events/#event-', home)
         self.assertIn('id="pickups"', (self.root / "public/events/index.html").read_text())
+
+    def test_resident_shortcuts_and_archived_records(self):
+        home = self.render("2026-12-28T08:00:00-05:00")
+        def page(name):
+            return (self.root / "public" / name / "index.html").read_text()
+
+        for html in (home, page("map"), page("welcome"), page("membership"), page("documents")):
+            self.assertIn('class="numbers-link" href="/public-safety/#reporting--contact"', html)
+            self.assertNotIn("Map &amp; covenants", html)
+        for html in (home, page("map"), page("welcome"), page("faq")):
+            self.assertNotIn('form id="section-lookup"', html)
+            self.assertNotIn('js/section-lookup.js', html)
+        self.assertIn('class="village-plan"', page("map"))
+        docs = page("documents")
+        block = docs.split('<details class="archive-panel" id="historical-protective-covenants">')[1].split("</details>")[0]
+        self.assertIn("For historical reference only", block)
+        self.assertIn('form id="section-lookup"', block)
+        self.assertIn('id="map-section-a"', block)
+        self.assertIn('id="reporting--contact"', page("public-safety"))
+        for number in ["911", "311", "2604271222", "2604271478", "8004532530", "2604494747"]:
+            self.assertIn(f'href="tel:{number}"', page("public-safety"))
+        self.assertIn('id="reg-year"', page("membership"))
+        self.assertIn("<option>2027</option>", page("membership"))
+        self.assertIn("No meeting date posted yet", page("meeting-minutes"))
+
+    def test_meeting_and_sale_dates_follow_calendar(self):
+        self.events = self.events + [
+            dict(self.events[1], id="meeting", title="IVCA Board Meeting", location="Library"),
+            dict(self.events[1], id="sale", title="Indian Village Neighborhood Garage Sale"),
+        ]
+        self.render("2027-01-04T09:00:00-05:00")
+        for name in ["meeting-minutes", "about"]:
+            html = (self.root / "public" / name / "index.html").read_text()
+            self.assertIn('href="/events/#event-meeting"', html)
+            self.assertIn("Library", html)
+        events = (self.root / "public/events/index.html").read_text()
+        self.assertIn('href="/events/#event-sale"', events.split('id="garage-sales"')[1])
+        self.render("2027-01-14T09:00:00-05:00")
+        self.assertIn("No meeting date posted yet", (self.root / "public/about/index.html").read_text())

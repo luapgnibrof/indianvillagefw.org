@@ -74,3 +74,12 @@
 @media print {
   .rail-nav, #rail-form, .rail-links, .rail-status, .rail-help { display: none; }
 }
+
+.rail-summary section { padding: .6rem 0; border-top: 1px solid var(--divider); }
+.rail-summary h2 { font-size: 1.18rem; margin-bottom: .35rem; font-family: Arial, sans-serif; }
+.rail-summary section > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem),1fr)); gap: .7rem; }
+.rail-summary a { text-decoration: none; display: block; }
+.rail-summary a strong { font-size: .95rem; text-decoration: underline; }
+.rail-summary .rail-status { display: block; margin: .18rem 0 0; font-size: .91rem; padding: .35rem .48rem; }
+.rail-card:target { outline: 2px solid var(--brown); }
+@media print { .rail-summary { display: none; } }

@@ -82,6 +82,11 @@ class RegistrationTests(unittest.TestCase):
                 sync.main()
             process.assert_not_called()
 
+    def test_requested_year_keeps_contact_import_compatible(self):
+        msg = message()
+        msg.set_content(msg.get_content().replace("Sent from a phone", "Requested membership year: 2027"))
+        self.assertEqual(sync.parse(msg.as_bytes(), sync.valid_addresses()), REG)
+
     def test_signup(self):
         self.assertEqual(sync.parse(message().as_bytes(), {ADDRESS}), REG)
         r = sync.parse(message("Renter").as_bytes(), {ADDRESS})

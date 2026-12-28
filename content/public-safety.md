@@ -1,18 +1,17 @@
 ---
-title: "Public Safety"
+title: "Important numbers"
+description: "Tap to call emergency services, Fort Wayne police, city services and other local contacts. Find public safety resources and activity logs."
 type: "page"
 ---
 
-## Reporting & Contact
-
 | Service | Phone | Online |
 |---|---|---|
-| **Emergency** | **[911](tel:911)** | |
-| **FWPD Non-Emergency** | [260-427-1222](tel:2604271222) | [Citizens Online Reporting](https://www.fwpd.org/Citizens-Online-Reporting) |
-| **Fire Department** | [260-427-1478](tel:2604271478) | [Contact Form](https://cityoffortwayne-fire-department.form.transform.civicplus.com/47676) |
-| **311 City Services** | [311](tel:311) | [Smart City 311](https://fortwayne.thesmartcity311.com/) |
-| **Graffiti removal** | [260-449-4747](tel:2604494747) | |
+| **Emergency** | [911](tel:911) | |
+| **Police non-emergency** | [260-427-1222](tel:2604271222) | [Report online](https://www.cityoffortwayne.in.gov/912/Report-Crime-Online) |
+| **City services** | [311](tel:311) | [Request service](https://fortwayne.thesmartcity311.com/) |
+| **Fire department office** | [260-427-1478](tel:2604271478) | [Contact form](https://cityoffortwayne-fire-department.form.transform.civicplus.com/47676) |
 | **Railroad police** | [800-453-2530](tel:8004532530) | [Crossing reports](/crossings/) |
+| **Graffiti removal** | [260-449-4747](tel:2604494747) | |
 
 ## Activity Logs
 

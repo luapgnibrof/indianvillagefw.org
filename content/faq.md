@@ -15,21 +15,18 @@ Membership is open to all adult residents (including renters) and property owner
 
 ## What do my dues pay for?
 
-The IVCA's primary expenses are entrance monument lighting (~$20/month) and community improvement projects like the entrance wall restoration. Monthly financial reports are published on the [Financial Reports](/financial-reports/) page for full transparency.
+The IVCA's primary expenses are entrance monument lighting (~$20/month) and community improvement projects like the entrance wall restoration. See the [financial reports available online](/financial-reports/) or [ask the board](mailto:board@indianvillagefw.org) for another month.
 
 ## Who is on the board?
 
 The current Board of Directors is listed on the [About Us](/about/) page. The Board consists of 5–7 members elected by the membership, with officers (President, Vice President, Treasurer, Secretary) elected by the Board. Board meetings are open to all Indian Village residents.
 
-## What are the covenants / CC&Rs?
-
-CC&Rs are covenants, conditions and restrictions. The [historical covenant listing](/documents/#historical-protective-covenants) follows the seven sections on the neighborhood’s historical map. It lists Amended A separately from Section A and includes both Indian Hills filings under Section F.
-
-The [2024 Constitution and Bylaws](/docs/ivca-2024-constitution-and-bylaws.pdf) govern the association. For background on the earlier covenants, see [Survey and Voluntary Association](/posts/2023-01-22-survey-and-voluntary-association/).
-
 ## What is the neighborhood's governing document?
 
 The [IVCA Constitution and Bylaws (2024)](/docs/ivca-2024-constitution-and-bylaws.pdf), adopted January 24, 2024 and filed with the Allen County Recorder. It establishes the association's structure, membership, Board of Directors, elections, dues, meetings, and bylaws in a single document. It supersedes the 2015 Bylaws and all prior governing documents. Read or download it on the [Documents](/documents/) page.
+
+<span id="what-are-the-covenants--ccrs"></span>
+The old covenants are no longer in effect. IVCA keeps them for historical reference only.
 
 ## Is Indian Village on the National Register of Historic Places?
 
@@ -37,23 +34,25 @@ Yes. The Indian Village Historic District was listed on the National Register in
 
 ## Where is the neighborhood boundary?
 
-The [historical section map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/IV%20Map%20Sections.jpg) shows the neighborhood’s seven sections. Indian Village is bounded roughly by Nuttman Avenue to the north, Bluffton Road to the east, Engle Road to the south, and the Norfolk Southern railroad right-of-way to the west. See the [Neighborhood Map](/map/) page or the [Assessor's Map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/Assessors%20Map%20of%20Indian%20Village%20and%20Indian%20Hills.png) for details.
+Indian Village is bounded roughly by Nuttman Avenue to the north, Bluffton Road to the east, Engle Road to the south, and the Norfolk Southern railroad right-of-way to the west. See the [Neighborhood Map](/map/) page or the [Assessor's Map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/Assessors%20Map%20of%20Indian%20Village%20and%20Indian%20Hills.png) for details.
 
 ## How do I report a problem to the city?
 
 Use **Fort Wayne 311** for non-emergency city services like potholes, streetlights, code enforcement, trash, and more:
 - Online: [fortwayne.thesmartcity311.com](https://fortwayne.thesmartcity311.com/)
-- Phone: dial **311** from a Fort Wayne number
+- Phone: dial **[311](tel:311)** from a Fort Wayne number
 
 For police and fire, see the [Public Safety](/public-safety/) page.
 
 ## How do I report a blocked railroad crossing?
 
+[Check neighborhood crossing reports or share an observation with IVCA](/crossings/). An email to IVCA is separate from an official report.
+
 Use the FRA's online tool at [fra.dot.gov/blockedcrossings](https://www.fra.dot.gov/blockedcrossings/) or call the Norfolk Southern Railroad Police at [800-453-2530](tel:8004532530).
 
 ## What school serves Indian Village?
 
-[Indian Village Elementary School](https://www.fwcs.k12.in.us/indianvillage) (Fort Wayne Community Schools) is located at 3835 Wenonah Lane, within the neighborhood. Middle school students attend Kekionga Middle School, and high school students attend [South Side High School](https://www.fwcs.k12.in.us/southside).
+[Indian Village Elementary School](https://indianvillage.fortwayneschools.org/) (Fort Wayne Community Schools) is located at 3835 Wenonah Lane, within the neighborhood. Middle school students attend [Kekionga Middle School](https://kekionga.fortwayneschools.org/), and high school students attend [South Side High School](https://southside.fortwayneschools.org/).
 
 ## Is there a community pool?
 

@@ -3,7 +3,7 @@ title: "Documents"
 type: "page"
 ---
 
-Official governing documents, historical covenants, plat maps, and meeting records for the Indian Village Community Association. Most documents are hosted on the [IVCA Archive](https://archive.ivcafw.org/).
+Find the association’s current bylaws, meeting records and historical publications. Most documents are hosted on the [IVCA Archive](https://archive.ivcafw.org/).
 
 ---
 
@@ -32,24 +32,6 @@ The following documents have been **superseded** by the 2024 Constitution and By
 
 ---
 
-## Historical Protective Covenants
-
-The [historical section map](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/IV%20Map%20Sections.jpg) shows seven sections of Indian Village. Use the [interactive neighborhood map](/map/) to find your section, or select a section name below to see its location.
-
-{{< covenant-table >}}
-
-The **Amended A** plat, recorded May 18, 1928, replaced 19 original Section A lots with 14 larger lots. The map shows these lots separately. It groups Indian Hills and Indian Hills Extended together as **Section F**.
-
-**Later filings**
-
-- [1991 Protective Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1991-09%20Protective%20Covenants.pdf)
-- [1998 Amendment to Protective Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1998-01%20Amendment%20to%20the%20Indian%20Village%20Protective%20Covenants.pdf)
-- [First Amendment to the Declaration of Restrictions for Section A, lots 1–203](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/First%20Amendment%20to%20the%20Declaration%20of%20Restrictions%20for%20Lots%201%20to%20203.pdf)
-
-For help finding records for a specific property, see the Allen County Recorder’s guide, [Finding Your Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/Allen%20County%20Recorder%20Finding%20Your%20Covenants.pdf).
-
----
-
 ## Maps and Plat Information
 
 - [Assessor's Map — Indian Village and Indian Hills](https://archive.ivcafw.org/Plat%2C%20Parcel%2C%20and%20Map%20Information/Assessors%20Map%20of%20Indian%20Village%20and%20Indian%20Hills.png)
@@ -70,9 +52,32 @@ For help finding records for a specific property, see the Allen County Recorder�
 
 ## Meeting Minutes
 
-Recent board meeting minutes are posted on this website under the [HOA category](/categories/hoa/). Older meeting minutes are available on the [IVCA Archive](https://archive.ivcafw.org/Meeting%20Minutes/).
+See [meeting minutes and board announcements](/meeting-minutes/). Older meeting minutes are available on the [IVCA Archive](https://archive.ivcafw.org/Meeting%20Minutes/).
 
 ---
+
+## Historical records
+
+<details class="archive-panel" id="historical-protective-covenants">
+<summary>Archived plats and covenants · Historical reference only</summary>
+
+<p class="notice"><strong>For historical reference only.</strong> These archived covenants are no longer in effect. IVCA’s current governing document is the <a href="/docs/ivca-2024-constitution-and-bylaws.pdf">2024 Constitution and Bylaws</a>.</p>
+
+{{< section-map >}}
+
+### Historical filings by section
+
+{{< covenant-table >}}
+
+The **Amended A** plat, recorded May 18, 1928, replaced 19 original Section A lots with 14 larger lots. The map shows these lots separately. It groups Indian Hills and Indian Hills Extended together as **Section F**.
+
+**Later filings**
+
+- [1991 Protective Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1991-09%20Protective%20Covenants.pdf)
+- [1998 Amendment to Protective Covenants](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/1998-01%20Amendment%20to%20the%20Indian%20Village%20Protective%20Covenants.pdf)
+- [First Amendment to the Declaration of Restrictions for Section A, lots 1–203](https://archive.ivcafw.org/CC_R%2C%20Restrictive%20and%20Protective%20Covenants/First%20Amendment%20to%20the%20Declaration%20of%20Restrictions%20for%20Lots%201%20to%20203.pdf)
+
+</details>
 
 ## Full Archive
 

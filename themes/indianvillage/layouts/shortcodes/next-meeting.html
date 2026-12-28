@@ -1,0 +1,16 @@
+{{ $calendar := partialCached "community-events.html" . }}
+{{ $next := false }}
+{{ range $calendar.upcoming }}
+  {{ if and (not $next) (findRE "(?i)^(ivca |indian village( community association)? )?board (of directors )?meeting($|[^a-z])" .title) }}
+    {{ $next = . }}
+  {{ end }}
+{{ end }}
+<section class="notice next-meeting" id="next-meeting">
+  <h2>Next board meeting</h2>
+  {{ with $next }}
+    <p><strong>{{ partial "event-date.html" . }}</strong>{{ with .location }}<br>{{ . }}{{ end }}</p>
+    <a href="{{ .url }}">Meeting details</a>
+  {{ else }}
+    <p>No meeting date posted yet. <a href="#subscribe">Get email updates</a></p>
+  {{ end }}
+</section>

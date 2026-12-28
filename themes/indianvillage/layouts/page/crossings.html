@@ -1,7 +1,23 @@
 {{ define "main" }}
 <div class="page-content crossings">
   <h1>{{ .Title }}</h1>
-  <p>Each road crosses two Norfolk Southern lines. Check both crossings before leaving. IVCA reviews reports from neighbors, so updates may be delayed.</p>
+  <p>Check both tracks on your route. Neighbor reports may be delayed and expire after 30 minutes.</p>
+  <div class="rail-summary">
+    {{ range .Params.roads }}
+      {{ $road := .name }}
+      <section>
+        <h2>{{ $road }}</h2>
+        <div>
+          {{ range .tracks }}
+            <a href="#dot-{{ .dot }}">
+              <strong>{{ .side }} <span aria-hidden="true">↓</span></strong>
+              <span class="rail-status" data-dot="{{ .dot }}">Status unknown</span>
+            </a>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </div>
   <nav class="rail-nav" aria-label="Crossing information">
     <a href="#report">Report a crossing</a>
     <a href="#work">Planned work</a>

@@ -195,3 +195,6 @@
   .registration .btn { display: block; width: 100%; text-align: center; }
 }
 @media print { .registration { display: none; } }
+
+#reg-copy-button { background: var(--sand); color: var(--navy); margin-top: .5rem; }
+#reg-feedback:not(:empty) { margin-top: .6rem; }

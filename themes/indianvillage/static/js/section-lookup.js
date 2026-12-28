@@ -3,6 +3,16 @@
   const form = document.getElementById('section-lookup');
   if (!form) return;
 
+  // Open the archive for old direct links to individual maps and records.
+  const archive = form.closest('details');
+  function revealRecord() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && archive?.contains(target) && !archive.open) {
+      archive.open = true;
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', revealRecord);
   const input = form.querySelector('input');
   const suggestions = form.querySelector('datalist');
   const result = document.getElementById('section-result');
@@ -78,7 +88,7 @@
     const title = row.querySelector('.map-key-name').cloneNode(true);
     const links = row.querySelector('.map-records').cloneNode(true);
     const address = document.createElement('div');
-    address.textContent = entry.address + ' · ' + row.dataset.color;
+    address.textContent = 'Historical reference only · ' + entry.address + ' · ' + row.dataset.color;
     const clear = document.createElement('button');
     clear.type = 'button';
     clear.textContent = 'Clear';
@@ -95,4 +105,5 @@
   });
 
   form.hidden = false;
+  revealRecord();
 })();

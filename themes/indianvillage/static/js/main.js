@@ -57,3 +57,18 @@ document.querySelectorAll('[data-expires]').forEach(banner => {
   };
   update();
 });
+
+const copyBoard = document.getElementById('copy-board');
+if (copyBoard && navigator.clipboard) {
+  copyBoard.hidden = false;
+  copyBoard.addEventListener('click', async () => {
+    const address = copyBoard.previousElementSibling.getAttribute('href').slice(7);
+    const feedback = document.getElementById('board-feedback');
+    try {
+      await navigator.clipboard.writeText(address);
+      feedback.textContent = 'Email address copied.';
+    } catch {
+      feedback.textContent = 'Select and copy the address below.';
+    }
+  });
+}

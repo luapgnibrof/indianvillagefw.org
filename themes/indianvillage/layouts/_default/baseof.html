@@ -32,6 +32,8 @@
       {{ $group := "Indian Village" }}
       {{ if eq .Section "posts" }}
         {{ $group = "Neighborhood news" }}
+      {{ else if eq .RelPermalink "/public-safety/" }}
+        {{ $group = "Public safety" }}
       {{ else if .IsNode }}
         {{ $group = "Archives" }}
       {{ else if and .File (in (slice "about" "membership" "documents" "financial-reports" "newsletters" "meeting-minutes" "faq") .File.ContentBaseName) }}

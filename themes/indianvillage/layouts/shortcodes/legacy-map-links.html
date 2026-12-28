@@ -1,0 +1,9 @@
+{{/* Keep previous map bookmarks useful without advertising historical searches. */}}
+<div class="map-bookmarks">
+  {{ range hugo.Data.sections }}
+    <a id="map-{{ .id }}" href="/documents/#map-{{ .id }}">View {{ .title }} in the historical archive</a>
+    <a id="records-{{ .id }}" href="/documents/#records-{{ .id }}">View historical records for {{ .title }}</a>
+  {{ end }}
+  <a id="section-records" href="/documents/#historical-protective-covenants">View the historical archive</a>
+  <a id="section-lookup" href="/documents/#section-lookup">View the historical section map</a>
+</div>

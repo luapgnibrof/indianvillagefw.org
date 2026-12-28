@@ -47,13 +47,13 @@ Fort Wayne, IN 46809'''
     weight = 3
 
   [[menu.main]]
-    name = 'Map & covenants'
+    name = 'Neighborhood map'
     parent = 'Residents'
     url = '/map/'
     weight = 4
 
   [[menu.main]]
-    name = 'Public safety & numbers'
+    name = 'Public safety'
     parent = 'Residents'
     url = '/public-safety/'
     weight = 5
@@ -153,3 +153,7 @@ Fort Wayne, IN 46809'''
 [[module.mounts]]
   source = 'static/images/hero'
   target = 'assets/hero'
+
+[[module.mounts]]
+  source = 'static/images/community'
+  target = 'assets/community'

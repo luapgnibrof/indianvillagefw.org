@@ -10,7 +10,7 @@ Welcome to Indian Village. Joining the neighborhood association is optional. All
   <a href="#city-services">City services</a>
   <a href="#schools">Schools</a>
   <a href="#stay-connected">Email updates</a>
-  <a href="/map/">Map &amp; covenants</a>
+  <a href="/map/">Neighborhood map</a>
   <a href="/membership/">Join or renew</a>
 </nav>
 
@@ -51,9 +51,9 @@ The association is governed by the [IVCA Constitution and Bylaws (2024)](/docs/i
 
 ## Schools
 
-- **[Indian Village Elementary School](https://www.fwcs.k12.in.us/indianvillage)** — 3835 Wenonah Lane (Fort Wayne Community Schools). Located within the neighborhood. Please note: during school dismissal (2:30-3:30 PM), drivers should avoid the Wenonah/Ojibway intersection for everyone's safety.
-- **Kekionga Middle School** — serving Indian Village students for grades 6-8.
-- **[South Side High School](https://www.fwcs.k12.in.us/southside)** — 3601 S. Calhoun Street. Home of the Archers.
+- **[Indian Village Elementary School](https://indianvillage.fortwayneschools.org/)** — 3835 Wenonah Lane (Fort Wayne Community Schools). Located within the neighborhood. Please note: during school dismissal (2:30-3:30 PM), drivers should avoid the Wenonah/Ojibway intersection for everyone's safety.
+- **[Kekionga Middle School](https://kekionga.fortwayneschools.org/)** — serving Indian Village students for grades 6-8.
+- **[South Side High School](https://southside.fortwayneschools.org/)** — 3601 S. Calhoun Street. Home of the Archers.
 
 ---
 
@@ -78,7 +78,7 @@ The association is governed by the [IVCA Constitution and Bylaws (2024)](/docs/i
 
 | Service | Contact |
 |---------|---------|
-| **Non-emergency police** | [260-427-1222](tel:2604271222) or [online reporting](https://www.fwpd.org/Citizens-Online-Reporting) |
+| **Non-emergency police** | [260-427-1222](tel:2604271222) or [online reporting](https://www.cityoffortwayne.in.gov/912/Report-Crime-Online) |
 | **City 311 (potholes, streetlights, trash, code enforcement)** | Dial [311](tel:311) or [online](https://fortwayne.thesmartcity311.com/) |
 | **Utilities (City Utilities)** | [cityoffortwayne.org](https://www.cityoffortwayne.org/) |
 | **Call Before You Dig** | [811](https://www.call811.com/) |
@@ -96,7 +96,7 @@ The association is governed by the [IVCA Constitution and Bylaws (2024)](/docs/i
 
 ## Important Documents
 
-New to the neighborhood? The [IVCA Constitution and Bylaws (2024)](/docs/ivca-2024-constitution-and-bylaws.pdf) is the association's governing document — it covers membership, dues, the Board, elections, and meetings. For historical covenants, plat maps, and more, visit the [Documents](/documents/) page. Check the [FAQ](/faq/) for quick answers to common questions.
+New to the neighborhood? The [IVCA Constitution and Bylaws (2024)](/docs/ivca-2024-constitution-and-bylaws.pdf) is the association's governing document — it covers membership, dues, the Board, elections, and meetings. Find [meeting minutes](/meeting-minutes/) and [other association documents](/documents/). Check the [FAQ](/faq/) for quick answers to common questions.
 
 ---
 
