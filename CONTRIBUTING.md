@@ -343,27 +343,20 @@ The site will be live within about 1 minute.
 
 ## Updating the neighborhood railroad crossings
 
-The [crossings page](https://indianvillagefw.org/crossings/) accepts reports by email.
-Residents must send the draft to the board themselves. Check the observation time,
-location and source before sharing anything. The board inbox is for routine updates.
-Direct emergencies to 911.
+The [crossings page](https://indianvillagefw.org/crossings/) displays reports
+directly from the [Indian Village Crossbuck group](https://crossbuck.app/groups/indian-village).
+Crossbuck refreshes its own list. No report means the status is unknown.
 
 ### Recent observations
 
-1. Look for **IVCA crossing report** in the board inbox. Confirm which set of tracks
-   the person saw. A train on one line does not establish conditions at the next crossing.
-2. Copy just the single line under **For IVCA review**. It contains the observation
-   time in UTC, DOT number and one of `stopped`, `moving`, `work` or `reopened`.
-   If that line is missing, ask which tracks and when. Use the private crossing log
-   for older or approximate reports.
-3. As a site editor, [edit the public updates file](https://github.com/luapgnibrof/indianvillagefw.org/edit/main/static/crossing-updates.txt).
-   Keep the two comment lines. Replace any earlier line for that DOT number or
-   add the new line at the bottom. Never paste names, contact information, the
-   whole email or a signature. Git history is public.
-4. Commit the change to main and check the page after deployment. Delete an
-   incorrect report if necessary. A new observation of traffic moving supersedes a
-   blockage. The page checks for updates every minute and stops showing a report
-   30 minutes after the observation. Publishing and caching can add a delay.
+Manage the four crossings in Crossbuck. After a change, compare the public group
+and the embedded list with the roads, sides and DOT numbers in `content/crossings.md`.
+Check the direct link as well as the list on a phone.
+
+The IVCA email form prepares a draft for the resident to send. Email reports do
+not update Crossbuck. Confirm the time, crossing and source before adding an
+observation to the private log. Keep email content and contact details private.
+Direct emergencies to 911.
 
 ### Planned work
 

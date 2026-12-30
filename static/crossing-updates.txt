@@ -1,2 +1,0 @@
-# IVCA public crossing observations. Paste only the reviewed time, DOT ID and status.
-# Keep the most recent line per crossing. Never copy names, addresses or email text.

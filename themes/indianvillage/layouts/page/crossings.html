@@ -1,50 +1,43 @@
 {{ define "main" }}
 <div class="page-content crossings">
   <h1>{{ .Title }}</h1>
-  <p>Check both tracks on your route. Neighbor reports may be delayed and expire after 30 minutes.</p>
-  <div class="rail-summary">
-    {{ range .Params.roads }}
-      {{ $road := .name }}
-      <section>
-        <h2>{{ $road }}</h2>
-        <div>
-          {{ range .tracks }}
-            <a href="#dot-{{ .dot }}">
-              <strong>{{ .side }} <span aria-hidden="true">↓</span></strong>
-              <span class="rail-status" data-dot="{{ .dot }}">Status unknown</span>
-            </a>
-          {{ end }}
-        </div>
-      </section>
-    {{ end }}
-  </div>
+  <p>Check both crossings on your route. Crossbuck reports can be delayed or missing. Always follow signs, signals and gates.</p>
   <nav class="rail-nav" aria-label="Crossing information">
-    <a href="#report">Report a crossing</a>
+    <a href="#maps">Maps &amp; DOT numbers</a>
     <a href="#work">Planned work</a>
+    <a href="#report">Report to IVCA</a>
     <a href="#alerts">Get alerts</a>
   </nav>
-  <div class="rail-note">An unknown status means we have no current information. Always obey crossing signals and barricades.</div>
 
-  {{ range .Params.roads }}
-    {{ $road := .name }}
-    <section class="rail-road">
-      <h2>{{ $road }}</h2>
-      <div class="rail-pair">
-        {{ range .tracks }}
-          <article class="rail-card" id="dot-{{ .dot }}">
-            <h3>{{ .side }} crossing</h3>
-            <div class="rail-id">{{ .line }} line &middot; DOT {{ .dot }}</div>
-            <div class="rail-status" role="status" data-dot="{{ .dot }}">Status unknown</div>
-            <div class="rail-links">
-              <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .point }}" aria-label="Map of {{ $road }} {{ .side }} crossing">View map</a>
-              <a href="#report" data-report="{{ .dot }}" aria-label="Report on {{ $road }} {{ .side }} crossing">Report here &rarr;</a>
-            </div>
-          </article>
-        {{ end }}
+  <div class="rail-overview">
+    <div class="rail-feed">
+      <iframe src="https://crossbuck.app/groups/indian-village/embed"
+        title="Crossbuck reports for the four Indian Village railroad crossings"
+        width="100%" height="634" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      <div class="rail-links">
+        <a href="https://crossbuck.app/groups/indian-village">Open reports on Crossbuck</a>
+        <a href="https://crossbuck.app/get?s=group_indian-village">Get train alerts</a>
       </div>
-    </section>
-  {{ end }}
-  <p class="rail-help" id="rail-freshness">Reports expire 30 minutes after observation. Times are local to Fort Wayne.</p>
+    </div>
+    <div id="maps">
+      {{ range .Params.roads }}
+        {{ $road := .name }}
+        <section class="rail-road">
+          <h2>{{ $road }}</h2>
+          {{ range .tracks }}
+            <article class="rail-card" id="dot-{{ .dot }}">
+              <h3>{{ .side }} crossing</h3>
+              <div class="rail-id">{{ .line }} line &middot; DOT {{ .dot }}</div>
+              <div class="rail-links">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .point }}" aria-label="Map of {{ $road }} {{ .side }} crossing">View map</a>
+                <a href="#report" data-report="{{ .dot }}" aria-label="Email IVCA about {{ $road }} {{ .side }} crossing">Email IVCA</a>
+              </div>
+            </article>
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+  </div>
 
   <section id="work" class="rail-panel">
     <h2>Planned track work</h2>
@@ -62,7 +55,8 @@
   </section>
 
   <section id="report" class="rail-panel">
-    <h2>Report a crossing</h2>
+    <h2>Report a crossing to IVCA</h2>
+    <p>Use this form to prepare an email for the neighborhood board. Emailing IVCA does not update Crossbuck. The board checks email periodically.</p>
     <p>Report only when safely parked. For an emergency, call <a href="tel:911">911</a>. For a hazard on the tracks, call the railroad using the blue sign at the crossing and give the DOT number.</p>
     <form id="rail-form" data-email="{{ .Site.Params.email }}" hidden>
       <label for="rail-place">Which crossing?</label>
@@ -102,14 +96,14 @@
         <span role="status" id="rail-feedback"></span>
       </div>
     </form>
-    <p>Send your observation to <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>. Include the road, which tracks, what happened and when. IVCA reviews reports before posting a time and status here. The board inbox is not monitored continuously.</p>
+    <p>Send your observation to <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>. Include the road, which tracks, what happened and when.</p>
     <p>For a stopped train, you can also <a href="https://www.fra.dot.gov/blockedcrossings/">file a separate federal blocked crossing report</a>. Use the DOT number above.</p>
   </section>
   <section id="alerts" class="rail-panel">
     <h2>Get alerts</h2>
-    <p><strong>Trains.</strong> Save the four crossings in the <a href="https://crossbuck.app/how-it-works">Crossbuck app</a> for notifications when people report a blockage. You can also review <a href="https://crossbuck.app/areas/fort-wayne-in">past reports in Fort Wayne</a>.</p>
+    <p><strong>Trains.</strong> <a href="https://crossbuck.app/get?s=group_indian-village">Get the Crossbuck app</a> and save all four crossings for alerts when someone reports a blockage or traffic starts moving again. You can also review <a href="https://crossbuck.app/areas/fort-wayne-in">past reports in Fort Wayne</a>.</p>
     <p><strong>Road closures.</strong> Follow the city’s <a href="https://www.cityoffortwayne.in.gov/1751/Live-Traffic-Map">Create Email Alerts instructions</a> to set up a daily one.network email. Draw an area covering both roads and all four crossings. The map only includes restrictions the city knows about.</p>
   </section>
 </div>
-<script src="{{ "js/crossings.js" | relURL }}" defer></script>
+<script src="{{ "js/crossings.js" | relURL }}?v=crossbuck" defer></script>
 {{ end }}

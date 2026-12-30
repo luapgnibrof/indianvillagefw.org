@@ -61,6 +61,22 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("<script>alert(2)</script>", events)
         self.assertIn('id="event-early"', events)
 
+    def test_crossbuck_and_local_crossing_resources(self):
+        self.render("2027-01-02T09:30:00-05:00")
+        page = (self.root / "public/crossings/index.html").read_text()
+        group = "https://crossbuck.app/groups/indian-village"
+        self.assertEqual(page.count(f'src="{group}/embed"'), 1)
+        self.assertIn(f'href="{group}"', page)
+        self.assertIn('href="https://crossbuck.app/get?s=group_indian-village"', page)
+        self.assertNotIn('class="rail-status"', page)
+        self.assertIn('id="rail-form"', page)
+        self.assertIn('one.network', page)
+        self.assertIn('/events/#event-early', page)
+        self.assertEqual(page.count('www.google.com/maps/search/'), 4)
+        for dot in ("478238D", "478058F", "478240E", "478057Y"):
+            self.assertIn(f'id="dot-{dot}"', page)
+            self.assertIn(f'data-report="{dot}"', page)
+
     def test_expired_and_future_dates(self):
         home = self.render("2027-01-02T10:01:00-05:00")
         self.assertNotIn('class="closure"', home)
