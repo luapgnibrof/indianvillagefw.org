@@ -70,11 +70,18 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="https://crossbuck.app/get?s=group_indian-village"', page)
         self.assertNotIn('class="rail-status"', page)
         self.assertIn('id="rail-form"', page)
+        self.assertIn("images/crossing-map.svg", page)
+        self.assertTrue((self.root / "public/images/crossing-map.svg").is_file())
+        self.assertIn('id="alerts"', page)
+        self.assertIn('id="report"', page)
+        self.assertNotIn("ZgotmplZ", page)
+        self.assertEqual(page.count('class="rail-pin"'), 4)
         self.assertIn('one.network', page)
         self.assertIn('/events/#event-early', page)
         self.assertEqual(page.count('www.google.com/maps/search/'), 4)
         for dot in ("478238D", "478058F", "478240E", "478057Y"):
             self.assertIn(f'id="dot-{dot}"', page)
+            self.assertIn(f'href="#dot-{dot}"', page)
             self.assertIn(f'data-report="{dot}"', page)
 
     def test_expired_and_future_dates(self):

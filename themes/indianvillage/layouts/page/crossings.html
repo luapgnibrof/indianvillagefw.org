@@ -1,109 +1,135 @@
 {{ define "main" }}
 <div class="page-content crossings">
-  <h1>{{ .Title }}</h1>
-  <p>Check both crossings on your route. Crossbuck reports can be delayed or missing. Always follow signs, signals and gates.</p>
-  <nav class="rail-nav" aria-label="Crossing information">
-    <a href="#maps">Maps &amp; DOT numbers</a>
-    <a href="#work">Planned work</a>
-    <a href="#report">Report to IVCA</a>
-    <a href="#alerts">Get alerts</a>
-  </nav>
+  <div class="rail-head">
+    <h1>{{ .Title }}</h1>
+    <nav aria-label="Crossing actions">
+      <a class="rail-btn" href="#report"><svg aria-hidden="true" class="rail-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c6-5 9 4 15-1v11c-6 5-9-4-15 1"/></svg> Report to IVCA</a>
+      <a class="rail-btn primary" href="#alerts"><svg aria-hidden="true" class="rail-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 21a3 3 0 0 0 4 0"/></svg> Get alerts</a>
+    </nav>
+  </div>
+  <p class="rail-intro"><a href="https://crossbuck.app/groups/indian-village">Crossbuck reports</a> may be delayed. Check both crossings and obey the signals.</p>
 
   <div class="rail-overview">
     <div class="rail-feed">
       <iframe src="https://crossbuck.app/groups/indian-village/embed"
         title="Crossbuck reports for the four Indian Village railroad crossings"
         width="100%" height="634" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      <div class="rail-links">
-        <a href="https://crossbuck.app/groups/indian-village">Open reports on Crossbuck</a>
-        <a href="https://crossbuck.app/get?s=group_indian-village">Get train alerts</a>
-      </div>
     </div>
-    <div id="maps">
-      {{ range .Params.roads }}
-        {{ $road := .name }}
-        <section class="rail-road">
-          <h2>{{ $road }}</h2>
-          {{ range .tracks }}
-            <article class="rail-card" id="dot-{{ .dot }}">
-              <h3>{{ .side }} crossing</h3>
-              <div class="rail-id">{{ .line }} line &middot; DOT {{ .dot }}</div>
-              <div class="rail-links">
-                <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .point }}" aria-label="Map of {{ $road }} {{ .side }} crossing">View map</a>
-                <a href="#report" data-report="{{ .dot }}" aria-label="Email IVCA about {{ $road }} {{ .side }} crossing">Email IVCA</a>
-              </div>
-            </article>
-          {{ end }}
-        </section>
-      {{ end }}
-    </div>
-  </div>
-
-  <section id="work" class="rail-panel">
-    <h2>Planned track work</h2>
-    {{ $calendar := partialCached "community-events.html" . }}
-    {{ $work := slice }}
-    {{ range $calendar.upcoming }}
-      {{ if hasPrefix (lower .title) "rail crossing " }}{{ $work = $work | append . }}{{ end }}
-    {{ end }}
-    {{ range $work }}
-      <p data-work-end="{{ .end.Unix }}"><strong><a href="{{ .url }}">{{ .title }}</a></strong><br>
-      {{ partial "event-date.html" . }}{{ with .location }}<br>{{ . }}{{ end }}</p>
-    {{ end }}
-    <p id="rail-no-work" {{ if $work }}hidden{{ end }}>IVCA has no upcoming crossing work posted. Some closures happen without advance notice.</p>
-    <a href="https://www.cityoffortwayne.in.gov/1751/Live-Traffic-Map">Check Fort Wayne’s traffic map &rarr;</a>
-  </section>
-
-  <section id="report" class="rail-panel">
-    <h2>Report a crossing to IVCA</h2>
-    <p>Use this form to prepare an email for the neighborhood board. Emailing IVCA does not update Crossbuck. The board checks email periodically.</p>
-    <p>Report only when safely parked. For an emergency, call <a href="tel:911">911</a>. For a hazard on the tracks, call the railroad using the blue sign at the crossing and give the DOT number.</p>
-    <form id="rail-form" data-email="{{ .Site.Params.email }}" hidden>
-      <label for="rail-place">Which crossing?</label>
-      <select id="rail-place" required>
-        <option value="">Choose a crossing</option>
+    <section id="maps" aria-label="Crossing map and DOT numbers">
+      <div class="rail-map">
+        <img src="{{ "images/crossing-map.svg" | relURL }}" width="700" height="400" alt="Nuttman Avenue runs along the north side of Indian Village and Engle Road along the south. Each has two crossings.">
         {{ range .Params.roads }}
           {{ $road := .name }}
           {{ range .tracks }}
-            <option value="{{ .dot }}">{{ $road }} · {{ .side }} · {{ .dot }}</option>
+            {{/* Project each DOT point into the 700 by 400 Allen County map. */}}
+            {{ $coords := split .point "," }}
+            {{ $x := mul (add 85.19045 (float (index $coords 1))) 25000.0 }}
+            {{ $y := mul (sub 41.05537 (float (index $coords 0))) 33120.0 }}
+            <a href="#dot-{{ .dot }}" class="rail-pin" aria-controls="dot-{{ .dot }}"
+              aria-label="{{ $road }} {{ .side }} crossing details"
+              style="left:{{ printf "%.3f" (div $x 7.0) }}%;top:{{ printf "%.3f" (div $y 4.0) }}%"><span>{{ .side }}</span></a>
           {{ end }}
-          <option value="unsure">{{ $road }} · Unsure which tracks</option>
         {{ end }}
-      </select>
-      <label for="rail-event">What did you see?</label>
-      <select id="rail-event" required>
-        <option value="">Choose an observation</option>
-        <option value="stopped">A stopped train blocking the road</option>
-        <option value="moving">A moving train blocking the road</option>
-        <option value="work">The road closed for track work</option>
-        <option value="reopened">Traffic moving across the tracks again</option>
-      </select>
-      <label for="rail-age">When did you see it?</label>
-      <select id="rail-age">
-        <option value="0">Just now</option>
-        <option value="5">About 5 minutes ago</option>
-        <option value="10">About 10 minutes ago</option>
-        <option value="15">About 15 minutes ago</option>
-        <option value="20">About 20 minutes ago</option>
-        <option value="earlier">Earlier — add the date and time in your email</option>
-      </select>
-      <button type="submit">Prepare email report</button>
-      <div id="rail-preview" hidden>
-        <label for="rail-message">Review your report</label>
-        <textarea id="rail-message" rows="6" readonly></textarea>
-        <a id="rail-compose" class="rail-button">Open email app</a>
-        <button id="rail-copy" type="button">Copy report</button>
-        <span role="status" id="rail-feedback"></span>
       </div>
-    </form>
-    <p>Send your observation to <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>. Include the road, which tracks, what happened and when.</p>
-    <p>For a stopped train, you can also <a href="https://www.fra.dot.gov/blockedcrossings/">file a separate federal blocked crossing report</a>. Use the DOT number above.</p>
+      <div class="rail-info">
+        <div class="rail-hint">
+          <svg aria-hidden="true" class="rail-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+          <div><h2>Crossing map</h2>
+            <p>Choose a crossing for its DOT number and directions.</p>
+          </div>
+        </div>
+        {{ range .Params.roads }}
+          {{ $road := .name }}
+          {{ range .tracks }}
+            <article class="rail-place" id="dot-{{ .dot }}">
+              <div>
+                <h2>{{ $road }} · {{ .side }}</h2>
+                <p>{{ .line }} line · DOT {{ .dot }}</p>
+              </div>
+              <div class="rail-actions">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query={{ .point }}" aria-label="Map of {{ $road }} {{ .side }} crossing">View map <svg aria-hidden="true" class="rail-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+                <a href="#report" data-report="{{ .dot }}" aria-label="Email IVCA about {{ $road }} {{ .side }} crossing">Report</a>
+              </div>
+            </article>
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+  </div>
+
+  <section id="work" aria-labelledby="rail-work-title">
+    <svg aria-hidden="true" class="rail-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16 10 4h4l4 12M8 10h8M7 14h10M3 17h18v3H3z"/></svg>
+    <div>
+      <h2 id="rail-work-title">Planned track work</h2>
+      {{ $calendar := partialCached "community-events.html" . }}
+      {{ $work := slice }}
+      {{ range $calendar.upcoming }}
+        {{ if hasPrefix (lower .title) "rail crossing " }}{{ $work = $work | append . }}{{ end }}
+      {{ end }}
+      {{ range $work }}
+        <p data-work-end="{{ .end.Unix }}"><strong><a href="{{ .url }}">{{ .title }}</a></strong><br>
+        {{ partial "event-date.html" . }}{{ with .location }}<br>{{ . }}{{ end }}</p>
+      {{ end }}
+      <p id="rail-no-work" {{ if $work }}hidden{{ end }}>IVCA has no upcoming closures posted. Some work starts without notice.</p>
+    </div>
+    <a href="https://www.cityoffortwayne.in.gov/1751/Live-Traffic-Map">City traffic map <svg aria-hidden="true" class="rail-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
   </section>
-  <section id="alerts" class="rail-panel">
-    <h2>Get alerts</h2>
-    <p><strong>Trains.</strong> <a href="https://crossbuck.app/get?s=group_indian-village">Get the Crossbuck app</a> and save all four crossings for alerts when someone reports a blockage or traffic starts moving again. You can also review <a href="https://crossbuck.app/areas/fort-wayne-in">past reports in Fort Wayne</a>.</p>
-    <p><strong>Road closures.</strong> Follow the city’s <a href="https://www.cityoffortwayne.in.gov/1751/Live-Traffic-Map">Create Email Alerts instructions</a> to set up a daily one.network email. Draw an area covering both roads and all four crossings. The map only includes restrictions the city knows about.</p>
-  </section>
+
+  <details id="alerts" class="rail-section">
+    <summary><svg aria-hidden="true" class="rail-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 21a3 3 0 0 0 4 0"/></svg> Train and road closure alerts</summary>
+    <div class="rail-body">
+      <h2>Train blockages</h2>
+      <p><a href="https://crossbuck.app/get?s=group_indian-village">Get the Crossbuck app</a> and save the four Indian Village crossings. You’ll get alerts when people report a blockage or traffic moving again. You can also <a href="https://crossbuck.app/areas/fort-wayne-in">see past Fort Wayne reports</a>.</p>
+      <h2>Road closures</h2>
+      <p>For daily one.network emails, follow the <a href="https://www.cityoffortwayne.in.gov/1751/Live-Traffic-Map">city’s email alert instructions</a>. Draw an area around both roads and all four crossings. Only closures reported to the city appear on the map.</p>
+    </div>
+  </details>
+  <details id="report" class="rail-section">
+    <summary><svg aria-hidden="true" class="rail-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c6-5 9 4 15-1v11c-6 5-9-4-15 1"/></svg> Email the board</summary>
+    <div class="rail-body">
+      <p>Report only when safely parked. This form prepares an email to the board for our records. It doesn’t update Crossbuck. The board checks email periodically.</p>
+      <form id="rail-form" data-email="{{ .Site.Params.email }}" hidden>
+        <label for="rail-place">Which crossing?</label>
+        <select id="rail-place" required>
+          <option value="">Choose a crossing</option>
+          {{ range .Params.roads }}
+            {{ $road := .name }}
+            {{ range .tracks }}
+              <option value="{{ .dot }}">{{ $road }} · {{ .side }} · {{ .dot }}</option>
+            {{ end }}
+            <option value="unsure">{{ $road }} · Unsure which tracks</option>
+          {{ end }}
+        </select>
+        <label for="rail-event">What did you see?</label>
+        <select id="rail-event" required>
+          <option value="">Choose an observation</option>
+          <option value="stopped">Stopped train blocking road</option>
+          <option value="moving">Moving train blocking road</option>
+          <option value="work">Road closed for track work</option>
+          <option value="reopened">Traffic moving again</option>
+        </select>
+        <label for="rail-age">When did you see it?</label>
+        <select id="rail-age">
+          <option value="0">Just now</option>
+          <option value="5">About 5 minutes ago</option>
+          <option value="10">About 10 minutes ago</option>
+          <option value="15">About 15 minutes ago</option>
+          <option value="20">About 20 minutes ago</option>
+          <option value="earlier">Earlier (add time in email)</option>
+        </select>
+        <button type="submit">Prepare email report</button>
+        <div id="rail-preview" hidden>
+          <label for="rail-message">Review your report</label>
+          <textarea id="rail-message" rows="4" readonly></textarea>
+          <a id="rail-compose" class="rail-button">Open email app</a>
+          <button id="rail-copy" type="button">Copy report</button>
+          <span role="status" id="rail-feedback"></span>
+        </div>
+      </form>
+      <p>Or email <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a> with the road, crossing, observation and time. For a stopped train, you can also <a href="https://www.fra.dot.gov/blockedcrossings/">file a federal blocked crossing report</a>.</p>
+    </div>
+  </details>
+  <p class="rail-safety"><strong>In an emergency, call <a href="tel:911">911</a>.</strong> For a hazard on the tracks, call the railroad using the number on the blue sign at the crossing and give the DOT number.</p>
 </div>
-<script src="{{ "js/crossings.js" | relURL }}?v=crossbuck" defer></script>
+<script src="{{ "js/crossings.js" | relURL }}?v=map1" defer></script>
 {{ end }}

@@ -6,6 +6,25 @@ function updatePlannedWork(root, now) {
   root.getElementById('rail-no-work').hidden = Array.from(work).some(item => !item.hidden);
 }
 
+function enableCrossingLinks() {
+  const pins = document.querySelectorAll('.rail-pin');
+  function syncLinks() {
+    const target = document.getElementById(location.hash.slice(1));
+    for (const pin of pins) {
+      if (pin.hash === location.hash) pin.setAttribute('aria-current', 'location');
+      else pin.removeAttribute('aria-current');
+    }
+    if (target?.matches('details.rail-section')) target.open = true;
+  }
+  for (const link of document.querySelectorAll('a[href="#alerts"], a[href="#report"]')) {
+    link.addEventListener('click', () => {
+      document.getElementById(link.hash.slice(1)).open = true;
+    });
+  }
+  window.addEventListener('hashchange', syncLinks);
+  syncLinks();
+}
+
 function enableReports() {
   const form = document.getElementById('rail-form');
   const place = document.getElementById('rail-place');
@@ -61,6 +80,7 @@ function enableReports() {
 }
 
 if (typeof document !== 'undefined') {
+  enableCrossingLinks();
   enableReports();
   const refresh = () => updatePlannedWork(document, Date.now());
   refresh();
