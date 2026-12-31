@@ -3,9 +3,17 @@
     "blob": "b6137d4d5f4a6f1e8395d94af4202fdb746c9c79",
     "created": 1798731907,
     "proof": "4373d3c2933e6c2a174f26771e72bc18e01368312a0eacbbaa0988c2672ba450",
+    "published": {
+      "board_section": "Board Updates",
+      "kind": "article",
+      "summary": "Before moving firewood or putting away patio furniture, Indian Village neighbors can help prevent the spread of spotted lanternflies by checking for egg masses. Look for a patch about an inch long that resembles dried, cracked mud.",
+      "title": "How to spot and report spotted lanternfly eggs this winter",
+      "url": "https://indianvillagefw.org/posts/2026-12-30-spotted-lanternfly-winter-egg-check/"
+    },
     "ref": "322d5bc6c7915d74c7e7",
     "snapshot": "9ac51e2bebfc1a5abccac1846c2a53fec942b3eb4ca2b852fbcf29611a01c894",
-    "status": "approved"
+    "status": "submitted",
+    "submitted": 1798755134
   },
   "fb-a5879b635dabb249edc6aad5cacce7cd365e849c7df4fa374bf68f0b3006da77": {
     "blob": "4d46a5969588d7db37bc00fd289cc35a3f06c0ed",
